@@ -681,7 +681,7 @@ async function splitSettings(source){
   return {text:raw,meta}
  }catch{return {text:raw,invalid:true}}
 }
-const totalBytes=rows=>rows.reduce((sum,r)=>sum+(r[6]||r[11]||0),0)
+const totalBytes=rows=>rows.reduce((sum,r)=>sum+recordBytes(r),Math.max(0,rows.length-1))
 function confirmLarge(n,bytes,remote=false,parts=[]){
  if(parts.length<2&&n<COUNT_CONFIRM&&bytes<BYTES_CONFIRM)return Promise.resolve(true)
  return new Promise(resolve=>{
@@ -855,6 +855,8 @@ async function assemble(rows,token,notice,job){
    const [header,seq]=pack[r[0]]
    if(remoteId(header)!==r[0]||seq.length!==r[2])throw Error()
    if(!index)firstHeader=header
+   // One extra LF between records, including across cached and remote chunks.
+   if(index)strings.push('\n')
    strings.push(fas({header,seq}));index++
   }
   pack=null
@@ -885,12 +887,12 @@ function splitPlan(rows,name,scope,f,snapshot,limit=BYTE_LIMIT,target=PART_TARGE
   const start=i,key=details(sorted[i]).query
   while(i<sorted.length&&details(sorted[i]).query===key)i++
   const unit=sorted.slice(start,i),sum=totalBytes(unit)
-  if(bytes+sum>cap)flush()
+  if(bytes+(part.length?1:0)+sum>cap)flush()
   for(const r of unit){
    const weight=recordBytes(r)
    if(!weight||weight+maxPad>limit)throw Error('서열 '+r[0]+' 한 건이 파일 상한을 초과합니다. 이 기록은 분할하거나 저장할 수 없습니다. 선택에서 제외해 주세요.')
-   if(bytes+weight>cap)flush()
-   part.push(r);bytes+=weight
+   if(bytes+(part.length?1:0)+weight>cap)flush()
+   bytes+=weight+(part.length?1:0);part.push(r)
   }
   if(sum>cap)flush()
  }
