@@ -44,6 +44,9 @@ main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-b
 .cardTip{position:fixed;z-index:1000;width:max-content;max-width:min(304px,90vw);max-height:calc(100dvh - 16px);overflow:auto;background:#182b43;color:#fff;border-radius:13px;padding:12px 15px;box-shadow:0 8px 24px #0b274832;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:850px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bigStats>div,#stats>div{padding:12px 35px 10px 10px;font-size:13px}.bigStats strong,#stats b{white-space:nowrap}.infoBtn{width:38px}}
+#projectGuide{background:#eef6ff;color:#203b60;border:1px solid #ccdef3;border-radius:16px;padding:16px 20px;margin:10px 0;overflow-wrap:anywhere}
+#projectGuide h2{font-size:17px;margin:0}#projectGuide p{margin:6px 0}
+#components{display:inline-flex;align-items:center;font-weight:600}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div class="filterHead"><button id="reset">초기화</button><details id="filters"><summary>분류군 · 속 · 종 · 유전자 필터</summary><div class="fields"><label>분류군<select id="group"></select></label><label>속<select id="genus"></select></label><label>종<select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div><details id="criteria"><summary>수집 범위 현황 <span id="scopeBadge"></span></summary>
 <div class="overview">
 <div class="bigStats"><div>목록 대상<strong>940종</strong></div><div>분류 ID 확인<strong id="polled"></strong></div></div>
@@ -55,9 +58,9 @@ main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-b
 <p>2025 국가 해양수산생물 종목록집의 해양기록종 B열(소관리) 기준으로 홍조류 581종, 녹조류 149종, 갈조류 210종입니다. AC열 학명과 NCBI 학명·분류 ID를 대조합니다.</p>
 <p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
 <p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
-<p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 940종에 포함됩니다. 프로젝트는 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
+<p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 940종에 포함됩니다. 프로젝트는 정확한 대표 등록번호를 검색하면 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
 </details></div></details>
-<section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk"></button><button id="save">선택 .fas 다운로드</button></aside><p class="fileNote">첫 번째 FASTA 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
+<div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p>이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk"></button><button id="save">선택 .fas 다운로드</button></aside><p class="fileNote">첫 번째 FASTA 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
 <p id="availability"></p><p id="chosenSize" hidden></p><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
 <div class="compare-body">
 <p><b>비교 대상은 사이트에 수집된 원본 기록입니다. 파일 내용과 검색 조건은 이 기기에서만 처리합니다.</b> 파일은 브라우저에서만 읽으며 전송하거나 저장하지 않습니다.</p>
@@ -186,7 +189,7 @@ async function init(){
  setupHelp()
  el('scopeTime').textContent='기본 목록 '+db.primaryTime+' KST · WoRMS 대조 '+db.aliasTime+' KST · AlgaeBase 대조 '+db.abTime+' KST · 명명자 대조 '+db.authorityTime+' KST · 최근 반영 '+db.success+' KST'
  el('pilotStats').textContent='등록 기록 '+fmt(c.records)+'건 중 하위 분류군 '+fmt(c.desc)+'건입니다. 유전자 주석 확인은 '+fmt(c.annotationsChecked)+'건입니다. 표제에 주의가 필요한 '+fmt(c.review)+'건은 원문 확인을 권장합니다.'
- el('summary').textContent='전체 등록 '+fmt(c.records)+'건 · 바로 받기 '+fmt(c.local)+'건 · NCBI 직접 받기 '+fmt(c.linked)+'건 · 프로젝트 '+fmt(c.projects)+'건'
+ el('summary').textContent='공개 서열 '+fmt(c.local+c.linked)+'건 · 프로젝트 대표 기록 '+fmt(c.projects)+'건'
  try{
   for(let i=0;i<db.shards.length;i++){
    el('rows').textContent='검색 목록을 불러오고 있습니다. '+(i+1)+' / '+db.shards.length
@@ -210,8 +213,17 @@ const geneType=v=>{
 }
 let pools=new Map(),scopeKey='',geneCounts=new Map(),kind='name'
 const picker=el('genePicker'),gInput=el('gSearch'),list=el('gList')
+const sequenceRecords=[],projectIndex=new Map()
 function indexGenes(){
  for(const r of records){
+  if(!dna(r)){
+   if(db.types[r[3]]==='프로젝트'){
+    projectIndex.set(r[0].toUpperCase(),r)
+    projectIndex.set(r[0].split('.')[0].toUpperCase(),r)
+   }
+   continue
+  }
+  sequenceRecords.push(r)
   const d=details(r)
   if(!pools.has(d))pools.set(d,new Map())
   const hist=pools.get(d)
@@ -374,19 +386,24 @@ function render(){
  resizeSearch()
  const f=filtersNow()
  el('active').textContent=labelQuery(f)==='전체'?'':labelQuery(f)
- shown=records.filter(compile(f))
+ const project=projectIndex.get(f.keyword.trim().toUpperCase())
+ el('projectGuide').hidden=!project
+ el('projectTitle').textContent=project?project[0]+' · 프로젝트 대표 기록':''
+ if(project)el('components').href=sourceLink(project)
+ else el('components').removeAttribute('href')
+ shown=project?[]:sequenceRecords.filter(compile(f))
  available=shown.reduce((n,r)=>n+Number(dna(r)),0)
  page=0;selected.clear();refreshCompare()
  el('bulk').disabled=!available
  el('bulk').textContent='검색 결과 전체 TXT 다운로드 ('+fmt(available)+'건)'
- resultSize=available?sizeSummary(available,estimateSize(shown,'all')):shown.length?'서열 0건 · 프로젝트 대표 기록에는 서열 본문이 없습니다. 구성 서열 보기를 이용해 주세요.':'서열 0건'
+ resultSize=available?sizeSummary(available,estimateSize(shown,'all')):'서열 0건'
 
 
  draw();count()
 }
 function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
- const actions=dna(r)?'<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>':'<a class="remote" rel="noopener noreferrer" target="_blank" href="'+sourceLink(r)+'">'+(project?'구성 서열 보기':'NCBI FASTA')+' ↗</a>'
+ const actions='<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>'
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
  return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><i>'+esc(d.name)+'</i><br><em>'+esc(d.group+' · '+type+(r[9]?' · 검토 필요':'')+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div></details>'+actions+'</article>'
 }
@@ -403,7 +420,7 @@ el('rows').addEventListener('toggle',async e=>{
 },true)
 function draw(){
  const offset=page*SIZE
- el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||emptyReason()
+ el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||(el('projectGuide').hidden?emptyReason():'')
  el('page').textContent=(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
  el('prev').disabled=!page;el('next').disabled=offset+SIZE>=shown.length
 }
@@ -1073,7 +1090,7 @@ el('diff').onclick=async()=>{
   b.disabled=!rows.some(dna)
   b.onclick=()=>download(rows,name+'.txt',rows===latest?'all':rows===added?'added':'changed',f)
  }
- if(latest.length&&!latest.some(dna))add('p','프로젝트 대표 기록에는 서열 본문이 없습니다. 검색에서 구성 서열 보기를 이용해 주세요.')
+ if(!latest.length&&!el('projectGuide').hidden)add('p','프로젝트 대표 기록에는 서열 본문이 없습니다. 검색에서 구성 서열 보기를 이용해 주세요.')
  for(const [list,title] of [[added,'신규'],[changed,'새 버전 또는 변경'],[same,'동일'],[missing,'현재 목록에서 확인 안 됨'],[uncertain,'대조 필요']]){
   const d=add('details','');add('summary',title+' '+fmt(list.length)+'건',d)
   let start=0
