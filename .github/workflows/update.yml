@@ -3,56 +3,87 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *'
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: marine-pages
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
+    needs: owner-review
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
+    env:
+      BASE_SHA: 'bf20a259a898e61106468357a310603ac34e5146c26885803dd163f777bc2fef'
+      TAG: 'marine-bf20a259a898'
     steps:
-      - uses: actions/checkout@v6
-      - name: Refresh
-        id: update
-        continue-on-error: true
-        run: python3 update.py
-      - name: Save snapshot
-        id: snapshot
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout@v6
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # actions/cache@v4
+        id: baseline
+        with:
+          path: baseline.zip
+          key: marine-${{ env.BASE_SHA }}
+      - name: Verify public snapshot
         run: |
-          git config user.name github-actions[bot]
+          set -euo pipefail
+          if ! test -f baseline.zip; then
+            curl --retry 3 --fail --location --max-time 480 "https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/baseline.zip" -o baseline.zip
+          fi
+          echo "$BASE_SHA  baseline.zip" | sha256sum --check
+          unzip -q baseline.zip -d rollout
+          if test -f changes.json; then cp changes.json rollout/changes.json; fi
+      - name: Check NCBI changes
+        id: update
+        env:
+          DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        working-directory: rollout
+        run: python3 sync.py
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # actions/upload-pages-artifact@v4
+        if: steps.update.outputs.publish == 'true'
+        with:
+          path: rollout/site
+          retention-days: 1
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # actions/deploy-pages@v4
+        if: steps.update.outputs.publish == 'true'
+        id: publish
+      - name: Advance successful checkpoint
+        run: |
+          set -euo pipefail
+          cp rollout/changes.pending changes.json
+          git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.js site/previous.js 2>/dev/null || git add site/data.js
+          git add changes.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Update NCBI snapshot'
+            git commit -m 'Record NCBI checkpoint'
             git push origin HEAD:main
           fi
-          publish=true
-          if [ "${{ github.event_name }}" = schedule ]; then
-            base=https://jackperminute.github.io/seaweed-dna
-            if curl -fsS --max-time 15 "$base/" -o "$RUNNER_TEMP/live.html" &&
-               cmp -s site/index.html "$RUNNER_TEMP/live.html" &&
-               curl -fsS --max-time 15 "$base/data.js" -o "$RUNNER_TEMP/live.js" &&
-               python3 -c 'import json,sys; read=lambda p:json.loads(open(p).read()[14:])["records"]; sys.exit(read(sys.argv[1]) != read("site/data.js"))' "$RUNNER_TEMP/live.js"; then
-              publish=false
-            fi
-          fi
-          echo "publish=$publish" >> "$GITHUB_OUTPUT"
-          mkdir dist
-          cp site/index.html site/data.js dist/
-      - uses: actions/upload-pages-artifact@v4
-        if: steps.snapshot.outputs.publish == 'true'
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
-        if: steps.snapshot.outputs.publish == 'true'
-        id: publish
-      - if: steps.update.outcome == 'failure'
-        run: exit 1
+  owner-review:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
+    permissions: {}
+    runs-on: ubuntu-latest
+    environment: marine-owner-review
+    timeout-minutes: 12
+    env:
+      REVIEW_SHA: '7fb78a0c2176dc2a3e16cad0a3956f8422a366f65aac216af3bf2361225bde82'
+      TAG: 'marine-bf20a259a898'
+    steps:
+      - name: Verify isolated check
+        run: |
+          set -euo pipefail
+          curl --retry 2 --fail --silent --show-error --location --max-time 90 "https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/review.zip" -o review.zip
+          echo "$REVIEW_SHA  review.zip" | sha256sum --check
+          unzip -q review.zip ownercheck.py sync.py
+      - name: Check unresolved names without exporting data
+        env:
+          PENDING_TARGETS_V1: ${{ secrets.PENDING_TARGETS_V1 }}
+        run: |
+          set +x
+          ulimit -c 0
+          python3 -B ownercheck.py
