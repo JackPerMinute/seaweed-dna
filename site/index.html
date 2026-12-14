@@ -51,7 +51,18 @@ article .infoBtn.recordInfo{display:inline-grid;vertical-align:middle;position:s
 article .infoBtn.recordInfo>span{font-size:12px;grid-column:auto;grid-row:auto}
 article [data-caution]{display:inline;white-space:nowrap}
 article>span:first-of-type{overflow-wrap:anywhere;min-width:0}
-</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div class="filterHead"><button id="reset">초기화</button><details id="filters"><summary>분류군 · 속 · 종 · 유전자 필터</summary><div class="fields"><label>분류군<select id="group"></select></label><label>속<select id="genus"></select></label><label>종<select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div><details id="criteria"><summary>수집 범위 현황 <span id="scopeBadge"></span></summary>
+#fieldHelp{padding:0;margin:5px 0 12px;font-size:14px;line-height:1.58;overflow-wrap:anywhere}
+#fieldHelp summary{width:max-content;min-height:38px;line-height:38px;color:var(--blue);font-weight:600}
+#fieldHelp p{margin:6px 0 10px}#fieldHelp code{display:block;padding:10px;border-radius:10px;background:#eff4fc;color:#173a6b;white-space:normal}
+#searchIssue:not(:empty){border-left:3px solid #ad5715;color:#783f08;background:#fff5e6;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.6}
+</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div id="searchIssue" role="alert"></div>
+<details id="fieldHelp"><summary>검색 방법 · 필드 검색식</summary>
+<p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
+<code>Undaria pinnatifida[Organism] AND rbcL[Gene Name]</code>
+<p>대괄호를 입력하면 필드 검색을 사용합니다. [Organism]은 학명 또는 확인된 이명 전체와, [Gene Name]은 색인에 있는 유전자명 또는 확인된 표기 전체와 일치해야 합니다. 유전자명 주석이 없는 서열은 유전자 조건과 일치하지 않습니다.</p>
+<p>한 조건만 사용하거나 AND로 연결합니다. 같은 기록에서 모든 조건과 선택한 필터를 함께 적용합니다. OR, NOT, 따옴표, 괄호, 와일드카드와 다른 필드 태그는 지원하지 않습니다. 대괄호가 없으면 AND도 일반 검색어로 찾습니다.</p>
+<p>이 사이트에서 내려받을 수 있는 공개 서열만 검색합니다. 표제·본문 검색, NCBI 실시간 조회 및 자동 용어 번역은 제공하지 않습니다.</p>
+</details><div class="filterHead"><button id="reset">초기화</button><details id="filters"><summary>분류군 · 속 · 종 · 유전자 필터</summary><div class="fields"><label>분류군<select id="group"></select></label><label>속<select id="genus"></select></label><label>종<select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div><details id="criteria"><summary>수집 범위 현황 <span id="scopeBadge"></span></summary>
 <div class="overview">
 <div class="bigStats"><div>목록 대상<strong>940종</strong></div><div>분류 ID 확인<strong id="polled"></strong></div></div>
 <div class="meter"><progress id="meter" aria-label="전체 대상종 중 일치 비율" max="940"></progress><b id="percent"></b></div>
@@ -378,14 +389,45 @@ list.onkeydown=e=>{
  const buttons=[...list.querySelectorAll('button')],i=buttons.indexOf(e.target)+(e.key==='ArrowUp'?-1:1)
  if(i<0)gInput.focus();else buttons[i]?.focus()
 }
-function compile(f){
- const terms=f.keyword.toLowerCase().split(/[\s,]+/).filter(Boolean)
+// Brackets opt into local, exact field clauses. Keep untagged keyword semantics.
+let searchIssue='',fieldQuery=null
+function parseFields(input){
+ if(!/[\[\]]/.test(input))return null
+ const parts={organism:[],gene:[]}
+ const invalid=msg=>({error:msg})
+ if(input.length>1024)return invalid('필드 검색식은 1,024자까지 입력할 수 있습니다.')
+ let tail=input.trim()
+ const syntax='각 검색어 뒤에 [Organism] 또는 [Gene Name]을 붙이고 조건 사이에 AND를 입력해 주세요.'
+ while(tail){
+  const clause=/^([^\[\]]+)\[([^\[\]]+)\]/u.exec(tail)
+  if(!clause)return invalid(syntax)
+  const value=normalize(clause[1]),tag=normalize(clause[2])
+  if(!['organism','gene name'].includes(tag))return invalid('지원하는 필드는 [Organism]과 [Gene Name]입니다.')
+  if(!value||!tag)return invalid(syntax)
+  if(/(?:^|\s)(?:and|or|not|xor|near)(?:$|\s)|["“”*?()|&!:~^{}<>=,]/i.test(value))
+   return invalid('조건은 AND로만 연결합니다. 따옴표, 괄호, 와일드카드는 지원하지 않습니다.')
+  parts[tag==='organism'?'organism':'gene'].push(value)
+  tail=tail.slice(clause[0].length).trim()
+  if(!tail)break
+  if(!/^and\s+\S/i.test(tail))return invalid('조건 사이에는 AND만 사용할 수 있습니다. AND 뒤에는 필드가 있는 조건이 필요합니다.')
+  tail=tail.replace(/^and\s+/i,'')
+ }
+ return parts
+}
+function compile(f,parsed=parseFields(f.keyword)){
+ if(parsed?.error)return ()=>false
+ const terms=parsed?[]:f.keyword.toLowerCase().split(/[\s,]+/).filter(Boolean)
  const taxa=new Map()
  for(const [tid,d] of Object.entries(db.names)){
   if(['group','species','genus'].some(k=>f[k]&&f[k]!==d[k]))continue
+  if(parsed&&!parsed.organism.every(v=>d.normal.includes(v)||d.alias.includes(v)))continue
   taxa.set(+tid,terms.filter(t=>!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
  }
- const g=f.gene?new Set(geneSets.flatMap((a,i)=>a.includes(f.gene)?[i]:[])):null
+ const g=f.gene||parsed?.gene.length?new Set(geneSets.flatMap((a,i)=>{
+  if(f.gene&&!a.includes(f.gene))return []
+  if(parsed?.gene.length&&(i<2||!parsed.gene.every(v=>a.some(s=>normalize(s)===v))))return []
+  return [i]
+ })):null
  return r=>{
   if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(r[4]))return false
   const need=taxa.get(r[1]);if(!need)return false
@@ -394,6 +436,10 @@ function compile(f){
 }
 function evidence(r){
  const d=details(r),out=[]
+ if(fieldQuery)return fieldQuery.organism.flatMap(t=>{
+  if((d.aphia||d.algaebase?[d.query]:[d.name,d.base]).some(name=>normalize(name)===t))return []
+  return d.synonyms.filter(a=>normalize(a)===t).map(a=>t+' → '+a)
+ }).join(' / ')
  for(const t of el('q').value.toLowerCase().split(/[\s,]+/).filter(Boolean)){
   if(r[0].toLowerCase().includes(t)||genes[r[4]].includes(t)||(d.aphia||d.algaebase?[d.query]:[d.name,d.base]).some(s=>s.toLowerCase().includes(t)))continue
   d.alias.forEach((a,i)=>{if(a.includes(t))out.push(t+' → '+d.synonyms[i])})
@@ -402,7 +448,7 @@ function evidence(r){
 }
 function count(){
  const n=selected.size
- el('total').textContent='결과 '+fmt(shown.length)+'건 · 선택 '+fmt(n)+'건'
+ el('total').textContent=searchIssue?'검색식 확인 필요':'결과 '+fmt(shown.length)+'건 · 선택 '+fmt(n)+'건'
  el('save').disabled=!n;el('all').disabled=!available
  el('all').checked=n>0&&n===available
  el('all').indeterminate=n>0&&n<available
@@ -422,12 +468,16 @@ function render(){
  el('projectTitle').textContent=project?project[0]+' · 프로젝트 대표 기록':''
  if(project)el('components').href=sourceLink(project)
  else el('components').removeAttribute('href')
- shown=project?[]:sequenceRecords.filter(compile(f))
+ fieldQuery=parseFields(f.keyword)
+ searchIssue=fieldQuery?.error||''
+ el('searchIssue').textContent=searchIssue
+ el('q').setAttribute('aria-invalid',String(!!searchIssue))
+ shown=project||searchIssue?[]:sequenceRecords.filter(compile(f,fieldQuery))
  available=shown.reduce((n,r)=>n+Number(dna(r)),0)
  page=0;selected.clear();refreshCompare()
  el('bulk').disabled=!available
- el('bulk').textContent='검색 결과 전체 TXT 다운로드 ('+fmt(available)+'건)'
- resultSize=available?sizeSummary(available,estimateSize(shown,'all')):'서열 0건'
+ el('bulk').textContent=searchIssue?'검색 결과 전체 TXT 다운로드':'검색 결과 전체 TXT 다운로드 ('+fmt(available)+'건)'
+ resultSize=searchIssue?'':available?sizeSummary(available,estimateSize(shown,'all')):'서열 0건'
 
 
  draw();count()
@@ -451,9 +501,9 @@ el('rows').addEventListener('toggle',async e=>{
 },true)
 function draw(){
  const offset=page*SIZE
- el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||(el('projectGuide').hidden?emptyReason():'')
+ el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||(!searchIssue&&el('projectGuide').hidden?emptyReason():'')
  decorateRows(offset)
- el('page').textContent=(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
+ el('page').textContent=searchIssue?'':(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
  el('prev').disabled=!page;el('next').disabled=offset+SIZE>=shown.length
 }
 el('prev').onclick=()=>{page--;draw()}
@@ -980,7 +1030,12 @@ function refreshCompare(){
  const undecided=previous&&m===undefined
  el('scope').textContent=!previous?'파일을 선택해 주세요.':undecided?'파일 내용이 같은 기록이 여러 개입니다. 비교할 조건을 선택해 주세요.':m?'비교할 조건 · '+describeScope(m)+' · '+pilot:'현재 조건 · '+labelQuery(filtersNow())+' · '+shown.length+'건'
  el('diff').textContent=undecided?'조건 선택 후 비교':m?'저장된 조건으로 비교':'현재 검색 조건으로 비교'
- el('diff').disabled=!previous||undecided||!db.success
+ const issue=m?parseFields(m.filters.keyword)?.error:searchIssue
+ if(previous&&!undecided&&issue){
+  el('scope').textContent='검색식 확인 필요 · '+issue
+  el('adjust').hidden=false
+ }
+ el('diff').disabled=!previous||undecided||!db.success||!!issue
 }
 async function readArchive(file,run){
  const rawHash=shaStream(),signed=shaStream(),old=[],seen=new Set()
@@ -1088,6 +1143,7 @@ el('diff').onclick=async()=>{
  if(!previous||previous.meta===undefined||!db.success)return
  const {old,meta}=previous
  if(meta)restore(meta.filters)
+ if(searchIssue)return
  const current=revision,baseRows=shown,f=meta?.filters||filtersNow()
  // A legacy scope is valid for this comparison and its downloads only.
  const latest=f.tab==='전체'?baseRows:baseRows.filter(compile(f))
@@ -1156,7 +1212,12 @@ modes.forEach((t,i)=>{
   if(typeof target==='number'){e.preventDefault();activate(target)}
  }
 })
-el('adjust').onclick=()=>{activate(0);el('filters').open=true;el('q').focus()}
+el('adjust').onclick=()=>{
+ if(previous?.meta&&parseFields(previous.meta.filters.keyword)?.error){
+  const f=previous.meta.filters
+  previous.meta=null;showChoices();restore(f)
+ }
+ activate(0);el('filters').open=true;el('q').focus()}
 el('past').value=''
 init()
 </script></html>
