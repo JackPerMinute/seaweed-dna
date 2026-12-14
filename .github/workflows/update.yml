@@ -38,6 +38,7 @@ jobs:
           fi
           echo "$BASE_SHA  baseline.zip" | sha256sum --check
           unzip -q baseline.zip -d rollout
+          cp site/index.html rollout/site/index.html
           if test -f changes.json; then cp changes.json rollout/changes.json; fi
       - name: Check NCBI changes
         id: update
