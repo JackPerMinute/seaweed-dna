@@ -46,6 +46,38 @@ jobs:
           DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         working-directory: rollout
         run: python3 sync.py
+      - name: Verify public status lists against this release
+        if: steps.update.outputs.publish == 'true'
+        working-directory: rollout/site
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          try:
+              html = pathlib.Path('index.html').read_text()
+              m = json.loads(pathlib.Path('data.js').read_bytes()[14:])
+              raw = re.findall(r'<script type="application/json" id="publicStatuses">(.*?)</script>', html)
+              assert len(raw) == 1
+              pairs = json.loads(raw[0])
+              counts = {'연결 없음': m['noLinks'], 'NCBI 대응 미확인': m['nameOnly'], '개별 검토': m['reviewTaxa']}
+              active = {d['query'] for d in m['names'].values()}
+              assert len(active) == m['counts']['verified']
+              seen, keep = set(), []
+              for item in pairs:
+                  assert type(item) is list and len(item) == 2
+                  name, state = item
+                  assert re.fullmatch(r'[A-Za-z. -]{3,160}', name) and len(name.split()) > 1
+                  assert name not in seen and state in counts
+                  seen.add(name)
+                  if name not in active:
+                      counts[state] -= 1
+                      keep.append(item)
+              assert not any(counts.values()) and len(active) + len(keep) == 940
+              if len(keep) != len(pairs):
+                  replacement = json.dumps(keep, ensure_ascii=False, separators=(',', ':'))
+                  pathlib.Path('index.html').write_text(html.replace(raw[0], replacement, 1))
+          except Exception:
+              raise SystemExit('Inconsistent public status data. Retaining the last successful release.') from None
+          PY
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # actions/upload-pages-artifact@v4
         if: steps.update.outputs.publish == 'true'
         with:
