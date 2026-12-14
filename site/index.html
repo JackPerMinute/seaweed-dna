@@ -1,135 +1,422 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>해조류 서열 탐색기</title>
 <style>*{box-sizing:border-box}body{--blue:#065dc7;--line:#dfe4ea;margin:0;background:#f6f7fa;color:#191d24;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.018em}main,header>div{width:min(1080px,94%);margin:auto}header{background:#ffffffba;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}header>div,nav,aside,label,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{min-height:68px;justify-content:space-between;padding:10px 0}h1{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.045em;margin:0}svg,summary,a{color:var(--blue)}header details{position:relative;z-index:2}#sync{position:absolute;right:0;border-radius:16px;background:white;padding:20px;box-shadow:0 8px 42px #12244520;width:min(310px,92vw);display:grid;gap:8px;font-size:14px}
 main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-bottom:12px;font-size:14px}button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,select{border:0;border-radius:12px;padding:0 14px;min-height:44px;background:#e9eff9;color:var(--blue);font-weight:550;cursor:pointer;font-size:14px}button:hover:not(:disabled){filter:brightness(.95)}button:disabled,select:disabled{color:#677384;background:#edf0f4;cursor:default}:focus-visible{outline:3px solid #3785ee;outline-offset:2px}.search{position:relative;max-width:740px;margin:auto}.search svg{position:absolute;left:19px;color:#677384}#q{width:100%;border-radius:32px;border:1px solid #ced6e1;background:white;padding:0 22px 0 52px;height:56px;box-shadow:0 3px 12px #1429570a;font-size:17px}#q::placeholder{color:#626c79}
-.filters{margin:26px 0 8px}#tabs{background:#e5e9ef;border-radius:14px;padding:4px;gap:2px;margin-right:auto}#tabs button{background:transparent;color:#4c5563}#tabs .active{background:white;color:#151c26;box-shadow:0 1px 4px #182a4320}select{background:white;border:1px solid var(--line);color:#293446;padding-right:8px}summary,a,label,input[type=checkbox]{cursor:pointer}summary,a{min-height:44px;line-height:44px;font-size:14px}#criteria{margin:0 0 8px;color:#435166}#criteria summary{width:fit-content}section{background:white;box-shadow:0 2px 12px #162a4006;border:1px solid var(--line);border-radius:20px;padding:0 22px}aside{padding:16px 0}#total{margin-right:auto}#bulk:not(:disabled){background:var(--blue);color:white}label{min-height:44px;gap:5px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);margin:0}article{display:grid;align-items:center;grid-template-columns:44px minmax(205px,2fr) 1fr 1fr .7fr auto;gap:0 8px;border-top:1px solid var(--line);padding:14px 0 6px}article label{width:44px;justify-content:center}i{font-size:16px;font-weight:600}em{font-style:normal;color:#566579;font-size:13px}article details{grid-column:2/-1;overflow-wrap:anywhere;min-width:0}article button{grid-column:6;grid-row:1}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:10px}#rows:only-child{padding:14px}
-@media(max-width:900px){article{grid-template-columns:44px 1fr auto}article span:first-of-type{grid-column:2/-1}article a{grid-column:2}article button{grid-column:3;grid-row:2}article span:nth-of-type(2){grid-column:2}article details{grid-column:2/-1}#tabs{width:100%}#tabs button{flex:1;padding:0 3px}.filters select{flex:1;min-width:0}aside #bulk{order:3;width:100%}aside{gap:6px}#sync{left:0;right:auto}header>div{display:block}header details{width:fit-content}main{padding-top:18px}section{padding:0 12px}#q{font-size:16px}.filters{margin:16px 0 0}article{gap:4px;font-size:14px}article button,#save{padding:0 9px}article a{font-size:13px}#total,aside label{font-size:13px}h1{font-size:19px}}
-@media(max-width:380px){article{grid-template-columns:36px 1fr auto}article label{margin-left:-6px}article button{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}#save{width:100%;order:4}#tabs button{font-size:13px}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#tabs{width:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){#tabs{width:100%}#tabs button{font-size:13px;white-space:nowrap;padding:0}#tabs button:last-child{flex:1.35}.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}#criteria{margin:0}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#brief{color:#485b70;font-size:14px}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#criteria{margin-bottom:0}#compare summary{font-weight:600}#criteria p{overflow-wrap:anywhere}#criteria summary{line-height:1.5;padding:12px 0}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}#brief{display:block;margin-top:6px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}#criteria>summary{font-weight:600}#scopeBadge{font-weight:400;margin-left:6px;color:#485b70}.overview{background:white;border:1px solid var(--line);padding:20px;border-radius:18px;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}.bigStats,#stats,.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,#stats>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#stats{grid-template-columns:repeat(4,1fr)}#stats b{font-size:20px;color:#152030}.overview .pilotLine{font-weight:550;margin:14px 0 0}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){.overview{padding:12px}#stats{grid-template-columns:1fr 1fr}.bigStats>div,#stats>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#tabs:before{content:'기록 구분';padding:0 9px;font-size:13px;color:#516070}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){#tabs:before{display:none}.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
+.filters{margin:26px 0 8px}select{background:white;border:1px solid var(--line);color:#293446;padding-right:8px}summary,a,label,input[type=checkbox]{cursor:pointer}summary,a{min-height:44px;line-height:44px;font-size:14px}#criteria{margin:0 0 8px;color:#435166}#criteria summary{width:fit-content}section{background:white;box-shadow:0 2px 12px #162a4006;border:1px solid var(--line);border-radius:20px;padding:0 22px}aside{padding:16px 0}#total{margin-right:auto}#bulk:not(:disabled){background:var(--blue);color:white}label{min-height:44px;gap:5px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);margin:0}article{display:grid;align-items:center;grid-template-columns:44px minmax(205px,2fr) 1fr 1fr .7fr auto;gap:0 8px;border-top:1px solid var(--line);padding:14px 0 6px}article label{width:44px;justify-content:center}i{font-size:16px;font-weight:600}em{font-style:normal;color:#566579;font-size:13px}article details{grid-column:2/-1;overflow-wrap:anywhere;min-width:0}article button{grid-column:6;grid-row:1}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:10px}#rows:only-child{padding:14px}
+@media(max-width:900px){article{grid-template-columns:44px 1fr auto}article span:first-of-type{grid-column:2/-1}article a{grid-column:2}article button{grid-column:3;grid-row:2}article span:nth-of-type(2){grid-column:2}article details{grid-column:2/-1}.filters select{flex:1;min-width:0}aside #bulk{order:3;width:100%}aside{gap:6px}#sync{left:0;right:auto}header>div{display:block}header details{width:fit-content}main{padding-top:18px}section{padding:0 12px}#q{font-size:16px}.filters{margin:16px 0 0}article{gap:4px;font-size:14px}article button,#save{padding:0 9px}article a{font-size:13px}#total,aside label{font-size:13px}h1{font-size:19px}}
+@media(max-width:380px){article{grid-template-columns:36px 1fr auto}article label{margin-left:-6px}article button{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}#save{width:100%;order:4}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}#criteria{margin:0}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#brief{color:#485b70;font-size:14px}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#criteria{margin-bottom:0}#compare summary{font-weight:600}#criteria p{overflow-wrap:anywhere}#criteria summary{line-height:1.5;padding:12px 0}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}#brief{display:block;margin-top:6px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}#criteria>summary{font-weight:600}#scopeBadge{font-weight:400;margin-left:6px;color:#485b70}.overview{background:white;border:1px solid var(--line);padding:20px;border-radius:18px;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}.bigStats,#stats,.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,#stats>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#stats{grid-template-columns:repeat(4,1fr)}#stats b{font-size:20px;color:#152030}.overview .pilotLine{font-weight:550;margin:14px 0 0}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){.overview{padding:12px}#stats{grid-template-columns:1fr 1fr}.bigStats>div,#stats>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
 #choices{border:0;padding:0;margin:0;min-width:0}#choices label{margin:6px 0;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;background:#f5f7fa;border-radius:12px;padding:10px 12px;font-size:14px}#choices label:has(:checked){background:#edf5ff;box-shadow:inset 0 0 0 1px #86b5f6}#choices input{margin:0;width:18px;height:18px;accent-color:var(--blue)}#choices legend{font-weight:600}.fileNote,#fileMsg,#historyInfo,#historyMsg{font-size:13px;color:#485b70;margin:0 0 12px}#historyMsg:empty{display:none}#clearHistory{background:none;padding:0 5px;font-size:13px}#scope{white-space:pre-wrap}
-</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 3종 시범 조회 · rbcL CDS</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div class="filters"><nav id="tabs" aria-label="기록 구분"></nav><button id="reset">초기화</button></div><details id="filters"><summary>속 · 종 · 유전자 · 분류군 필터</summary><div class="fields"><label>속<select id="genus"></select></label><label>종<select id="species"></select></label><label>유전자<select id="gene"></select></label><label>분류군<select id="group"></select></label></div></details><div id="active" aria-live="polite"></div><details id="criteria"><summary>수집 범위 현황 <span id="scopeBadge"></span></summary>
+#chosenSize{color:#145ba9;font-size:14px;margin:6px 0}#summary,#availability{color:#405268;font-size:14px;margin:8px 0;overflow-wrap:anywhere}#summary{text-align:center}#rows{overflow-wrap:anywhere}article .remote{grid-column:6;grid-row:1;line-height:1.45;padding-block:12px}.anno{white-space:pre-wrap;max-height:240px;overflow:auto;background:#f5f7fa;padding:10px}.paging{justify-content:center;margin:8px auto}dialog{max-width:min(92vw,400px);border:1px solid var(--line);border-radius:20px;color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#16233469;backdrop-filter:blur(5px)}dialog h2{font-size:20px;margin:0}dialog nav{justify-content:flex-end}#go{background:var(--blue);color:white}@media(max-width:900px){article .remote{grid-column:3;grid-row:2}}@media(max-width:380px){article .remote{grid-column:2/-1;grid-row:4}}@media(max-width:620px){}#historyInfo{margin-top:10px}#partsPanel{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;overflow-wrap:anywhere;margin:12px 0}#partsPanel h2{margin:2px}#partsList,#planRows{overflow-y:auto;max-height:31vh;margin:4px 0;padding:0 4px;list-style:none}#partsList li,#planRows details{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:14px}#partsList span{display:block}#partsList button{margin:5px 6px 0 0}#splitInfo{font-size:14px;line-height:1.5}#planRows summary{display:block;white-space:normal;overflow-wrap:anywhere}#planRows summary::before{content:'▸ '}#planRows details[open] summary::before{content:'▾ '}#approve{max-height:90dvh;overflow:auto}#approve nav{position:sticky;bottom:0;background:white;padding-block:8px}#folderBox{display:block}#folderBox[hidden]{display:none}#folderSave{width:18px;height:18px;vertical-align:middle}#partsPanel[hidden],#splitInfo[hidden]{display:none}@media(max-width:480px){#approve{padding:12px}#partsPanel button,#approve button{min-height:44px}} #stats{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}#stats span{white-space:normal;overflow-wrap:anywhere} 
+.fields{grid-template-columns: .8fr 1fr 1.35fr 1fr}
+.geneField{display:grid;min-width:0;gap:5px;font-size:13px;color:#475368}
+#gOpen{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);color:#293446;background:white;padding:0 12px;min-width:0}
+#gOpen:after{content:'⌄';float:right;color:var(--blue);font-size:20px;line-height:20px}
+#gNotice:empty{display:none}#gNotice{margin-top:10px;font-size:13px;color:#435166}
+#genePicker{width:min(94vw,454px);max-width:none;max-height:94dvh;padding:18px;box-shadow:0 20px 70px #10264b28}
+#genePicker[open]{display:flex;flex-direction:column;gap:10px}
+.gHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gSearch{min-height:46px;flex:none;width:100%;padding:0 15px;border-radius:16px;border:1px solid #c5cdd8;background:#f6f8fb;color:#182534;font-size:16px}
+#gModes{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:3px;border-radius:14px;background:#edf1f6;padding:3px}
+#gModes button{font-size:14px;white-space:nowrap;padding:0 4px;background:transparent;color:#3b4960}
+#gModes button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #1236581a}
+#gInfo,#gCount{margin:0;color:#47566b;font-size:13px}
+#gList{border-top:1px solid var(--line);overflow:auto;overscroll-behavior:contain;height:min(42dvh,350px);min-height:95px;padding:4px}
+#gList button{width:100%;background:white;color:#1e2e44;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;text-align:left;overflow-wrap:anywhere}
+#gList button:hover,#gList button:focus-visible,#gList button[aria-pressed=true]{background:#edf4ff;color:var(--blue)}
+#gList span{font-size:13px;color:#455b77;white-space:nowrap;font-weight:400}
+#gClose,#gAll,#gList .more{background:transparent;color:var(--blue);padding:0 6px}
+#gList .more{justify-content:center}
+@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.fields{grid-template-columns:1fr}#filters{margin:0}#filters[open] summary{max-width:none}#genePicker{padding:12px;gap:6px}#gModes button{font-size:13px}#genePicker[open]{gap:7px}}
+@media(max-height:510px){#genePicker[open]{gap:3px;padding:8px}#gInfo{display:none}#gList{min-height:82px}}
+.filterHead{display:flow-root;position:relative;margin:8px 0 2px}
+.filterHead #reset{position:absolute;right:0;top:0;min-height:44px}
+.filterHead #filters,.filterHead #filters[open]{margin:0;min-height:44px}
+.filterHead #filters>summary,.filterHead #filters[open]>summary{width:fit-content;max-width:calc(100% - 74px);line-height:20px;padding:12px 0}
+#active:empty{display:none}#active:not(:empty){padding:6px 0;color:#145aa8}
+#criteria{margin:4px 0 10px}.fields{margin:6px 0}
+#gOpen:after{font-size:16px}
+@media(max-width:380px){.filterHead #reset{padding:0 9px}.filterHead #filters>summary{font-size:12px}}
+.bigStats>div,#stats>div{position:relative;align-content:start;min-width:0;padding:12px 38px 12px 12px;word-break:keep-all}
+#stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.infoBtn{position:absolute;right:0;top:0;display:grid;place-items:center;padding:0;width:42px;min-height:44px;background:transparent;border-radius:12px}
+.infoBtn>span{display:grid;place-items:center;width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;color:#38669c;font:600 12px/1 system-ui}
+.infoBtn:hover>span,.infoBtn[aria-expanded=true]>span{background:var(--blue);color:white;border-color:var(--blue)}
+.cardTip{position:fixed;z-index:1000;width:max-content;max-width:min(304px,90vw);max-height:calc(100dvh - 16px);overflow:auto;background:#182b43;color:#fff;border-radius:13px;padding:12px 15px;box-shadow:0 8px 24px #0b274832;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:850px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bigStats>div,#stats>div{padding:12px 35px 10px 10px;font-size:13px}.bigStats strong,#stats b{white-space:nowrap}.infoBtn{width:38px}}
+</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div class="filterHead"><button id="reset">초기화</button><details id="filters"><summary>분류군 · 속 · 종 · 유전자 필터</summary><div class="fields"><label>분류군<select id="group"></select></label><label>속<select id="genus"></select></label><label>종<select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div><details id="criteria"><summary>수집 범위 현황 <span id="scopeBadge"></span></summary>
 <div class="overview">
-<div class="bigStats"><div>목록 대상<strong>940종</strong></div><div>조회한 대상종<strong id="polled"></strong></div></div>
-<div class="meter"><progress id="meter" aria-label="전체 대상종 중 조회 비율" max="940"></progress><b id="percent"></b></div>
+<div class="bigStats"><div>목록 대상<strong>940종</strong></div><div>분류 ID 확인<strong id="polled"></strong></div></div>
+<div class="meter"><progress id="meter" aria-label="전체 대상종 중 일치 비율" max="940"></progress><b id="percent"></b></div>
 <div id="stats"></div>
-<p class="pilotLine">시범 범위 · 3종 · rbcL CDS · 종당 최대 3건씩 검색 · 검증용 6건 별도</p>
+<p class="pilotLine">공개 등록 기록 · 전 세계 채집 · 기관 유전체·부분 서열·주석이 없는 기록도 포함합니다.</p>
 <details id="sources"><summary>집계 기준 및 출처</summary>
-<p id="pilotStats"></p><p id="scopeTime"></p>
+<p id="summary"></p><p id="pilotStats"></p><p id="scopeTime"></p>
 <p>2025 국가 해양수산생물 종목록집의 해양기록종 B열(소관리) 기준으로 홍조류 581종, 녹조류 149종, 갈조류 210종입니다. AC열 학명과 NCBI 학명·분류 ID를 대조합니다.</p>
-<p>분류군별 1종씩 NCBI Nucleotide에서 국가 제한 없이 rbcL 주석이 있는 500–3,000 bp 기록을 앞에서부터 최대 3건씩 조회합니다. 이전 등록번호도 다시 확인하므로 누적 건수는 늘어날 수 있습니다. 내려받는 서열은 CDS입니다.</p>
-<p>조회 수는 시범 대상종 기준이며 검증용 기록은 제외합니다. ‘일치 없음’은 이 조건에 한정됩니다. 실패했거나 결과를 확정하지 못한 경우 마지막 성공 자료를 표시합니다.</p>
-<p>이명은 시범 표본에 한해 NCBI Taxonomy와 WoRMS에서 대조한 이름만 검색에 사용합니다. 학명 변경은 별도 검토하며 유전자 주석이 없으면 단백질명에 따른 추정으로 표시합니다.</p>
+<p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
+<p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
+<p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 940종에 포함됩니다. 프로젝트는 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
 </details></div></details>
-<section><aside><label><input id="all" type="checkbox"> 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk"></button><button id="save">선택 .fas 다운로드</button></aside><p class="fileNote">첫 번째 FASTA 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
-<div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
+<section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk"></button><button id="save">선택 .fas 다운로드</button></aside><p class="fileNote">첫 번째 FASTA 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
+<p id="availability"></p><p id="chosenSize" hidden></p><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
 <div class="compare-body">
-<p><b>비교 대상은 마지막 갱신에 성공한 시범 자료입니다. NCBI 전체 결과는 포함하지 않습니다.</b> 파일은 브라우저에서만 읽으며 전송하거나 저장하지 않습니다.</p>
+<p><b>비교 대상은 사이트에 수집된 원본 기록입니다. 파일 내용과 검색 조건은 이 기기에서만 처리합니다.</b> 파일은 브라우저에서만 읽으며 전송하거나 저장하지 않습니다.</p>
 <h2><span>1</span> 이전 파일 선택</h2><div class="filegrid"><label>예전 FASTA (.txt · .fas · .fasta · .fna)<input id="past" type="file" accept=".txt,.fas,.fasta,.fna"></label></div>
 <p id="hint" role="status"></p><h2><span>2</span> 검색 조건 확인</h2><fieldset id="choices" hidden></fieldset><p id="scope" aria-live="polite"></p>
 <nav><button id="adjust">검색 조건 수정</button><button id="diff" disabled>현재 검색 조건으로 비교</button><button id="discard">파일 비우기</button></nav>
 <p id="historyInfo">첫 번째 FASTA 헤더에 검색 조건이 포함되므로 파일을 공유하면 검색어도 전달됩니다. 다운로드할 때 이 브라우저에 파일 지문과 검색 조건, 선택 범위, 자료 갱신 시각을 최대 30건까지 저장합니다. <button id="clearHistory">저장 기록 지우기</button><span id="clearMsg" role="status"></span></p>
-<h2 id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div></main><script src="data.js"></script>
+<h2 id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div><dialog id="genePicker" aria-labelledby="gTitle"><div class="gHead"><h2 id="gTitle">유전자 찾기</h2><button id="gClose">닫기</button></div>
+<input type="search" id="gSearch" placeholder="유전자명 또는 식별자 검색" aria-label="유전자명 또는 식별자 검색" autocomplete="off" spellcheck="false" autofocus>
+<div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="code">식별자·ORF</button><button data-kind="status">주석 상태</button></div>
+<p id="gInfo"></p><div class="gHead"><button id="gAll">전체 유전자</button><span id="gCount" role="status"></span></div>
+<div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script>
 <script>
-const el=id=>document.getElementById(id), db=window.marine||{records:{},status:'아직 미실행'},data=Object.values(db.records)
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function last(){coverage();el('brief').textContent=db.success?'마지막 갱신 '+db.success+' KST':'갱신 기록 없음'}
-if(location.hostname==='jackperminute.github.io'){
- fetch('https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/main/site/data.js',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
- .then(r=>r.text()).then(text=>{
- const fresh=JSON.parse(text.slice(14))
- if(fresh.attempt>db.attempt&&JSON.stringify(fresh.records)===JSON.stringify(db.records)){Object.assign(db,fresh);last();if(!shown.length)el("rows").textContent=emptyReason()}
- }).catch(()=>{})
+const el=id=>document.getElementById(id), db=window.marine, records=[], data=Object.values(db.names)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=n=>n.toLocaleString('ko-KR'),normalize=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+const BYTE_LIMIT=1000000000
+const SIZE=40, COUNT_CONFIRM=1000,BYTES_CONFIRM=10000000
+const fileSize=n=>n===0?'0 KB':(n<1e6?n/1000:n/1e6).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})+(n<1e6?' KB':' MB')
+const sizeSummary=(n,bytes)=>'서열 '+fmt(n)+'건 · 예상 '+fileSize(bytes)+(bytes>1e9?' · 1 GB를 넘어 여러 파일로 나누어 받습니다. 다운로드 전에 구성을 확인할 수 있습니다.':'')
+function estimateSize(rows,scope){
+ const n=totalBytes(rows)
+ if(n>BYTE_LIMIT||!n)return n
+ try{const tag=settingsToken(scope,filtersNow(),db.success);return n+(tag?tag.length+40:0)}catch{return n}
 }
-let tab='전체',shown=[]
+let page=0,shown=[],busy=false,selected=new Set(),ready=false
+const checked=()=>[...selected]
+const optionsCache=new Map()
+for(const d of data){
+ d.genus=d.query.split(' ')[0];d.species=d.query
+ d.normal=[d.name,d.base,d.query].map(normalize)
+ d.synonyms=d.aliases.filter(s=>d.aphia||d.algaebase||s!==d.base)
+ d.alias=d.synonyms.map(normalize)
+}
+const geneSets=db.genes.map((s,i)=>i===0?['주석 미확인']:i===1?['유전자명 주석 없음']:s.split('\t'))
+const geneOptions=[...new Set(geneSets.flat())].sort()
+const genes=db.genes.map(s=>s.toLowerCase())
+const dna=r=>r[2]>0
+const details=r=>db.names[r[1]]
+const ncbi=a=>'https://www.ncbi.nlm.nih.gov/nuccore/'+encodeURIComponent(a)
+const sourceLink=r=>db.types[r[3]]==='프로젝트'?'https://www.ncbi.nlm.nih.gov/Traces/wgs/'+encodeURIComponent(r[0].split('.')[0].replace(/0+$/,''))+'?view=contigs':ncbi(r[0])+'?report=fasta'
 const fas=r=>r.header+'\n'+r.seq.match(/.{1,70}/g).join('\n')+'\n'
-const checked=()=>Array.from(document.querySelectorAll('article input:checked')).map(c=>shown[c.value])
-function count(){
- const n=checked().length
- el('total').textContent='결과 '+shown.length+'건 · 선택 '+n+'건'
- el('save').disabled=!n
- el('all').disabled=!shown.length
- el('all').checked=n>0&&n===shown.length
- el('all').indeterminate=n>0&&n<shown.length
-}
-const authority={
- 'Ulva australis':[111616,660661,{}],
- 'Undaria pinnatifida':[74381,145721,{'Alaria pinnatifida':496642}],
- 'Pachymeniopsis lanceolata':[151733,496180,{'Aeodes lanceolata':501238,'Grateloupia lanceolata':232225}],
- 'Pachymeniopsis shinchonai':[3418173,null,{}],
- 'Prionitis imbricata':[118372,1871793,{'Grateloupia imbricata':372191}]
-}
-const pending=['ulva pertusa','prionitis lanceifolia','prionitis shinchonai']
-const normalize=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
-function verified(r){
- const a=authority[r.name]
- return a&&String(a[0])===r.taxid&&r.state!=='검토 필요'?a:null
-}
-const names=r=>Object.keys(verified(r)?.[2]||{})
-function keywordMatch(r,q){
- const direct=[r.acc,r.name,r.query,r.gene].filter(Boolean).map(normalize)
- const hits=new Map()
- for(const term of q.split(/[\s,]+/).filter(Boolean)){
-  const token=normalize(term)
-  if(/^[a-z][a-z0-9_]*\d\.\d+$/.test(token)){
-   if(normalize(r.acc)!==token)return null
-   continue
-  }
-  if(direct.some(v=>v.includes(token)))continue
-  const evidence=names(r).filter(n=>normalize(n).includes(token))
-  if(!evidence.length)return null
-  for(const n of evidence){
-   if(!hits.has(n))hits.set(n,new Set())
-   hits.get(n).add(term)
-  }
+let queue=Promise.resolve(),packedText=''
+window.payload=s=>{packedText=s}
+function unpack(file){
+ const run=async()=>{
+  packedText=''
+  await new Promise((ok,no)=>{
+   const script=document.createElement('script')
+   script.src=file+'.js'
+   script.onload=()=>{script.remove();ok()};script.onerror=()=>{script.remove();no(Error())}
+   document.head.append(script)
+  })
+  if(!packedText)throw Error()
+  const binary=atob(packedText),bytes=new Uint8Array(binary.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
+  packedText=''
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).json()
  }
- return [...hits].map(([name,tokens])=>[...tokens].join(', ')+' → '+name).join(' / ')
+ const next=queue.then(run,run);queue=next.then(()=>{},()=>{});return next
 }
-const worms=(id,title)=>'<a href="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id='+id+'" target="_blank" rel="noopener">'+esc(title)+'</a>'
-function taxonomy(r){
- const info=verified(r),alias=keywordMatch(r,el('q').value)
- return '<p>엑셀 기준 학명 · '+esc(r.query||(r.name==='Prionitis imbricata'&&info?'Grateloupia imbricata (이명 관계만 확인 · 검증용)':'일치 미확인'))+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>현재 인정명 · '+(info?.[1]?worms(info[1],r.name):'확인 필요')+'<br>NCBI 레코드 학명 · '+esc(r.name)+'<br>'+(info?'<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+info[0]+'">NCBI Taxonomy '+info[0]+'</a> · ':'')+(info?.[1]?worms(info[1],'WoRMS')+' 대조 완료':'추가 확인 필요')+'<br>확인된 이명 · '+(names(r).map(n=>worms(info[2][n],n)).join(', ')||'—')+'</p>'
+const cardHelp=[
+ ['목록 대상','2025년 해양기록종 목록에서 홍조류·갈조류·녹조류의 기준 학명을 한 번씩 셉니다. 서열 확인 여부와 관계없이 조사 대상 전체를 포함합니다.'],
+ ['분류 ID 확인','기준 학명이나 검증된 이명을 NCBI 분류 ID에 연결한 종을 셉니다. ‘일치 있음’과 ‘연결 없음’을 합한 수로, ID가 있어도 공개 서열이 없을 수 있습니다.'],
+ ['조회 전','기준 목록에서 분류 정보나 서열 연결을 처음 조회하기 전인 종을 셉니다. 0종이면 모두 한 번 이상 조회했으며, 대응이 미확정인 종은 따로 표시합니다.'],
+ ['일치 있음','공개 NCBI Nucleotide 기록과 연결된 기준종 수입니다. 한 종에 등록 기록이 여러 건이어도 한 번만 셉니다.'],
+ ['연결 없음','확인된 분류 ID로 조회했지만 그 ID에 직접 연결된 공개 Nucleotide 기록을 찾지 못한 종을 셉니다. 다른 이름이나 하위 분류군으로 등록된 서열이 있을 수 있습니다.'],
+ ['NCBI 대응 미확인','학명은 확인했지만 연결할 NCBI 분류 ID를 확정하지 못한 종을 셉니다. 이 단계에서는 서열이 없다고 단정할 수 없습니다.'],
+ ['개별 검토','학명·이명이나 종·아종 등 분류 단계의 대응을 추가로 확인해야 하는 종을 셉니다. 다른 종의 서열이 섞이지 않도록 근거가 확인될 때까지 연결을 보류합니다.']
+]
+function setupHelp(){
+ let current=null,held=false
+ function hide(){
+  if(current){current.tip.hidden=true;current.btn.setAttribute('aria-expanded','false')}
+  current=null;held=false
+ }
+ function place(){
+  if(!current)return
+  const {btn,tip}=current,box=btn.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight
+  if(box.bottom<0||box.top>vh||!btn.getClientRects().length){hide();return}
+  const gap=9
+  tip.style.maxWidth=Math.min(304,vw-24)+'px'
+  const left=Math.min(vw-tip.offsetWidth-12,Math.max(12,box.left+box.width/2-tip.offsetWidth/2))
+  const card=btn.parentElement.getBoundingClientRect()
+  const below=card.bottom+gap
+  const top=below+tip.offsetHeight<=vh-12?below:card.top-gap-tip.offsetHeight
+  tip.style.left=left+'px'
+  tip.style.top=Math.max(8,Math.min(vh-tip.offsetHeight-8,top))+'px'
+ }
+ function show(pair){
+  if(current!==pair){hide();current=pair}
+  pair.tip.hidden=false;pair.btn.setAttribute('aria-expanded','true');place()
+ }
+ const cards=document.querySelectorAll('.bigStats>div,#stats>div')
+ cards.forEach((card,i)=>{
+  const [title,copy]=cardHelp[i]
+  const btn=document.createElement('button'),tip=document.createElement('div'),pair={btn,tip}
+  tip.id='cardHelp'+i;tip.className='cardTip';tip.setAttribute('role','tooltip');tip.textContent=copy;tip.hidden=true
+  btn.className='infoBtn';btn.type='button'
+  btn.setAttribute('aria-label',title+' 도움말');btn.setAttribute('aria-describedby',tip.id)
+  btn.setAttribute('aria-controls',tip.id);btn.setAttribute('aria-expanded','false')
+  btn.innerHTML='<span aria-hidden="true">i</span>'
+  card.append(btn);document.body.append(tip)
+  btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)show(pair)}
+  btn.onpointerleave=()=>{if(current===pair&&!held&&document.activeElement!==btn)hide()}
+  btn.onfocus=()=>show(pair)
+  btn.onblur=()=>{if(current===pair)hide()}
+  btn.onclick=()=>{if(current===pair&&held){hide();return}show(pair);held=true}
+ })
+ document.addEventListener('pointerdown',e=>{if(current&&!current.btn.contains(e.target)&&!current.tip.contains(e.target))hide()},true)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current){e.preventDefault();hide()}})
+ window.addEventListener('resize',place)
+ document.addEventListener('scroll',place,true)
+ el('criteria').addEventListener('toggle',()=>{if(!el('criteria').open)hide()})
 }
-const pilotNames=['Undaria pinnatifida','Pachymeniopsis lanceolata','Ulva australis']
-function coverage(){
- const obs=db.observations||{}
- const states=pilotNames.map(n=>obs[n])
- const complete=states.every(s=>['hit','none','unknown','failed'].includes(s))
- const n=v=>states.filter(s=>s===v).length
- const tried=n('hit')+n('none')+n('failed')
- const fmt=v=>v==null?'미확인':v+'종'
- const num=complete&&!n('unknown')?tried:null
- el('polled').textContent=fmt(num)
- el('scopeBadge').textContent='940종 중 '+fmt(num)+(num==null?'':' 조회')
- if(num==null)el('meter').removeAttribute('value')
- else el('meter').value=num
- el('percent').textContent=num==null?'미확인':(100*num/940).toFixed(2)+'%'
- const cards=[['조회 전',complete?940-states.length:null],['일치 있음',complete?n('hit'):null],['일치 없음',complete?n('none'):null],['조회 실패',complete&&!n('unknown')?n('failed'):null]]
- el('stats').innerHTML=cards.map(([title,v])=>'<div><span>'+title+'</span><b>'+fmt(v)+'</b></div>').join('')
- el('scopeTime').textContent='최근 조회 시도 '+(db.attempt||'—')+' KST / 마지막 성공 '+(db.success||'—')+' KST · '+(db.origin||'미실행')+' · '+db.status
- el('pilotStats').textContent='일치 기록 '+data.filter(r=>r.state==='일치').length+'건 · 별도 검증용 '+data.filter(r=>r.state==='검증용').length+'건 · 검토 필요 '+data.filter(r=>r.state==='검토 필요').length+'건'
-}
-function emptyReason(){
- const kw=normalize(el('q').value)
- let msg='현재 필터에 맞는 기록이 없습니다. 시범 조회 범위는 3종의 rbcL CDS입니다.'
- const match=pilotNames.find(n=>normalize(n)===kw||Object.keys(authority[n][2]).some(a=>normalize(a)===kw))
- const state=match&&db.observations?.[match]
- if(pending.includes(kw))msg+=' 확인 필요 · 분류 근거가 부족하거나 달라서 자동으로 연결하지 않았습니다.'
- else if(state==='none')msg+=' 해당 학명의 최근 조회는 성공했지만 이 범위에서 일치하는 기록이 없었습니다.'
- else if(state==='unknown')msg+=' 해당 학명의 최근 조회 결과를 확인하지 못했습니다.'
- else if(state==='hit')msg+=' 해당 종의 조회에는 일치 기록이 있습니다. 활성 필터를 확인해 주세요.'
- else if(kw&&data.some(r=>r.state==='검증용'&&[r.name,...names(r),r.acc].some(n=>normalize(n)===kw)))msg+=' 검증용 탭에서 확인할 수 있습니다.'
- return msg
+
+async function init(){
+ el('bulk').disabled=el('save').disabled=el('all').disabled=true
+ el('brief').textContent='최근 반영 '+db.success+' KST'
+ const c=db.counts
+ el('scopeBadge').textContent='940종 중 '+c.verified+'종 일치'
+ el('polled').textContent=(c.verified+db.noLinks)+'종'
+ el('meter').value=c.verified;el('percent').textContent='일치 '+(100*c.verified/940).toFixed(2)+'%'
+ el('stats').innerHTML=[['조회 전',0],['일치 있음',c.verified],['연결 없음',db.noLinks],['NCBI 대응 미확인',db.nameOnly],['개별 검토',db.reviewTaxa]].map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'종</b></div>').join('')
+ setupHelp()
+ el('scopeTime').textContent='기본 목록 '+db.primaryTime+' KST · WoRMS 대조 '+db.aliasTime+' KST · AlgaeBase 대조 '+db.abTime+' KST · 명명자 대조 '+db.authorityTime+' KST · 최근 반영 '+db.success+' KST'
+ el('pilotStats').textContent='등록 기록 '+fmt(c.records)+'건 중 하위 분류군 '+fmt(c.desc)+'건입니다. 유전자 주석 확인은 '+fmt(c.annotationsChecked)+'건입니다. 표제에 주의가 필요한 '+fmt(c.review)+'건은 원문 확인을 권장합니다.'
+ el('summary').textContent='전체 등록 '+fmt(c.records)+'건 · 바로 받기 '+fmt(c.local)+'건 · NCBI 직접 받기 '+fmt(c.linked)+'건 · 프로젝트 '+fmt(c.projects)+'건'
+ try{
+  for(let i=0;i<db.shards.length;i++){
+   el('rows').textContent='검색 목록을 불러오고 있습니다. '+(i+1)+' / '+db.shards.length
+   const rows=await unpack('i'+i)
+   if(rows.length!==db.shards[i])throw Error()
+   for(const r of rows)records.push(r)
+  }
+  if(records.length!==c.records)throw Error()
+  indexGenes();cascade();ready=true;el('compareMode').disabled=false;render()
+ }catch{el('rows').textContent='전체 목록을 불러오지 못했습니다. 최신 브라우저에서 다시 시도해 주세요.'}
 }
 const fields={group:'분류군',genus:'속',species:'종',gene:'유전자'}
-const value=(r,k)=>k==='genus'?r.name.split(' ')[0]:k==='species'?r.name:k==='gene'?r.gene||'unknown':r[k]
-function options(k,records){
- const s=el(k),old=s.value,values=[...new Set(records.map(r=>value(r,k)).filter(Boolean))].sort()
- s.replaceChildren(new Option('전체 '+fields[k],''))
- for(const v of values)s.add(new Option(v==='unknown'?'주석 없음':v,v))
- if(values.includes(old))s.value=old
- s.disabled=!values.length
+const groups=['홍조류','갈조류','녹조류']
+const knownGeneTokens=new Set(geneOptions.map(v=>v.toLowerCase()))
+const geneType=v=>{
+ if(v==='주석 미확인'||v==='유전자명 주석 없음'||v==='-')return 'status'
+ // Only explicit identifier families in the NCBI gene field. Keep original names intact.
+ if(/^(?:PHAE_[A-Z]+_\d+\.\d+\.\d+|DPULC_LOCUS\d+|Esi_?\d+_\d+|CHC_T\d+|UM\d+_\d+\.\d+|Esil_mt\d+|LJPCDNA_\d+)$/i.test(v))return 'code'
+ if(/^(?:Ccr_|Cons|Unassigned-|putative )?orf(?:[-_]?([A-Z]?\d+)(?:\.\d+|[a-z])?)?$/i.test(v))return 'code'
+ return 'name'
 }
+let pools=new Map(),scopeKey='',geneCounts=new Map(),kind='name'
+const picker=el('genePicker'),gInput=el('gSearch'),list=el('gList')
+function indexGenes(){
+ for(const r of records){
+  const d=details(r)
+  if(!pools.has(d))pools.set(d,new Map())
+  const hist=pools.get(d)
+  hist.set(r[4],(hist.get(r[4])||0)+1)
+ }
+}
+function setGene(value){
+ const s=el('gene')
+ s.replaceChildren(new Option('전체 유전자',''))
+ if(value)s.add(new Option(value,value))
+ s.value=value
+ el('gOpen').textContent=value||'전체 유전자'
+ el('gOpen').title=value||'유전자명 또는 식별자 검색'
+}
+function cascade(restoreState=null){
+ const old=restoreState||filtersNow(),removed=[]
+ let subset=[...pools.keys()]
+ for(const key of ['group','genus','species']){
+  const s=el(key),values=new Set(subset.map(d=>d[key]))
+  const choices=key==='group'?groups.filter(x=>values.has(x)):[...values].sort()
+  if(restoreState&&old[key]&&!values.has(old[key]))choices.push(old[key])
+  const keyString=JSON.stringify(choices)
+  if(optionsCache.get(key)!==keyString){
+   optionsCache.set(key,keyString)
+   s.replaceChildren(new Option('전체 '+fields[key],''))
+   for(const v of choices)s.add(new Option(v,v))
+  }
+  s.value=old[key]&&(values.has(old[key])||restoreState)?old[key]:''
+  if(old[key]&&!s.value)removed.push(fields[key])
+  if(s.value)subset=subset.filter(d=>d[key]===s.value)
+ }
+ const newKey=JSON.stringify(['group','genus','species'].map(k=>el(k).value))
+ if(scopeKey!==newKey){
+  scopeKey=newKey
+  const counts=new Map()
+  for(const d of subset)for(const [i,n] of pools.get(d))counts.set(i,(counts.get(i)||0)+n)
+  geneCounts=new Map()
+  for(const [i,n] of counts)for(const v of new Set(geneSets[i]))geneCounts.set(v,(geneCounts.get(v)||0)+n)
+ }
+ const v=old.gene
+ if(v&&!geneCounts.has(v)&&!restoreState)removed.push('유전자')
+ setGene(v&&(geneCounts.has(v)||restoreState)?v:'')
+ el('gNotice').textContent=removed.length?'선택하신 조건과 맞지 않아 '+removed.join('·')+' 필터를 초기화했습니다.':''
+}
+const modeText={
+ name:'NCBI gene 주석과 확인된 검색용 표기입니다. 숫자가 붙은 유전자도 각각 선택할 수 있습니다.',
+ code:'gene 주석의 식별자 형태와 ORF 표기입니다. 별도 locus_tag 항목 전체를 포함하지 않습니다.',
+ status:'유전자명 주석이 없거나 확인되지 않은 기록을 찾습니다.'
+}
+const namesByType={name:'유전자명',code:'식별자·ORF',status:'주석 상태'}
+let optionsShown=[]
+function showGeneList(){
+ const q=normalize(gInput.value)
+ const matches=geneOptions.filter(v=>geneCounts.has(v)&&(!q||v.toLowerCase().includes(q)))
+ const available=matches.filter(v=>geneType(v)===kind)
+ const rank=v=>v.toLowerCase()===q?0:v.toLowerCase().startsWith(q)?1:2
+ available.sort((a,b)=>rank(a)-rank(b)||geneCounts.get(b)-geneCounts.get(a)||a.localeCompare(b,'en',{numeric:true}))
+ optionsShown=available
+ for(const b of el('gModes').children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind))
+ el('gCount').textContent='분류 조건 내 '+fmt(available.length)+'개'
+ el('gInfo').textContent=modeText[kind]
+ list.replaceChildren();list.scrollTop=0
+ if(!available.length){
+  const p=document.createElement('p')
+  p.textContent='이 목록에서 일치하는 항목을 찾지 못했습니다.'
+  list.append(p)
+ }
+ if(q)for(const k of Object.keys(namesByType)){
+  if(k===kind)continue
+  const n=matches.filter(x=>geneType(x)===k).length
+  if(n){
+   const b=document.createElement('button');b.className='more'
+   b.textContent=namesByType[k]+' 일치 '+fmt(n)+'개 보기'
+   b.onclick=()=>switchGeneMode(k)
+   list.append(b)
+  }
+ }
+ addGeneRows(0)
+}
+function addGeneRows(start){
+ const portion=optionsShown.slice(start,start+60)
+ const more=list.querySelector('[data-more]');more?.remove()
+ for(const v of portion){
+  const b=document.createElement('button'),n=document.createElement('span')
+  b.dataset.gene=v;b.textContent=v;b.setAttribute('aria-pressed',String(el('gene').value===v))
+  n.textContent=fmt(geneCounts.get(v))+'건'
+  b.append(n);b.onclick=()=>chooseGene(v);list.append(b)
+ }
+ if(start+portion.length<optionsShown.length){
+  const b=document.createElement('button');b.className='more';b.dataset.more='true'
+  b.textContent='더 보기 · '+fmt(optionsShown.length-start-portion.length)+'개 남음'
+  b.onclick=()=>addGeneRows(start+portion.length);list.append(b)
+ }
+ if(start)list.querySelectorAll('[data-gene]')[start]?.focus()
+}
+function switchGeneMode(k){kind=k;showGeneList();gInput.focus()}
+function chooseGene(v){
+ const same=v===el('gene').value
+ picker.close()
+ if(!same){setGene(v);el('gNotice').textContent='';render()}
+}
+el('gOpen').onclick=()=>{
+ if(!ready)return
+ kind=geneType(el('gene').value)
+ gInput.value=''
+ showGeneList();picker.showModal();gInput.focus()
+}
+el('gClose').onclick=()=>picker.close()
+picker.onclose=()=>el('gOpen').focus()
+el('gAll').onclick=()=>chooseGene('')
+for(const b of el('gModes').children)b.onclick=()=>switchGeneMode(b.dataset.kind)
+gInput.oninput=showGeneList
+gInput.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('[data-gene],button')?.focus()}
+ if(e.key==='Enter'&&optionsShown.length){e.preventDefault();chooseGene(optionsShown[0])}
+}
+list.onkeydown=e=>{
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault()
+ const buttons=[...list.querySelectorAll('button')],i=buttons.indexOf(e.target)+(e.key==='ArrowUp'?-1:1)
+ if(i<0)gInput.focus();else buttons[i]?.focus()
+}
+function compile(f){
+ const terms=f.keyword.toLowerCase().split(/[\s,]+/).filter(Boolean)
+ const taxa=new Map()
+ for(const [tid,d] of Object.entries(db.names)){
+  if(['group','species','genus'].some(k=>f[k]&&f[k]!==d[k]))continue
+  taxa.set(+tid,terms.filter(t=>!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
+ }
+ const g=f.gene?new Set(geneSets.flatMap((a,i)=>a.includes(f.gene)?[i]:[])):null
+ return r=>{
+  if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(r[4]))return false
+  const need=taxa.get(r[1]);if(!need)return false
+  return need.every(t=>/^[a-z][a-z0-9_]*\d\.\d+$/.test(t)?r[0].toLowerCase()===t||(knownGeneTokens.has(t)&&geneSets[r[4]].some(v=>v.toLowerCase()===t)):r[0].toLowerCase().includes(t)||genes[r[4]].includes(t))
+ }
+}
+function evidence(r){
+ const d=details(r),out=[]
+ for(const t of el('q').value.toLowerCase().split(/[\s,]+/).filter(Boolean)){
+  if(r[0].toLowerCase().includes(t)||genes[r[4]].includes(t)||(d.aphia||d.algaebase?[d.query]:[d.name,d.base]).some(s=>s.toLowerCase().includes(t)))continue
+  d.alias.forEach((a,i)=>{if(a.includes(t))out.push(t+' → '+d.synonyms[i])})
+ }
+ return out.join(' / ')
+}
+function count(){
+ const n=selected.size
+ el('total').textContent='결과 '+fmt(shown.length)+'건 · 선택 '+fmt(n)+'건'
+ el('save').disabled=!n;el('all').disabled=!available
+ el('all').checked=n>0&&n===available
+ el('all').indeterminate=n>0&&n<available
+ el('chosenSize').hidden=!n
+ el('chosenSize').textContent=n?'선택 FAS · '+sizeSummary(n,estimateSize(checked(),'selected')):''
+ el('availability').textContent=(n?'전체 TXT · ':'')+resultSize
+}
+const emptyReason=()=>'현재 필터에 맞는 표시 기록이 없습니다. 학명이 미확정이거나 유전자 주석이 없는 기록은 검색에서 빠질 수 있습니다. NCBI 전체에 해당 기록이 없다는 뜻은 아닙니다.'
+let available=0,resultSize=''
+function render(){
+ if(!ready)return
+ resizeSearch()
+ const f=filtersNow()
+ el('active').textContent=labelQuery(f)==='전체'?'':labelQuery(f)
+ shown=records.filter(compile(f))
+ available=shown.reduce((n,r)=>n+Number(dna(r)),0)
+ page=0;selected.clear();refreshCompare()
+ el('bulk').disabled=!available
+ el('bulk').textContent='검색 결과 전체 TXT 다운로드 ('+fmt(available)+'건)'
+ resultSize=available?sizeSummary(available,estimateSize(shown,'all')):shown.length?'서열 0건 · 프로젝트 대표 기록에는 서열 본문이 없습니다. 구성 서열 보기를 이용해 주세요.':'서열 0건'
+
+
+ draw();count()
+}
+function row(r,i){
+ const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
+ const actions=dna(r)?'<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>':'<a class="remote" rel="noopener noreferrer" target="_blank" href="'+sourceLink(r)+'">'+(project?'구성 서열 보기':'NCBI FASTA')+' ↗</a>'
+ const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><i>'+esc(d.name)+'</i><br><em>'+esc(d.group+' · '+type+(r[9]?' · 검토 필요':'')+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div></details>'+actions+'</article>'
+}
+el('rows').addEventListener('toggle',async e=>{
+ const d=e.target;if(!d.open||!d.dataset.row)return
+ const r=shown[+d.dataset.row],node=d.querySelector('.anno')
+ if(!dna(r)){node.textContent='프로젝트의 구성 서열은 NCBI에서 확인할 수 있습니다.';return}
+ if(!r[4]){node.textContent='아직 주석을 확인하지 못했습니다.';return}
+ node.textContent='주석을 확인하고 있습니다.'
+ try{
+  const ft=db.featurePages.includes(r[5])?(await unpack('f'+r[5]))[r[0]]||[]:[]
+  node.textContent='NCBI 원본 구간 · 1부터 시작하며 역방향은 큰 수부터 표시합니다. 부등호는 부분 구간입니다.\n'+(ft.map(x=>x.filter(Boolean).join(' · ')).join('\n')||'등록된 유전자명 주석이 없습니다.')
+ }catch{node.textContent='원문 링크에서 주석을 확인해 주세요.'}
+},true)
+function draw(){
+ const offset=page*SIZE
+ el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||emptyReason()
+ el('page').textContent=(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
+ el('prev').disabled=!page;el('next').disabled=offset+SIZE>=shown.length
+}
+el('prev').onclick=()=>{page--;draw()}
+el('next').onclick=()=>{page++;draw()}
+el('rows').onchange=e=>{const r=shown[+e.target.value];if(e.target.checked)selected.add(r);else selected.delete(r);count()}
+el('all').onchange=()=>{selected=el('all').checked?new Set(shown.filter(dna)):new Set();draw();count()}
+el('q').oninput=render
+for(const id of ['group','genus','species'])el(id).oninput=()=>{cascade();render()}
 function clearFilters(){
- tab='전체';el('q').value=''
+ el('q').value=''
  for(const k in fields)el(k).value=''
+ cascade()
  render()
 }
 el('reset').onclick=clearFilters
@@ -139,33 +426,7 @@ function resizeSearch(){
  input.style.height='56px'
  input.style.height=Math.min(158,input.scrollHeight+2)+'px'
 }
-function render(restored=false){
- el('tabs').replaceChildren()
- for(const t of ['전체','검증용','검토 필요']){
- const b=document.createElement('button')
- b.textContent=t+' '+data.filter(r=>r.state===(t==='전체'?'일치':t)).length
- b.className=t===tab?'active':''
- b.setAttribute('aria-pressed',String(t===tab))
- b.onclick=()=>{tab=t;render()};el('tabs').append(b)}
- const input=el('q')
- resizeSearch()
- const subset=data.filter(r=>r.state===(tab==='전체'?'일치':tab))
- if(restored!==true)for(const k in fields)options(k,k==='species'&&el('genus').value?subset.filter(r=>value(r,'genus')===el('genus').value):subset)
- const active=Object.keys(fields).filter(k=>el(k).value)
- const summary=active.map(k=>fields[k]+' · '+el(k).selectedOptions[0].text)
- if(tab!=='전체')summary.unshift(tab)
- if(input.value.trim())summary.unshift('“'+el('q').value.trim()+'”')
- el('active').textContent=summary.join('  /  ')||'대상종 전체 · 검증용 제외'
- shown=data.filter(r=>matches(r,filtersNow()))
- refreshCompare()
- el('rows').innerHTML=shown.map((r,i)=>`<article><label><input aria-label="${esc(r.acc)} 선택" type="checkbox" value="${i}"></label><span><i>${esc(r.name)}</i><br><em>${esc(r.group||'대조용')} · ${esc(r.state)}${keywordMatch(r,el("q").value)?" · 이명으로 일치":""}</em></span><a href="https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">${esc(r.acc)}</a><span>${esc(r.gene||'주석 없음 · rbcL 추정')}</span><span>${r.seq.length} bp</span><details><summary>학명 근거 · 분류체계 · FASTA 보기</summary><p>${esc(r.tax)}; ${esc(r.name)}</p>${taxonomy(r)}<pre>${esc(fas(r))}</pre></details><button data-index="${i}">TXT 다운로드</button></article>`).join('')||emptyReason()
- el('bulk').disabled=!shown.length
- el('bulk').textContent='검색 결과 전체 TXT 다운로드 ('+shown.length+'건)'
- count()
-}
-for(let id of ['q',...Object.keys(fields)])el(id).oninput=render
-el('rows').onchange=count
-el('all').onchange=()=>{document.querySelectorAll('article input').forEach(c=>c.checked=el('all').checked);count()}
+
 function dated(name){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
  const date=Object.fromEntries(parts.map(p=>[p.type,p.value]))
@@ -182,17 +443,18 @@ function decodeMeta(token){
  if(!/^[\w-]{1,2400}$/.test(token))throw Error()
  const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
  const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
- if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab',...filterKeys].includes(k)))throw Error()
- if(!scopeKeys.includes(v.s)||('tab' in v&&!['검증용','검토 필요'].includes(v.tab)))throw Error()
+ if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab','p',...filterKeys].includes(k)))throw Error()
+ if(!scopeKeys.includes(v.s)||('tab' in v&&!['일치','바로 받기','검토 필요'].includes(v.tab)))throw Error()
  if(typeof v.d!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(v.d)||new Date(v.d.replace(' ','T')+'Z').toISOString().slice(0,19)!==v.d.replace(' ','T'))throw Error()
  const filters={tab:v.tab??'전체'}
  for(const k of filterKeys){
   const s=k in v?v[k]:''
-  if(typeof s!=='string'||s.length>(k==='keyword'?1024:120)||/[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s))throw Error()
-  if(k!=='keyword'&&s&&!/^[\p{L}\p{N} ._()-]+$/u.test(s))throw Error()
+  if(typeof s!=='string'||s.length>(k==='keyword'?1024:160)||/[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s))throw Error()
+  if(k!=='keyword'&&s&&!/^[\p{L}\p{N} ._()-]+$/u.test(s)&&!(k==='gene'&&geneOptions.includes(s)))throw Error()
   filters[k]=s
  }
- return {filters,scope:v.s,snapshotKST:v.d,embedded:true}
+ if('p' in v&&(!Array.isArray(v.p)||v.p.length!==2||!v.p.every(n=>Number.isSafeInteger(n)&&n>0&&n<=1000000)||v.p[0]>v.p[1]||v.p[1]<2))throw Error()
+ return {filters,scope:v.s,snapshotKST:v.d,embedded:true,part:v.p}
 }
 const signature=async(token,text)=>(await digest('SWDB1.'+token+'\n'+normalizedFile(text))).slice(0,32)
 async function attachSettings(raw,scope,f,d){
@@ -221,41 +483,377 @@ async function splitSettings(source){
   return {text:raw,meta}
  }catch{return {text:raw,invalid:true}}
 }
-async function download(records,name,scope='selected'){
- if(!records.length)return
- const raw=records.map(fas).join(''),a=document.createElement('a'),filters=filtersNow(),snapshot=db.success
- a.download=dated(name)
- let text=raw
+const totalBytes=rows=>rows.reduce((sum,r)=>sum+(r[6]||r[11]||0),0)
+function confirmLarge(n,bytes,remote=false,parts=[]){
+ if(parts.length<2&&n<COUNT_CONFIRM&&bytes<BYTES_CONFIRM)return Promise.resolve(true)
+ return new Promise(resolve=>{
+  const dialog=el('approve'),focus=document.activeElement
+  el('approvalSize').textContent=sizeSummary(n,bytes)
+  el('folderSave').checked=false
+  el('folderBox').hidden=typeof window.showDirectoryPicker!=='function'
+  el('splitInfo').hidden=parts.length<2
+  const plan=el('planRows');plan.replaceChildren()
+  if(parts.length>1){
+   el('softLimit').textContent='기준 학명별로 묶어 파일당 약 '+fileSize(PART_TARGET)+'를 목표로 나눕니다. 파일당 최대 용량은 1 GB입니다.'
+   el('partCount').textContent=fmt(parts.length)+'개 파일 · 학명순 · 항목을 눌러 포함 종 확인'
+   parts.forEach((v,i)=>{
+    const d=document.createElement('details'),s=document.createElement('summary'),a=document.createElement('p')
+    s.textContent=seqNum(i+1,parts.length)+' · '+v.names[0]+(v.names.length>1?' 외 '+(v.names.length-1)+'종':'')+' · '+fmt(v.rows.length)+'건 · 예상 '+fileSize(v.estimate)
+    a.textContent=v.name+' · '+v.names.join(', ')
+    d.append(s,a);plan.append(d)
+   })
+  }
+  dialog.returnValue='cancel'
+  dialog.onclose=()=>{focus?.focus();resolve(dialog.returnValue==='ok')}
+  dialog.showModal();el('cancel').focus()
+ })
+}
+function settingsToken(scope,f,d,part){
+ const v={s:scope,d}
+ if(part)v.p=part
+ if(f.tab!=='전체')v.tab=f.tab
+ for(const k of filterKeys)if(f[k]){
+  if(f[k].length>1024)throw Error()
+  v[k]=f[k]
+ }
+ const token=encodeMeta(v)
+ decodeMeta(token)
+ return token
+}
+// Incremental SHA-256, FIPS 180-4. Used only for integrity checks, never authentication.
+const constants=[],initial=[]
+for(let p=2;constants.length<64;p++){
+ let prime=true
+ for(let i=2;i*i<=p;i++)if(p%i===0){prime=false;break}
+ if(prime){
+  constants.push((Math.cbrt(p)*4294967296)>>>0)
+  if(initial.length<8)initial.push((Math.sqrt(p)*4294967296)>>>0)
+ }
+}
+function shaStream(){
+ const h=new Uint32Array(initial),w=new Uint32Array(64),buf=new Uint8Array(64)
+ let n=0,size=0
+ const rot=(a,b)=>a>>>b|a<<(32-b)
+ function step(){
+  for(let i=0;i<16;i++)w[i]=buf[4*i]<<24|buf[4*i+1]<<16|buf[4*i+2]<<8|buf[4*i+3]
+  for(let i=16;i<64;i++){
+   const x=w[i-15],y=w[i-2]
+   w[i]=w[i-16]+(rot(x,7)^rot(x,18)^x>>>3)+w[i-7]+(rot(y,17)^rot(y,19)^y>>>10)
+  }
+  let a=h[0],b=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],z=h[7]
+  for(let i=0;i<64;i++){
+   const t=z+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+constants[i]+w[i]
+   const u=(rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c))
+   z=g;g=f;f=e;e=(d+t)>>>0;d=c;c=b;b=a;a=(t+u)>>>0
+  }
+  h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=z;n=0
+ }
+ function update(bytes){
+  size+=bytes.length
+  for(let i=0;i<bytes.length;i++){buf[n++]=bytes[i];if(n===64)step()}
+ }
+ function end(){
+  const pad=new Uint8Array(1+(119-size%64)%64+8)
+  pad[0]=128
+  const bits=size*8,view=new DataView(pad.buffer)
+  view.setUint32(pad.length-8,Math.floor(bits/4294967296));view.setUint32(pad.length-4,bits>>>0)
+  update(pad)
+  return Array.from(h,x=>x.toString(16).padStart(8,'0')).join('')
+ }
+ return {update,end}
+}
+const enc=new TextEncoder()
+let nextRequest=0
+function remoteId(header){
+ const first=header.slice(1).split(/\s/)[0]
+ const pdb=first.match(/^pdb\|([0-9A-Z]{4})\|([a-zA-Z0-9]+)$/)
+ return pdb?pdb[1]+'_'+pdb[2]:first
+}
+async function fromNCBI(batch,job){
+ const acc=new Map(batch.map(r=>[r[0],r]))
+ const url='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&tool=krseaweeddb&id='+encodeURIComponent([...acc.keys()].join(','))
+ for(let attempt=0;attempt<4;attempt++){
+  await new Promise(ok=>setTimeout(ok,Math.max(0,nextRequest-Date.now())))
+  nextRequest=Date.now()+750
+  let res
+  if(job?.stop)throw Error()
+  if(job)job.abort=new AbortController()
+  try{res=await fetch(url,{signal:job?.abort.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})}
+  catch{if(job?.stop||attempt===3)throw Error();nextRequest=Date.now()+2000*2**attempt;continue}
+  if([429,500,502,503,504].includes(res.status)){
+   nextRequest=Date.now()+Math.max(2000*2**attempt,res.status===429?30000:0,1000*Number(res.headers.get('Retry-After')||0))
+   continue
+  }
+  if(!res.ok)throw Error()
+  const values=Object.create(null)
+  const reader=res.body.pipeThrough(new TextDecoderStream()).getReader()
+  let carry='',head='',seq=[],size=0
+  function finish(){
+   if(!head)return
+   const id=remoteId(head)
+   if(!acc.has(id)||size!==acc.get(id)[2]||values[id])throw Error()
+   values[id]=[head,seq.join('')];seq=[];size=0
+  }
+  function read(line){
+   if(line.startsWith('>')){finish();head=line;return}
+   if(!line)return
+   if(!head||!/^[ACGTURYSWKMBDHVN*-]+$/i.test(line))throw Error()
+   size+=line.length;seq.push(line)
+  }
+  try{
+   for(;;){
+    const {done,value}=await reader.read()
+    if(done)break
+    const lines=(carry+value).split(/\r?\n/);carry=lines.pop()
+    for(const line of lines)read(line)
+   }
+   read(carry);finish()
+  }finally{reader.cancel().catch(()=>{})}
+  if(Object.keys(values).length!==batch.length)throw Error()
+  return values
+ }
+ throw Error()
+}
+async function* chunksFor(rows,job){
+ let batch=[],pageID=-1,size=0
+ for(const r of job?rows:[...rows].sort(recordOrder)){
+  const key=r[6]?r[5]:-1
+  if(batch.length&&(pageID!==key||key<0&&(batch.length===70||size+r[2]>2000000))){
+   yield batch;batch=[];size=0
+  }
+  size+=r[2];batch.push(r);pageID=key
+ }
+ if(batch.length)yield batch
+}
+async function assemble(rows,token,notice,job){
+ const signature=shaStream(),fingerprint=shaStream()
+ if(token)signature.update(enc.encode('SWDB1.'+token+'\n'))
+ const files=[]
+ let firstHeader='',pageID=-1,pack=null,strings=[],index=0
+ function flush(last){
+  if(!strings.length)return
+  const bytes=enc.encode(strings.join('')),norm=last?bytes.subarray(0,bytes.length-1):bytes
+  if(token)signature.update(norm)
+  fingerprint.update(norm)
+  files.push(new Blob([files.length?bytes:bytes.slice(enc.encode(firstHeader).length)]))
+  strings=[]
+ }
+ const savedChunks=new Map()
+ async function obtain(batch){
+  if(!batch[0][6])return fromNCBI(batch,job)
+  const key=batch[0][5]
+  if(savedChunks.has(key))return savedChunks.get(key)
+  if(savedChunks.size>=2)savedChunks.delete(savedChunks.keys().next().value)
+  const page=await unpack('s'+key)
+  if(job)savedChunks.set(key,page)
+  return page
+ }
+ for await(const batch of chunksFor(rows,job)){
+  if(job?.stop)throw Error()
+  if(index)flush(false)
+  notice.textContent='서열 확인 중 · '+fmt(index)+' / '+fmt(rows.length)+'건'
+  pack=await obtain(batch)
+  for(const r of batch){
+   const [header,seq]=pack[r[0]]
+   if(remoteId(header)!==r[0]||seq.length!==r[2])throw Error()
+   if(!index)firstHeader=header
+   strings.push(fas({header,seq}));index++
+  }
+  pack=null
+ }
+ flush(true)
+ const tag=token?' SWDB1.'+token+'.'+signature.end().slice(0,32):''
+ return {blob:new Blob([firstHeader+tag,...files],{type:'text/plain'}),hash:fingerprint.end()}
+}
+const PART_TARGET=128000000
+let transfer=null
+const recordOrder=(a,b)=>(a[6]?a[5]:1e6)-(b[6]?b[5]:1e6)
+const recordBytes=r=>r[6]||r[11]||0
+const seqNum=(i,n)=>String(i).padStart(Math.max(3,String(n).length),'0')
+function splitPlan(rows,name,scope,f,snapshot,limit=BYTE_LIMIT,target=PART_TARGET){
+ const tokenFor=part=>{try{return settingsToken(scope,f,snapshot,part)}catch{return ''}}
+ const token=tokenFor(),single=totalBytes(rows)+(token?token.length+40:0)
+ if(single<=limit)return {parts:[{rows,token,name:dated(name),estimate:single}],sum:single}
+ const maxPad=tokenFor([rows.length,rows.length]).length+40
+ const groups=[],pop=new Map()
+ const sorted=[...rows].sort((a,b)=>{
+  const x=details(a).query,y=details(b).query
+  return x<y?-1:x>y?1:a[0]<b[0]?-1:a[0]>b[0]?1:0
+ })
+ const cap=Math.min(target,limit)-maxPad
+ let part=[],bytes=0
+ function flush(){if(part.length)groups.push(part);part=[];bytes=0}
+ for(let i=0;i<sorted.length;){
+  const start=i,key=details(sorted[i]).query
+  while(i<sorted.length&&details(sorted[i]).query===key)i++
+  const unit=sorted.slice(start,i),sum=totalBytes(unit)
+  if(bytes+sum>cap)flush()
+  for(const r of unit){
+   const weight=recordBytes(r)
+   if(!weight||weight+maxPad>limit)throw Error('서열 '+r[0]+' 한 건이 파일 상한을 초과합니다. 이 기록은 분할하거나 저장할 수 없습니다. 선택에서 제외해 주세요.')
+   if(bytes+weight>cap)flush()
+   part.push(r);bytes+=weight
+  }
+  if(sum>cap)flush()
+ }
+ flush()
+ for(const group of groups)for(const key of new Set(group.map(r=>details(r).query)))pop.set(key,(pop.get(key)||0)+1)
+ const positions=new Map()
+ let sum=0
+ const n=groups.length
+ const parts=groups.map((block,i)=>{
+  const token=tokenFor([i+1,n]),estimate=totalBytes(block)+(token?token.length+40:0)
+  const suffix='_part-'+seqNum(i+1,n)+'-of-'+seqNum(n,n)
+  sum+=estimate
+  const names=[...new Set(block.map(r=>details(r).query))].map(key=>{
+   positions.set(key,(positions.get(key)||0)+1)
+   return key+(pop.get(key)>1?' (종 '+positions.get(key)+'/'+pop.get(key)+')':'')
+  })
+  return {rows:block,names,name:dated(name.replace(/\.(fas|txt)$/,suffix+'.$1')),token,estimate,state:'대기'}
+ })
+ return {parts,sum}
+}
+function receiveFile(blob,filename){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a)
+ try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
+}
+function reflect(job){
+ const panel=el('partsPanel')
+ panel.hidden=false
+ const n=job.parts.length,done=job.parts.filter(x=>x.state==='저장 확인').length
+ const pending=job.parts.filter(x=>x.state==='저장 요청').length
+ el('partSummary').textContent='분할 파일 '+n+'개 · 저장 확인 '+done+'개 · 브라우저 확인 필요 '+pending+'개 · 남은 파일 '+(n-done-pending)+'개'
+ el('partStatus').textContent=job.message||''
+ el('takeRest').disabled=busy||!job.parts.some(p=>['대기','중단','실패'].includes(p.state))
+ el('stopParts').disabled=!busy||job.stop
+ el('closeParts').disabled=busy
+ const box=el('partsList');box.replaceChildren()
+ job.parts.forEach((v,i)=>{
+  const line=document.createElement('li'),label=document.createElement('span')
+  label.textContent=v.name+' · '+fmt(v.rows.length)+'건 · '+(v.actual?'':'예상 ')+fileSize(v.actual||v.estimate)+' · '+v.state
+  if(v.actual&&v.estimate!==v.actual)label.textContent+=' · 예상과 실제 용량이 달라졌습니다.'
+  line.append(label)
+  function action(s,click){
+   const b=document.createElement('button');b.textContent=s;b.disabled=busy;b.onclick=click;line.append(b)
+  }
+  if(v.state==='저장 요청')action('받음 확인',()=>{v.state='저장 확인';reflect(job)})
+  if(['저장 요청','실패','중단','대기'].includes(v.state))action(v.state==='저장 요청'?'이 파일만 다시 요청':'이 파일만 받기',()=>runParts(job,i))
+  box.append(line)
+ })
+}
+async function chooseFolder(){
+ if(!el('folderSave').checked)return null
+ return window.showDirectoryPicker({mode:'readwrite',id:'marine-fasta'})
+}
+async function storePart(job,v,blob){
+ if(!job.dir){
+  receiveFile(blob,v.name);v.state='저장 요청'
+  return
+ }
+ let exists=true
+ try{await job.dir.getFileHandle(v.name)}catch(e){if(e.name!=='NotFoundError')throw e;exists=false}
+ if(exists)throw Error('같은 이름의 파일이 있습니다. 기존 파일은 덮어쓰지 않습니다. 파일을 확인한 뒤 다른 폴더를 선택해 주세요.')
+ let file,stream,closed=false
+ try{
+  file=await job.dir.getFileHandle(v.name,{create:true})
+  stream=await file.createWritable()
+  await stream.write(blob)
+  if(job.stop)throw Error()
+  await stream.close();closed=true
+  if((await file.getFile()).size!==blob.size)throw Error()
+  v.state='저장 확인'
+ }catch(e){
+  if(stream&&!closed)await stream.abort().catch(()=>{})
+  if(file&&!closed)try{if(!(await file.getFile()).size)await job.dir.removeEntry(v.name)}catch{}
+  throw e
+ }
+}
+async function runParts(job,only=null){
+ if(busy||transfer!==job)return
+ job.stop=false;busy=true;job.message='현재 파일을 준비하고 있습니다.'
+ let v=null
+ try{
+  const picker=job.askFolder?chooseFolder():null
+  reflect(job)
+  if(picker){job.dir=await picker;job.askFolder=false}
+  if(job.stop){job.message='중단했습니다.';return}
+  for(let i=0;i<job.parts.length&&!job.stop;i++){
+   const next=job.parts[i]
+   if(next.state==='저장 확인'||(only===null?next.state==='저장 요청':only!==i))continue
+   v=next;v.state='처리 중';job.message=fmt(i+1)+' / '+fmt(job.parts.length)+' 파일을 준비하고 있습니다.';reflect(job)
+   const result=await assemble(v.rows,v.token,el('partStatus'),job)
+   if(job.stop)throw Error()
+   if(result.blob.size>BYTE_LIMIT||(!v.rows.some(r=>!r[6])&&result.blob.size!==v.estimate))throw Error()
+   v.actual=result.blob.size
+   await storePart(job,v,result.blob)
+   result.blob=null
+   await remember(null,job.scope,job.filters,job.snapshot,result.hash)
+   v=null;reflect(job)
+   if(!job.dir&&only===null&&i<job.parts.length-1)await new Promise(ok=>setTimeout(ok,2600))
+  }
+  job.message=job.stop?'중단했습니다. 남은 파일만 이어서 받을 수 있습니다.':job.parts.some(p=>p.state==='저장 요청')?'브라우저의 다운로드 목록에서 실제 파일을 확인해 주세요. 차단된 파일만 다시 요청할 수 있습니다.':'파일별 저장 상태를 확인해 주세요.'
+ }catch(e){
+  if(v)v.state=job.stop?'중단':'실패'
+  if(job.dir&&v&&e.name!=='AbortError'&&!job.stop){job.dir=null;job.askFolder=true}
+  job.message=job.stop||e.name==='AbortError'?'중단했습니다. 남은 파일만 이어서 받을 수 있습니다.':e.message.startsWith('같은 이름')?e.message:'저장하지 못했습니다. 네트워크, 다운로드 권한 및 저장 공간을 확인하고 남은 파일만 다시 받아 주세요.'
+ }finally{busy=false;reflect(job)}
+}
+el('stopParts').onclick=()=>{
+ if(!transfer||!busy)return
+ transfer.stop=true;transfer.abort?.abort();el('stopParts').disabled=true
+ el('partStatus').textContent='진행 중인 요청을 중단하고 있습니다.'
+}
+el('takeRest').onclick=()=>runParts(transfer)
+el('closeParts').onclick=()=>{if(!busy){transfer=null;el('partsPanel').hidden=true;el('partsList').replaceChildren()}}
+async function download(rows,name,scope='selected',filters=filtersNow()){
+ if(!rows.length||busy)return
+ rows=rows.filter(dna);if(!rows.length)return
  const notice=el('compare').hidden?el('historyMsg'):el('fileMsg')
- notice.textContent=''
- try{text=await attachSettings(raw,scope,filters,snapshot)}
- catch{notice.textContent='검색 조건이 너무 길거나 저장할 수 없어 서열만 다운로드합니다. 비교 시 조건을 직접 확인해 주세요.'}
- a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
- a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),2000)
- remember(raw,scope,filters,snapshot)
+ const snapshot=db.success
+ let plan
+ try{plan=splitPlan(rows,name,scope,filters,snapshot)}catch(e){notice.textContent=e.message;return}
+ const multi=plan.parts.length>1
+ if(multi&&transfer&&transfer.parts.some(p=>p.state!=='저장 확인')){
+  el('partStatus').textContent='앞선 분할 작업을 이어서 받거나 목록을 닫고 새로 시작해 주세요.'
+  el('partsPanel').scrollIntoView({block:'center'});return
+ }
+ busy=true
+ try{
+  const remote=rows.some(r=>!r[6])
+  if(!await confirmLarge(rows.length,plan.sum,remote,plan.parts))return
+  if(multi){
+   transfer={...plan,scope,filters,snapshot,askFolder:el('folderSave').checked,dir:null,stop:false}
+   busy=false
+   const running=runParts(transfer)
+   el('partsPanel').scrollIntoView({block:'center'});await running;return
+  }
+  const {token,estimate}=plan.parts[0]
+  notice.textContent='등록번호와 서열을 대조하고 있습니다.'
+  const {blob,hash}=await assemble(rows,token,notice)
+  if(!remote&&blob.size!==estimate||blob.size>BYTE_LIMIT)throw Error()
+  receiveFile(blob,plan.parts[0].name)
+  notice.textContent=token?'':'검색 조건을 저장할 수 없어 서열만 받았습니다.'
+  remember(null,scope,filters,snapshot,hash)
+ }catch{notice.textContent='파일 검증을 마치지 못했습니다. 부분 파일은 저장하지 않았습니다.'}
+ finally{busy=false}
 }
 el('save').onclick=()=>download(checked(),'selected-sequences.fas')
 el('bulk').onclick=()=>download(shown,'search-results.txt','all')
-el('rows').onclick=e=>{if(e.target.matches('button[data-index]')){const r=shown[e.target.dataset.index];download([r],r.acc+'.txt','single')}}
-
-const pilot='NCBI Nucleotide · 국내 목록 중 3종 시범 조회 / 별도 검증용 6건 · rbcL CDS'
-const filtersNow=()=>({tab,keyword:el('q').value,...Object.fromEntries(Object.keys(fields).map(k=>[k,el(k).value]))})
-function matches(r,f){
- const kw=f.keyword.trim().toLowerCase()
- return r.state===(f.tab==='전체'?'일치':f.tab)&&keywordMatch(r,kw)!==null&&Object.keys(fields).every(k=>!f[k]||value(r,k)===f[k])
-}
+el('rows').onclick=e=>{if(e.target.matches('button[data-index]')){const r=shown[e.target.dataset.index];download([r],r[0]+'.txt','single')}}
+const pilot='NCBI Nucleotide · 원본 등록 기록'
+const filtersNow=()=>({tab:'전체',keyword:el('q').value,...Object.fromEntries(Object.keys(fields).map(k=>[k,el(k).value]))})
 function labelQuery(f){
- return [f.tab,f.keyword,...Object.keys(fields).map(k=>f[k]&&fields[k]+' '+(f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')
+ return [f.tab==='전체'?'':'이전 범위 '+f.tab,f.keyword,...Object.keys(fields).map(k=>f[k]&&fields[k]+' '+(f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')||'전체'
 }
 function tag(h,k){return (h.match(new RegExp('\\['+k+'=([^\\]]+)\\]','i'))||[])[1]||''}
 function describe(r){
  const h=r.header
  const id=h.split(/\s/)[0].replace(/^>/,'')
- const acc=r.acc||id.match(/(?:^|\|)([A-Z]{1,6}_?\d{4,}(?:\.\d+)?)(?=_cds_|[|:]|$)/i)?.[1]?.toUpperCase()
+ const acc=r.acc||(id.startsWith('pdb|')?remoteId(h):'')||id.match(/(?:^|\|)([A-Z][A-Z0-9_]*\d{4,}(?:\.\d+)?)(?=_cds_|[|:]|$)/i)?.[1]?.toUpperCase()
  if(!acc)throw Error('GenBank 등록번호를 확인할 수 없는 헤더가 있습니다.')
  const protein=tag(h,'protein_id')||id.match(/_cds_([^_]+)_\d+$/)?.[1]||''
- return {acc,protein,location:tag(h,'location')||id.split(':')[1]||'',gene:tag(h,'gene'),kind:tag(h,'gbkey')||(/_cds_/i.test(id)?'CDS':''),organism:r.name||tag(h,'organism'),tax:r.tax||'',product:tag(h,'protein'),frame:tag(h,'frame'),sequence:r.seq}
+ return {acc,note:h,protein,location:tag(h,'location')||id.split(':')[1]||'',gene:tag(h,'gene'),kind:tag(h,'gbkey')||(/_cds_/i.test(id)?'CDS':''),organism:r.name||tag(h,'organism'),tax:r.tax||'',product:tag(h,'protein'),frame:tag(h,'frame'),sequence:r.seq}
 }
 const stem=s=>s.replace(/\.\d+$/,'')
 const ident=r=>[r.acc,r.protein,r.gene,r.kind,r.location].join('|')
@@ -268,7 +866,7 @@ function parseFile(text){
   if(!h.trim()||!seq||!/^[ACGTRYSWKMBDHVNU-]+$/.test(seq))throw Error('비어 있거나 잘못된 염기서열이 있습니다.')
   return describe({header:'>'+h.trim(),seq})
  })
- if(!rows.length||rows.length>5000)throw Error('1~5,000건의 FASTA 파일을 선택해 주세요.')
+ if(!rows.length||rows.length>150000)throw Error('1~150,000건의 FASTA 파일을 선택해 주세요.')
  if(new Set(rows.map(ident)).size!==rows.length)throw Error('중복된 식별자가 있습니다. 구간이나 단백질 ID가 구별되는 파일을 선택해 주세요.')
  return rows
 }
@@ -279,19 +877,19 @@ async function digest(sequence){
 }
 const historyKey='seaweed-dna.searches.v1',limit=30
 const fingerprint=text=>digest(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,''))
-const validFilters=f=>['전체','일치','검증용','검토 필요'].includes(f?.tab)&&['keyword',...Object.keys(fields)].every(k=>typeof f[k]==='string'&&f[k].length<=4096)
+const validFilters=f=>['전체','일치','바로 받기','검토 필요'].includes(f?.tab)&&['keyword',...Object.keys(fields)].every(k=>typeof f[k]==='string'&&f[k].length<=4096)
 function historyEntries(){
  const rows=JSON.parse(localStorage.getItem(historyKey)||'[]')
  if(!Array.isArray(rows))throw Error()
  return rows.slice(0,limit).filter(x=>validFilters(x?.filters)&&/^[0-9a-f]{64}$/.test(x.hash)&&scopeKeys.includes(x.scope)&&typeof x.snapshotKST==='string')
 }
 let generation=0
-async function remember(text,scope,filters,snapshotKST){
+async function remember(text,scope,filters,snapshotKST,precomputed){
  el('clearMsg').textContent=''
  const current=generation
  try{
   if(!validFilters(filters)||!snapshotKST)throw Error()
-  const hash=await fingerprint(text)
+  const hash=precomputed||await fingerprint(text)
   if(current!==generation)return
   const rest=historyEntries().filter(x=>x.hash!==hash||x.scope!==scope||JSON.stringify(x.filters)!==JSON.stringify(filters))
   localStorage.setItem(historyKey,JSON.stringify([{hash,scope,filters,snapshotKST},...rest].slice(0,limit)))
@@ -309,7 +907,7 @@ el('clearHistory').onclick=()=>{
 }
 
 let previous=null,revision=0
-const describeScope=m=>labelQuery(m.filters)+' / '+scopeNames[m.scope]+' · '+m.snapshotKST+' KST'
+const describeScope=m=>labelQuery(m.filters)+' / '+scopeNames[m.scope]+(m.part?' 중 일부 '+m.part.join('/')+' · 이 파일에 담긴 부분만 비교합니다.':'')+' · '+m.snapshotKST+' KST'
 function showChoices(){
  const box=el('choices')
  box.replaceChildren();box.hidden=true
@@ -335,6 +933,64 @@ function refreshCompare(){
  el('diff').textContent=undecided?'조건 선택 후 비교':m?'저장된 조건으로 비교':'현재 검색 조건으로 비교'
  el('diff').disabled=!previous||undecided||!db.success
 }
+async function readArchive(file,run){
+ const rawHash=shaStream(),signed=shaStream(),old=[],seen=new Set()
+ let first=true,tag=null,invalid=false,carry='',processed=0,position=0
+ const reader=file.stream().pipeThrough(new TextDecoderStream()).getReader()
+ function record(s,last){
+  if(first){
+   if(!s.startsWith('>'))throw Error('FASTA 헤더로 시작하는 파일을 선택해 주세요.')
+   const nl=s.indexOf('\n'),line=s.slice(0,nl),i=line.search(/ SWDB\d+\./)
+   if(i>=0){
+    tag=/^ SWDB1\.([\w-]{1,2400})\.([a-f0-9]{32})$/.exec(line.slice(i))
+    if(tag)signed.update(enc.encode('SWDB1.'+tag[1]+'\n'))
+    else invalid=true
+    s=line.slice(0,i)+s.slice(nl)
+   }
+   first=false
+  }
+  if(last)s=s.replace(/\n+$/,'')
+  const bytes=enc.encode(s)
+  rawHash.update(bytes);if(tag)signed.update(bytes)
+  const [x]=parseFile(s)
+  const key=ident(x)
+  if(seen.has(key))throw Error('중복된 식별자가 있습니다.')
+  seen.add(key)
+  const seqHash=shaStream(),headHash=shaStream()
+  seqHash.update(enc.encode(x.sequence));headHash.update(enc.encode(x.note))
+  old.push({acc:x.acc,kind:x.kind,protein:x.protein,location:x.location,gene:x.gene,organism:x.organism,seqHash:seqHash.end().slice(0,32),headHash:headHash.end().slice(0,16)})
+ }
+ try{
+  for(;;){
+   const {done,value}=await reader.read()
+   if(run!==revision)throw Error()
+   let part=value||''
+   if(carry.endsWith('\r')){carry=carry.slice(0,-1);part='\r'+part}
+   const ends=!done&&part.endsWith('\r')
+   carry+=(ends?part.slice(0,-1):part).replace(/\r\n?/g,'\n')+(ends?'\r':'')
+   let at=0,next
+   while((next=carry.indexOf('\n>',position))>=0){
+    record(carry.slice(at,next+1),false);position=at=next+1
+   }
+   carry=carry.slice(at);position=Math.max(0,carry.length-2)
+   if(carry.length>60000000)throw Error('개별 서열이 60 MB를 넘습니다. 더 작은 파일을 선택해 주세요.')
+   if(done)break
+   if(old.length-processed>4000){
+    processed=old.length;el('hint').textContent='파일을 읽고 있습니다. '+fmt(processed)+'건'
+    await new Promise(ok=>setTimeout(ok,0))
+   }
+  }
+  record(carry,true)
+ }finally{reader.cancel().catch(()=>{})}
+ let meta=null
+ if(tag){
+  try{
+   if(signed.end().slice(0,32)!==tag[2])throw Error()
+   meta=decodeMeta(tag[1]);if(meta.scope==='single'&&old.length!==1)throw Error()
+  }catch{meta=null;invalid=true}
+ }
+ return {old,meta,invalid,hash:rawHash.end()}
+}
 async function readPast(){
  const run=++revision
  previous=null;showChoices();refreshCompare()
@@ -342,11 +998,13 @@ async function readPast(){
  el('hint').textContent=file?'파일을 확인하고 있습니다.':''
  if(!file)return
  try{
-  if(!/\.(txt|fas|fasta|fna)$/i.test(file.name)||file.size>20000000)throw Error('20 MB 이하의 FASTA 파일을 선택해 주세요.')
-  const {text,meta:inFile,invalid}=await splitSettings(await file.text()),old=parseFile(text)
+  if(!/\.(txt|fas|fasta|fna)$/i.test(file.name))throw Error('FASTA 형식의 파일을 선택해 주세요.')
+  const {old,meta:inFile,invalid,hash}=file.size>12000000?await readArchive(file,run):await (async()=>{
+   const split=await splitSettings(await file.text())
+   return {...split,old:parseFile(split.text),hash:await fingerprint(split.text)}
+  })()
   let meta=inFile||null,choices=inFile?[inFile]:[],blocked=false
   if(!inFile&&!invalid)try{
-   const hash=await fingerprint(text)
    choices=historyEntries().filter(x=>x.hash===hash)
    if(choices.length)meta=choices.length===1?choices[0]:undefined
   }catch{blocked=true}
@@ -355,7 +1013,11 @@ async function readPast(){
   for(const x of old){
    if(x.gene)hints.add(x.gene)
    if(x.organism)hints.add(x.organism)
-   for(const r of data)if(stem(r.acc)===stem(x.acc)){hints.add(r.name);if(r.gene)hints.add(r.gene)}
+
+  }
+  if(!meta){
+   const stems=new Set(old.slice(0,100).map(v=>stem(v.acc)))
+   for(const r of records)if(stems.has(stem(r[0]))){hints.add(details(r).name);if(r[4]>1)hints.add(geneSets[r[4]][0])}
   }
   previous={old,meta,choices}
   showChoices()
@@ -368,83 +1030,66 @@ el('past').onchange=readPast
 el('discard').onclick=()=>{el('past').value='';readPast()}
 window.addEventListener('pagehide',()=>el('discard').click())
 
-function rank(a,b){
- if(stem(a.acc)!==stem(b.acc))return 0
- if(a.kind&&b.kind&&a.kind!==b.kind)return 0
- const protein=a.protein&&b.protein&&stem(a.protein)===stem(b.protein)
- const locus=a.location&&b.location&&a.location===b.location
- if(protein&&locus)return 5
- if(protein)return 4
- if(locus)return 3
- if(!a.protein&&!a.location&&(!a.gene||a.gene===b.gene))return 2
- if(a.sequence===b.sequence&&a.gene&&a.gene===b.gene)return 1
- return 0
-}
-function compareRows(old,rows){
- const current=rows.map(describe),pairs=new Map(),taken=new Set()
- const groups=new Map()
- current.forEach((r,j)=>{const k=stem(r.acc);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(j)})
- for(let score=5;score>0;score--){
-  const potential=new Map()
-  old.forEach((a,i)=>{
-   if(pairs.has(i))return
-   const js=(groups.get(stem(a.acc))||[]).filter(j=>!taken.has(j)&&rank(a,current[j])===score)
-   if(js.length!==1)return
-   const j=js[0]
-   potential.set(j,potential.has(j)?null:i)
-  })
-  for(const [j,i] of potential)if(i!==null){pairs.set(i,j);taken.add(j)}
- }
- const changed=[],same=[],missing=[],added=[],notes=new Map()
- old.forEach((a,i)=>{
-  if(!pairs.has(i)){missing.push(a);return}
-  const j=pairs.get(i),b=current[j]
-  const reasons=[]
-  if(a.acc!==b.acc&&a.acc.includes('.'))reasons.push('버전 변경 · '+a.acc+' → '+b.acc)
-  if(a.sequence!==b.sequence)reasons.push('서열')
-  for(const [k,title] of Object.entries({protein:'단백질 ID',location:'구간',gene:'유전자',kind:'유형',organism:'학명',tax:'분류',product:'단백질명',frame:'프레임'})){
-   if((a[k]||a.kind==='CDS'&&!['organism','tax'].includes(k))&&a[k]!==b[k])reasons.push(title)
-  }
-  if(reasons.length&&a.acc===b.acc&&a.sequence===b.sequence)reasons.unshift('동일 버전 · 주석 변경')
-  if(reasons.length){changed.push(rows[j]);notes.set(rows[j],reasons.join(', '))}
-  else same.push(rows[j])
- })
- rows.forEach((r,i)=>{if(!taken.has(i))added.push(r)})
- return {added,changed,same,missing,notes}
-}
 function restore(f){
- tab=f.tab;el('q').value=f.keyword
- for(const k in fields){
-  options(k,k==='species'&&f.genus?data.filter(r=>value(r,'genus')===f.genus):data)
-  if(f[k]&&![...el(k).options].some(o=>o.value===f[k]))el(k).add(new Option(f[k]+' (현재 없음)',f[k]))
-  el(k).value=f[k]
- }
- render(true)
+ el('q').value=f.keyword
+ cascade(f)
+ render()
 }
-el('diff').onclick=()=>{
+el('diff').onclick=async()=>{
  if(!previous||previous.meta===undefined||!db.success)return
  const {old,meta}=previous
  if(meta)restore(meta.filters)
- const f=filtersNow(),latest=data.filter(r=>matches(r,f))
- const {added,changed,same,missing,notes}=compareRows(old,latest)
+ const current=revision,baseRows=shown,f=meta?.filters||filtersNow()
+ // A legacy scope is valid for this comparison and its downloads only.
+ const latest=f.tab==='전체'?baseRows:baseRows.filter(compile(f))
+ const needed=new Set(old.map(x=>stem(x.acc))),lookup=new Map()
+ for(const r of latest)if(needed.has(stem(r[0])))lookup.set(stem(r[0]),r)
+ const same=[],changed=[],missing=[],uncertain=[],taken=new Set(),notes=new Map()
+ for(const a of old){
+  const r=lookup.get(stem(a.acc))
+  if(!r){missing.push(a);continue}
+  taken.add(r)
+  if(a.kind||a.location||a.protein){uncertain.push(r);notes.set(r,'기존 구간과 현재 원본의 단위가 다릅니다.');continue}
+  if(a.acc.includes('.')&&a.acc!==r[0]){changed.push(r);notes.set(r,'버전 변경 · '+a.acc+' → '+r[0]);continue}
+  if(!r[7]){uncertain.push(r);notes.set(r,'등록번호 일치 · 사이트 보관본이 없어 염기는 미대조입니다.');continue}
+  if((a.seqHash||(await digest(a.sequence)).slice(0,32))!==r[7]){changed.push(r);notes.set(r,'염기서열 변경');continue}
+  if((a.note||a.headHash)&&r[10]&&(a.headHash||(await digest(a.note)).slice(0,16))!==r[10]){changed.push(r);notes.set(r,'동일 버전 · 정의 줄 변경');continue}
+  same.push(r)
+ }
+ if(current!==revision||baseRows!==shown||meta!==previous?.meta)return
+ const added=latest.filter(r=>!taken.has(r)&&dna(r))
  const report=el('report');report.replaceChildren()
  el('resultTitle').focus()
  function add(tag,text,parent=report){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
- add('p','마지막 성공 '+db.success+' KST · 이 사이트 시범 표본 · 현재 조건 전체 '+latest.length+'건')
- add('p','신규 '+added.length+' · 변경 '+changed.length+' · 동일 '+same.length+' · 현재 목록에서 확인 안 됨 '+missing.length)
- add('p','‘신규’는 예전 파일에 없던 기록입니다. NCBI 신규 공개 시점은 확인하지 않았습니다. 이전에 선택하지 않은 기록도 포함될 수 있습니다.')
- if(missing.length)add('p','현재 조건 밖이거나 구간을 확정할 수 없는 기록입니다. 삭제를 의미하지 않으며 최신 전체 파일에 포함하지 않습니다.')
+ if(f.tab!=='전체')add('p','이전 범위 ‘'+f.tab+'’는 이 비교와 비교 결과 다운로드에만 적용합니다.')
+ add('p','목록 수집 '+db.success+' KST · 현재 조건 '+fmt(latest.length)+'건')
+ add('p','신규 '+fmt(added.length)+' · 변경 '+fmt(changed.length)+' · 동일 '+fmt(same.length)+' · 현재 목록에서 확인 안 됨 '+fmt(missing.length)+' · 대조 필요 '+fmt(uncertain.length))
+ if(meta?.part)add('p','분할 파일 '+meta.part.join('/')+'개 중 한 파일만 비교합니다. 다른 파일에 담긴 기록도 신규로 표시될 수 있습니다.')
+ add('p','신규는 예전 파일에 없던 등록 기록입니다. NCBI 신규 공개 시점을 뜻하지 않습니다. 구간 파일과 원본은 직접 비교하지 않습니다.')
+ if(missing.length)add('p','현재 조건 밖의 기록도 포함됩니다. 삭제를 뜻하지 않으며 최신 파일에 섞지 않습니다.')
  const actions=add('nav','')
  for(const [rows,label,name] of [[added,'새로 추가된 서열만 받기','new-sequences'],[changed,'변경된 서열 받기','changed-sequences'],[latest,'현재 조건의 최신 전체 받기','latest-results']]){
-  const b=add('button',label+' ('+rows.length+'건)',actions);b.disabled=!rows.length;b.onclick=()=>download(rows,name+'.txt',rows===latest?'all':rows===added?'added':'changed')
+  const b=add('button',label+' ('+fmt(rows.reduce((n,r)=>n+Number(dna(r)),0))+'건)',actions)
+  b.disabled=!rows.some(dna)
+  b.onclick=()=>download(rows,name+'.txt',rows===latest?'all':rows===added?'added':'changed',f)
  }
-
- for(const [list,title] of [[added,'신규'],[changed,'새 버전 또는 변경'],[same,'동일'],[missing,'현재 목록에서 확인 안 됨']]){
-  const d=add('details','');add('summary',title+' '+list.length+'건',d)
-  for(const r of list)add('div',caption(list===missing?r:describe(r))+(notes.has(r)?' · '+notes.get(r):''),d)
+ if(latest.length&&!latest.some(dna))add('p','프로젝트 대표 기록에는 서열 본문이 없습니다. 검색에서 구성 서열 보기를 이용해 주세요.')
+ for(const [list,title] of [[added,'신규'],[changed,'새 버전 또는 변경'],[same,'동일'],[missing,'현재 목록에서 확인 안 됨'],[uncertain,'대조 필요']]){
+  const d=add('details','');add('summary',title+' '+fmt(list.length)+'건',d)
+  let start=0
+  const more=add('button','다음 50건',d)
+  function chunk(){
+   more.remove()
+   for(const r of list.slice(start,start+50)){
+    const li=add('div','',d)
+    if(list===missing)li.textContent=caption(r)
+    else{const a=add('a',r[0]+' · '+details(r).name,li);a.href=ncbi(r[0]);a.target='_blank';a.rel='noopener';if(notes.has(r))li.append(' · '+notes.get(r))}
+   }
+   start+=50;if(start<list.length)d.append(more)
+  }
+  more.onclick=chunk;chunk()
  }
 }
-
 const modes=[el('searchMode'),el('compareMode')]
 function activate(i){
  modes.forEach((t,j)=>{
@@ -464,5 +1109,5 @@ modes.forEach((t,i)=>{
 })
 el('adjust').onclick=()=>{activate(0);el('filters').open=true;el('q').focus()}
 el('past').value=''
-last();render()
+init()
 </script></html>
