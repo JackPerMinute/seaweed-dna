@@ -2,7 +2,7 @@ name: Marine data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 19 * * 0'
+    - cron: '2-59/5 * * * *'
 permissions:
   contents: write
   pages: write
