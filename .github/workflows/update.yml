@@ -99,15 +99,19 @@ jobs:
               added={active[k] for k in active.keys()-before.keys()} if last else set()
               rows=set(active.values())
               recent=rows & ids
-              dates=lookup({a for a in recent|added if a.endswith('.1')})
+              wanted={a for a in recent|added if a.endswith('.1')}
+              dates={a:d for a,d in previous.get('new',[]) if a in wanted and start<=d<=day}
+              dates.update(lookup(wanted-dates.keys()))
               feed=dict(start=start,end=day,snapshot=stamp,since=previous.get('since') or s.now(),checked=s.now())
               for kind in ['version','late']:
                   feed[kind]=[e for e in previous.get(kind,[]) if e[0] in rows and start<=e[1]<=day]
               feed['version']+=[[a,day,b] for a,b in sorted(changed.items())]
-              feed['late']+=[[a,day,dates[a]] for a in sorted(added) if a in dates and dates[a]<min(last,start)]
+              feed['late']+=[[a,day,dates[a]] for a in sorted(added) if a in dates and dates[a]<last]
               feed['new']=[[a,dates[a]] for a in sorted(recent) if a in dates and start<=dates[a]<=day]
               feed['unknown']=len(recent)-len(feed['new'])
-              feed['undated']=len(added-dates.keys())
+              feed['unresolved']=[e for e in previous.get('unresolved',[]) if e[0] in rows and start<=e[1]<=day and e[0] not in dates]
+              feed['unresolved']+=[[a,day] for a in sorted(added-dates.keys())]
+              feed['undated']=len(feed['unresolved'])
               return feed
 
           def index(folder):
@@ -117,7 +121,7 @@ jobs:
               state=s.get(checkpoint) if checkpoint.exists() else {}
               prior=state.get('recent',{})
               day=s.now()[:10]
-              start=(dt.date.fromisoformat(day)-dt.timedelta(days=6)).isoformat()
+              start=(dt.date.fromisoformat(day)-dt.timedelta(days=89)).isoformat()
               before=index(folder)
               for k,v in state.get('updates',{}).items():
                   if s.kind(v['acc'],v['doc'][2],v['doc'][4],v['doc'][5])=='프로젝트':before.pop(k,None)
