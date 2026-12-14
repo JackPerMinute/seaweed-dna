@@ -2,7 +2,7 @@
 site/index.html을 브라우저에서 열면 저장된 NCBI 공개 기록을 조회할 수 있습니다. Python 3.11 이상에서 의존성 없이 python3 update.py를 실행한 뒤 새로고침하세요.
 
 ## GitHub Pages
-새 공개 저장소의 main 루트에 이 패키지의 내용만 넣으세요. 숨김 폴더 .github도 포함합니다. Settings → Pages → Source에서 GitHub Actions를 선택합니다. main에 Actions의 커밋이 허용되어야 합니다. Actions → Marine data → Run workflow로 처음 배포합니다. 매시 02분부터 5분 간격으로 자동 갱신을 예약합니다. GitHub Actions 상황에 따라 실행이 지연되거나 건너뛸 수 있습니다. 최초 실행 후 Pages URL에서 확인하세요.
+새 공개 저장소의 main 루트에 이 패키지의 내용만 넣으세요. 숨김 폴더 .github도 포함합니다. Settings → Pages → Source에서 GitHub Actions를 선택합니다. main에 Actions의 커밋이 허용되어야 합니다. Actions → Marine data → Run workflow로 처음 배포합니다. 매시 00분에 시범 데이터만 자동 갱신합니다. GitHub Actions 상황에 따라 실행이 지연되거나 건너뛸 수 있습니다. 최초 실행 후 Pages URL에서 확인하세요.
 https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
 ## 데이터
