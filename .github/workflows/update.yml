@@ -25,6 +25,7 @@ jobs:
         continue-on-error: true
         run: python3 update.py
       - name: Save snapshot
+        id: snapshot
         run: |
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -33,12 +34,25 @@ jobs:
             git commit -m 'Update NCBI snapshot'
             git push origin HEAD:main
           fi
+          publish=true
+          if [ "${{ github.event_name }}" = schedule ]; then
+            base=https://jackperminute.github.io/seaweed-dna
+            if curl -fsS --max-time 15 "$base/" -o "$RUNNER_TEMP/live.html" &&
+               cmp -s site/index.html "$RUNNER_TEMP/live.html" &&
+               curl -fsS --max-time 15 "$base/data.js" -o "$RUNNER_TEMP/live.js" &&
+               python3 -c 'import json,sys; read=lambda p:json.loads(open(p).read()[14:])["records"]; sys.exit(read(sys.argv[1]) != read("site/data.js"))' "$RUNNER_TEMP/live.js"; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
           mkdir dist
           cp site/index.html site/data.js dist/
       - uses: actions/upload-pages-artifact@v4
+        if: steps.snapshot.outputs.publish == 'true'
         with:
           path: dist
       - uses: actions/deploy-pages@v4
+        if: steps.snapshot.outputs.publish == 'true'
         id: publish
       - if: steps.update.outcome == 'failure'
         run: exit 1
