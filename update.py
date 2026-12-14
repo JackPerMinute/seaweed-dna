@@ -13,7 +13,7 @@ def request(endpoint,**params):
 def search(name):
     term=f'"{name}"[Organism:noexp] AND rbcL[Gene Name] AND 500:3000[SLEN]'
     result=json.loads(request('esearch',term=term,retmax=3,retmode='json',idtype='acc'))['esearchresult']
-    if not result['idlist'] or result.get('errorlist'):raise ValueError(name)
+    if result.get('errorlist') or 'count' not in result or (not result['idlist'] and int(result['count'])):raise ValueError(name)
     return [a.split('.')[0] for a in result['idlist']]
 
 def fasta(s):
@@ -45,35 +45,41 @@ def fetch(ids):
         name=x.findtext('GBSeq_organism')
         tax=x.findtext('GBSeq_taxonomy')
         if not name or not tax or not '.' in acc:raise ValueError('metadata')
-        out[base]=dict(acc=acc,name=name,tax=tax,gene=gene,header=h,seq=s,updated=x.findtext('GBSeq_update-date'))
+        taxid=next((q.text[6:] for q in x.findall('.//GBQualifier_value') if (q.text or '').startswith('taxon:')),None)
+        out[base]=dict(taxid=taxid,acc=acc,name=name,tax=tax,gene=gene,header=h,seq=s,updated=x.findtext('GBSeq_update-date'))
     if set(ids)!=set(out):raise ValueError('incomplete response')
     return out
 
 pilot={'Pachymeniopsis lanceolata':'홍조류','Ulva australis':'녹조류','Undaria pinnatifida':'갈조류'}
 path=Path('site/data.js')
 prefix='window.marine='
+expected={'Pachymeniopsis lanceolata':'151733','Ulva australis':'111616','Undaria pinnatifida':'74381'}
 def collect(old):
     targets={k:v['query'] for k,v in old.items()}
     targets.update(dict.fromkeys(controls,''))
     for n in pilot:
         for k in search(n):
-            if k not in controls:targets[k]=n
+            if k in targets and targets[k]!=n:raise ValueError('ambiguous accession')
+            targets[k]=n
     data=fetch(list(targets))
     for k,r in data.items():
         q=targets[k]
-        r.update(query=q,group=pilot.get(q,''),state=('검증용' if not q else '일치' if q==r['name'] else '검토 필요'))
+        r.update(query=q,group=pilot.get(q,''),state=('검증용' if not q else '일치' if q==r['name'] and r.get('taxid')==expected.get(q) else '검토 필요'))
     return data
 
 def now():return dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')
 def refresh(loader=collect):
     db=json.loads(path.read_text()[len(prefix):]) if path.exists() else dict(records={},success=None)
     old=db['records']
-    db.update(attempt=now(),origin='GitHub Actions' if os.getenv('GITHUB_ACTIONS')=='true' else '로컬',counts=None)
+    db.update(observations={n:'unknown' for n in pilot},attempt=now(),origin='GitHub Actions' if os.getenv('GITHUB_ACTIONS')=='true' else '로컬',counts=None)
     try:
         data=loader(old)
         if not data or not old.keys()<=data.keys():raise ValueError('partial')
-        counts=[len(data),len(data.keys()-old.keys()),sum(data[k]!=old[k] for k in old)]
+        counts=[len(data),len(data.keys()-old.keys()),sum(data[k]!={**({'taxid':data[k].get('taxid')} if 'taxid' in data[k] else {}),**old[k]} for k in old)]
         if old!=data and old:path.with_name('previous.js').write_bytes(path.read_bytes())
+        for name in pilot:
+            states=[r['state'] for r in data.values() if r['query']==name]
+            db['observations'][name]='hit' if '일치' in states else ('unknown' if states else 'none')
         db.update(records=data,counts=counts,status='성공',success=now())
     except Exception as e:
         db.update(status='실패')
