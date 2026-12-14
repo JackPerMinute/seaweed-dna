@@ -57,6 +57,30 @@ article>span:first-of-type{overflow-wrap:anywhere;min-width:0}
 #searchIssue:not(:empty){border-left:3px solid #ad5715;color:#783f08;background:#fff5e6;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.6}
 aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 @media(max-width:720px){aside #save{order:4;width:100%}}
+#stats>div.withRoster{padding-bottom:51px}
+#stats .statusList{position:absolute;right:5px;bottom:3px;display:grid;place-items:center;min-width:55px;min-height:44px;padding:0 4px;background:transparent}
+#stats .statusList span{border-radius:18px;background:#e1edfc;color:#0757aa;line-height:22px;padding:3px 12px;font-size:13px;font-weight:650}
+#stats .statusList:hover span,#stats .statusList:focus-visible span{background:var(--blue);color:white}
+#statusDialog{margin:auto;padding:0;width:min(520px,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;background:white;border:0;box-shadow:0 20px 70px #0b223245;overflow:hidden}
+#statusDialog[open]{display:flex;flex-direction:column}
+#statusDialog .stBar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;gap:10px}
+#statusDialog h2{font-size:20px;color:#162335;word-break:keep-all;line-height:1.4}
+#statusDialog .stBar small{display:block;font-size:13px;color:#47596f;margin-top:4px}
+#statusDialog button{flex:none;min-height:44px}
+#statusFilter{width:calc(100% - 36px);border:1px solid #ced8e5;background:#f7f9fc;border-radius:14px;margin:0 18px 10px;min-height:44px;padding:10px 14px;font-size:16px}
+#statusEntries{list-style:none;overflow:auto;overscroll-behavior:contain;padding:0 18px 12px;margin:0;min-height:50px}
+#statusEntries li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+#statusEntries i{color:#162335;overflow-wrap:anywhere;font-size:16px}
+#statusEntries small{color:#425d80;font-size:13px;white-space:nowrap}
+.statusList:focus-visible,#statusDialog :focus-visible{outline:3px solid #1759ac;outline-offset:1px}
+#statusEntries:focus-visible{outline-offset:-3px}
+@media(max-width:540px),(max-height:420px){
+ #statusDialog .stBar{padding:8px 12px}
+ #statusDialog h2{font-size:17px}
+ #statusEntries{padding:0 12px 8px}
+ #statusFilter{margin:0 12px 8px;width:calc(100% - 24px)}
+ #statusEntries li{display:grid;justify-content:stretch;gap:3px;padding:10px 0}
+}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div id="searchIssue" role="alert"></div>
 <details id="fieldHelp"><summary>검색 방법 · 필드 검색식</summary>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
@@ -90,6 +114,12 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 <div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="code">식별자·ORF</button><button data-kind="status">주석 상태</button></div>
 <p id="gInfo"></p><div class="gHead"><button id="gAll">전체 유전자</button><span id="gCount" role="status"></span></div>
 <div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script>
+<dialog id="statusDialog" aria-labelledby="statusHeading" aria-describedby="statusTally" closedby="closerequest">
+<div class="stBar"><div><h2 id="statusHeading"></h2><small id="statusTally" role="status"></small></div><button id="statusClose" type="button" autofocus>닫기</button></div>
+<input id="statusFilter" type="search" placeholder="목록 안에서 학명 검색" aria-label="목록 안에서 학명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
+<ul id="statusEntries" tabindex="0" aria-label="학명과 확인 상태"></ul>
+</dialog>
+<script type="application/json" id="publicStatuses">[["Acrochaetium microscopicum","연결 없음"],["Chondria lanceolata","연결 없음"],["Cladophora oligoclada","연결 없음"],["Colaconema robustum","연결 없음"],["Colaconema thuretii","연결 없음"],["Cryptonemia tuniformis","연결 없음"],["Derbesia rhizophora","연결 없음"],["Hincksia ovata","연결 없음"],["Kapraunia amplacapilli","연결 없음"],["Kapraunia morroides","연결 없음"],["Leptofauchea rhodymenioides","연결 없음"],["Lomentaria flaccida","연결 없음"],["Melanothamnus notoensis","연결 없음"],["Pachymeniopsis volvita","연결 없음"],["Pyropia crassa","연결 없음"],["Ulva polyclada","연결 없음"],["Acanthophora muscoides","NCBI 대응 미확인"],["Acrochaetium canariense","NCBI 대응 미확인"],["Acrochaetium inkyui","NCBI 대응 미확인"],["Acrochaetium pacificum","NCBI 대응 미확인"],["Acrochaetium phacelorhizum","NCBI 대응 미확인"],["Acrochaetium sancti-thomae","NCBI 대응 미확인"],["Acrochaetium scapae","NCBI 대응 미확인"],["Acrochaetium terminale","NCBI 대응 미확인"],["Acrosorium minus","NCBI 대응 미확인"],["Amphiroa echigoensis","NCBI 대응 미확인"],["Amphiroa galapagensis","NCBI 대응 미확인"],["Amphiroa itonoi","NCBI 대응 미확인"],["Amphiroa misakiensis","NCBI 대응 미확인"],["Amphiroa pusilla","NCBI 대응 미확인"],["Antithamnion secundum","NCBI 대응 미확인"],["Antithamnionella breviramosa","NCBI 대응 미확인"],["Apoglossum minimum","NCBI 대응 미확인"],["Ardissonula regularis","NCBI 대응 미확인"],["Balliella amphiglanda","NCBI 대응 미확인"],["Balliella subcorticata","NCBI 대응 미확인"],["Botrytella pacifica","NCBI 대응 미확인"],["Botrytella parva","NCBI 대응 미확인"],["Bryopsis australis","NCBI 대응 미확인"],["Bryopsis caespitosa","NCBI 대응 미확인"],["Bryopsis indica","NCBI 대응 미확인"],["Bryopsis minor","NCBI 대응 미확인"],["Bryopsis ryukyuensis","NCBI 대응 미확인"],["Bryopsis stolonifera","NCBI 대응 미확인"],["Bryopsis triploramosa","NCBI 대응 미확인"],["Callithamniella pacifica","NCBI 대응 미확인"],["Callithamnion pinnatum","NCBI 대응 미확인"],["Callophyllis mageshimensis","NCBI 대응 미확인"],["Callophyllis palmata","NCBI 대응 미확인"],["Centroceras distichum","NCBI 대응 미확인"],["Ceramium borneense","NCBI 대응 미확인"],["Chaetomorpha macrotona","NCBI 대응 미확인"],["Chondria chejuensis","NCBI 대응 미확인"],["Chondria lancifolia","NCBI 대응 미확인"],["Chondria pellucida","NCBI 대응 미확인"],["Chondria stolonifera","NCBI 대응 미확인"],["Chordaria gracilis","NCBI 대응 미확인"],["Chrysymenia barimifolia","NCBI 대응 미확인"],["Cladophora wrightiana var. minor","NCBI 대응 미확인"],["Codium spinulosum","NCBI 대응 미확인"],["Colaconema bisporum","NCBI 대응 미확인"],["Colaconema comptum","NCBI 대응 미확인"],["Colaconema dictyotae","NCBI 대응 미확인"],["Colaconema elegans","NCBI 대응 미확인"],["Colaconema hyalosiphoniae","NCBI 대응 미확인"],["Collinsiella cava","NCBI 대응 미확인"],["Collinsiella japonica","NCBI 대응 미확인"],["Compsonema sporangiiferum","NCBI 대응 미확인"],["Corynophlaea globulifera","NCBI 대응 미확인"],["Corynophlaea verruculiformis","NCBI 대응 미확인"],["Cryptopleura membranacea","NCBI 대응 미확인"],["Dasya scoparia","NCBI 대응 미확인"],["Derbesia indica","NCBI 대응 미확인"],["Ectocarpus acutus","NCBI 대응 미확인"],["Ectocarpus corticulatus","NCBI 대응 미확인"],["Ectocarpus flagelliferus","NCBI 대응 미확인"],["Ectocarpus penicillatus","NCBI 대응 미확인"],["Elachista falcata","NCBI 대응 미확인"],["Erythrotrichia biseriata","NCBI 대응 미확인"],["Erythrotrichia parietalis","NCBI 대응 미확인"],["Erythrotrichia reflexa","NCBI 대응 미확인"],["Erythrotrichia tetraseriata","NCBI 대응 미확인"],["Eudesme qingdaoensis","NCBI 대응 미확인"],["Feldmannia indica","NCBI 대응 미확인"],["Feldmannia rhizoidea","NCBI 대응 미확인"],["Galene scutae","NCBI 대응 미확인"],["Gelidium microphysa","NCBI 대응 미확인"],["Gloeophycus koreanus","NCBI 대응 미확인"],["Grateloupia latissima","NCBI 대응 미확인"],["Grateloupia prolongata","NCBI 대응 미확인"],["Griffithsia coacta","NCBI 대응 미확인"],["Griffithsia heteroclada","NCBI 대응 미확인"],["Haematocelis zonalis","NCBI 대응 미확인"],["Helminthocladia yendoana","NCBI 대응 미확인"],["Herpochondria dentata","NCBI 대응 미확인"],["Herpochondria pygmaea","NCBI 대응 미확인"],["Hideophyllum yezoense","NCBI 대응 미확인"],["Hincksia onslowensis","NCBI 대응 미확인"],["Hincksia secunda","NCBI 대응 미확인"],["Hydrolithon farinosum","NCBI 대응 미확인"],["Hydrolithon sargassi","NCBI 대응 미확인"],["Hypnea esperi","NCBI 대응 미확인"],["Hypoglossum barbatum","NCBI 대응 미확인"],["Hypoglossum caloglossoides","NCBI 대응 미확인"],["Hypoglossum minimum","NCBI 대응 미확인"],["Hypoglossum simulans","NCBI 대응 미확인"],["Jania arborescens","NCBI 대응 미확인"],["Jania nipponica","NCBI 대응 미확인"],["Jania yenoshimensis","NCBI 대응 미확인"],["Kallymenia callophylloides","NCBI 대응 미확인"],["Kallymenia crassiuscula","NCBI 대응 미확인"],["Kallymenia oligonema","NCBI 대응 미확인"],["Kintokiocolax aggregato-ceranthus","NCBI 대응 미확인"],["Laurencia composita","NCBI 대응 미확인"],["Laurencia hamata","NCBI 대응 미확인"],["Laurencia intercalaris","NCBI 대응 미확인"],["Laurencia pinnata","NCBI 대응 미확인"],["Laurencia succulenta","NCBI 대응 미확인"],["Laurencia tropica","NCBI 대응 미확인"],["Lithophyllum canescens","NCBI 대응 미확인"],["Lithophyllum dispar","NCBI 대응 미확인"],["Lithophyllum tumidulum","NCBI 대응 미확인"],["Lomentaria lubrica","NCBI 대응 미확인"],["Lychaete japonica var. kajimurae","NCBI 대응 미확인"],["Magnephycus simulans","NCBI 대응 미확인"],["Martensia flammifolia","NCBI 대응 미확인"],["Melanothamnus porrectus","NCBI 대응 미확인"],["Mesophyllum crassiusculum","NCBI 대응 미확인"],["Microdictyon nigrescens","NCBI 대응 미확인"],["Mikrosyphar polysiphoniae","NCBI 대응 미확인"],["Monosporus inkyui","NCBI 대응 미확인"],["Monostroma crassidermum","NCBI 대응 미확인"],["Monostroma crassissimum","NCBI 대응 미확인"],["Monostroma pacificum","NCBI 대응 미확인"],["Neogoniolithon setchellii","NCBI 대응 미확인"],["Nitophyllum stellatocorticatum","NCBI 대응 미확인"],["Palisada amabilis","NCBI 대응 미확인"],["Palisada capituliformis","NCBI 대응 미확인"],["Palisada robusta","NCBI 대응 미확인"],["Phycodrys australasica","NCBI 대응 미확인"],["Pleonosporium pusillum","NCBI 대응 미확인"],["Pleonosporium segawae","NCBI 대응 미확인"],["Pleonosporium tohyamanum","NCBI 대응 미확인"],["Pneophyllum zostericola","NCBI 대응 미확인"],["Polysiphonia crassa","NCBI 대응 미확인"],["Porphyra angusta","NCBI 대응 미확인"],["Porphyra irregularis","NCBI 대응 미확인"],["Porphyra okamurae","NCBI 대응 미확인"],["Porphyra suborbiculata f. latifolia","NCBI 대응 미확인"],["Predaea bisporifera","NCBI 대응 미확인"],["Predaea tokidae","NCBI 대응 미확인"],["Psaromenia stipitata","NCBI 대응 미확인"],["Pseudopolyneura koreana","NCBI 대응 미확인"],["Pterothamnion intermedium","NCBI 대응 미확인"],["Ptilonia okadae","NCBI 대응 미확인"],["Punctaria projecta","NCBI 대응 미확인"],["Ralfsia confusa","NCBI 대응 미확인"],["Ralfsia integra","NCBI 대응 미확인"],["Rhodymenia coacta","NCBI 대응 미확인"],["Sargassum nipponicum","NCBI 대응 미확인"],["Sargassum pinnatifidum","NCBI 대응 미확인"],["Sargassum tenuifolium","NCBI 대응 미확인"],["Schizoseris bombayensis","NCBI 대응 미확인"],["Schizoseris subdichotoma","NCBI 대응 미확인"],["Scinaia flabellata","NCBI 대응 미확인"],["Scinaia johnstoniae","NCBI 대응 미확인"],["Scinaia okiensis","NCBI 대응 미확인"],["Sorella pulchra","NCBI 대응 미확인"],["Spatoglossum latum","NCBI 대응 미확인"],["Sphacelaria lutea","NCBI 대응 미확인"],["Spongoclonium yagii","NCBI 대응 미확인"],["Tiffaniella codicola","NCBI 대응 미확인"],["Tsengia nakamurae","NCBI 대응 미확인"],["Ulothrix implexa","NCBI 대응 미확인"],["Ulva sublitoralis","NCBI 대응 미확인"],["Agarum clathratum subsp. yakishiriense","개별 검토"],["Colaconema attenuatum","개별 검토"],["Derbesia minima","개별 검토"],["Ectocarpus flagelliformis","개별 검토"],["Ectocarpus siliculosus var. dasycarpus","개별 검토"],["Eutrichosiphonia sabulosia","개별 검토"],["Hildenbrandia ardreae","개별 검토"],["Jania radiata","개별 검토"],["Laurencia morimotoi","개별 검토"],["Monostroma alitorale","개별 검토"],["Monostroma grevillei var. arcticum","개별 검토"],["Orthocarpa chejuense","개별 검토"],["Saccharina japonica var. ochotensis","개별 검토"],["Sargassum angii","개별 검토"],["Spongites colliculosum","개별 검토"],["Stragularia clavata","개별 검토"],["Symphyocolax koreanus","개별 검토"],["Tiffaniella suyehiroi","개별 검토"],["Yoneshiguea affine","개별 검토"]]</script>
 <script>
 const el=id=>document.getElementById(id), db=window.marine, records=[], data=Object.values(db.names)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -222,6 +252,65 @@ function setupHelp(){
  el('criteria').addEventListener('toggle',()=>{if(!el('criteria').open)hide()})
 }
 
+function statusGroups(){
+ const map=new Map([['연결 없음',[]],['NCBI 대응 미확인',[]],['개별 검토',[]]])
+ const active=new Set(data.map(item=>item.query))
+ const seen=new Set()
+ const pairs=JSON.parse(el('publicStatuses').textContent)
+ for(const pair of pairs){
+  if(!Array.isArray(pair)||pair.length!==2)return null
+  const [name,status]=pair
+  if(typeof name!=='string'||!/^[A-Za-z. -]{3,160}$/.test(name)||!map.has(status)||seen.has(name))return null
+  seen.add(name)
+  if(!active.has(name))map.get(status).push(name)
+ }
+ const counts=[db.noLinks,db.nameOnly,db.reviewTaxa]
+ const lists=[...map.entries()]
+ if(active.size!==db.counts.verified||lists.some(([,names],i)=>names.length!==counts[i])||
+  active.size+lists.reduce((n,[,names])=>n+names.length,0)!==940)return null
+ return lists
+}
+function setupStatusLists(lists){
+ const dialog=el('statusDialog'),field=el('statusFilter'),rows=el('statusEntries')
+ const cards=el('stats').children
+ let current=null,opener=null
+ function refresh(){
+  const [status,names]=current,q=normalize(field.value)
+  const found=names.filter(name=>normalize(name).includes(q))
+  el('statusTally').textContent=q?'검색 '+fmt(found.length)+'종 / 전체 '+fmt(names.length)+'종':'전체 '+fmt(names.length)+'종'
+  rows.replaceChildren()
+  for(const name of found){
+   const li=document.createElement('li'),term=document.createElement('i'),label=document.createElement('small')
+   term.textContent=name;term.lang='la';label.textContent=status
+   li.append(term,label);rows.append(li)
+  }
+  if(!found.length){
+   const li=document.createElement('li')
+   li.textContent=q?'검색어에 맞는 학명이 없습니다.':'이 상태에 해당하는 종이 없습니다.'
+   rows.append(li)
+  }
+  rows.scrollTop=0
+ }
+ lists.forEach((group,index)=>{
+  const [label,names]=group,card=cards[index+2]
+  const btn=document.createElement('button'),pill=document.createElement('span')
+  btn.type='button';btn.className='statusList';pill.textContent='목록';btn.append(pill)
+  btn.setAttribute('aria-label',label+' 목록');btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls',dialog.id)
+  card.classList.add('withRoster');card.append(btn)
+  btn.onclick=()=>{
+   current=group;opener=btn;field.value='';el('statusHeading').textContent=label+' 목록'
+   refresh();dialog.showModal();el('statusClose').focus()
+  }
+ })
+ field.oninput=()=>{if(current)refresh()}
+ field.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();dialog.close()}}
+ el('statusClose').onclick=()=>dialog.close()
+ dialog.onclose=()=>{
+  if(dialog.open)return
+  rows.replaceChildren();field.value='';current=null;opener?.focus({preventScroll:true});opener=null
+ }
+}
+
 async function init(){
  el('bulk').disabled=el('save').disabled=el('all').disabled=true
  el('brief').textContent='최근 반영 '+db.success+' KST'
@@ -229,8 +318,12 @@ async function init(){
  el('scopeBadge').textContent='940종 중 '+c.verified+'종 일치'
  el('polled').textContent=(c.verified+db.noLinks)+'종'
  el('meter').value=c.verified;el('percent').textContent='일치 '+(100*c.verified/940).toFixed(2)+'%'
- el('stats').innerHTML=[['조회 전',0],['일치 있음',c.verified],['연결 없음',db.noLinks],['NCBI 대응 미확인',db.nameOnly],['개별 검토',db.reviewTaxa]].map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'종</b></div>').join('')
+ const lists=statusGroups()
+ const statuses=lists?lists.map(([label,names])=>[label,names.length]):[['연결 없음',db.noLinks],['NCBI 대응 미확인',db.nameOnly],['개별 검토',db.reviewTaxa]]
+ el('stats').innerHTML=[['조회 전',0],['일치 있음',c.verified],...statuses].map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'종</b></div>').join('')
  setupHelp()
+ if(lists)setupStatusLists(lists)
+ else el('stats').after(document.createTextNode('현황과 목록의 기준이 달라 학명 목록 표시를 보류합니다.'))
  el('scopeTime').textContent='기본 목록 '+db.primaryTime+' KST · WoRMS 대조 '+db.aliasTime+' KST · AlgaeBase 대조 '+db.abTime+' KST · 명명자 대조 '+db.authorityTime+' KST · 최근 반영 '+db.success+' KST'
  el('pilotStats').textContent='등록 기록 '+fmt(c.records)+'건 중 하위 분류군 '+fmt(c.desc)+'건입니다. 유전자 주석 확인은 '+fmt(c.annotationsChecked)+'건입니다. 학명 옆 ⓘ에서 확인할 사항을 볼 수 있습니다.'
  el('summary').textContent='공개 서열 '+fmt(c.local+c.linked)+'건 · 프로젝트 대표 기록 '+fmt(c.projects)+'건'
