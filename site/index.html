@@ -81,7 +81,38 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
  #statusFilter{margin:0 12px 8px;width:calc(100% - 24px)}
  #statusEntries li{display:grid;justify-content:stretch;gap:3px;padding:10px 0}
 }
-</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">이전 파일 비교</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div id="searchIssue" role="alert"></div>
+
+.upModes,.upActions,.upLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.upModes{margin:0 0 16px;justify-content:center}
+.upModes button{border-radius:24px;background:transparent;color:#405268;font-size:15px;padding:8px 16px;min-height:44px}
+.upModes button[aria-pressed=true]{background:#e0edff;color:#054da6}
+.upLine{justify-content:space-between}
+#compare #feedTitle{font-size:23px;padding:5px 0 0;margin:0}
+#compare #feedKind,#feedQ{border:1px solid #cbd5e1;background:#f8fafc;border-radius:13px;min-height:46px;padding:8px 12px;font:inherit;color:inherit;max-width:100%}
+#feedQ{display:block;width:100%;margin:18px 0 14px;font-size:16px}
+#feedInfo,#verifiedAt,#dateGuide p,#recentPanel small,#pastPanel small{color:#495b70;line-height:1.6}
+#dateGuide{margin:10px 0;padding:0;border:0;background:none}
+#dateGuide summary{font-size:14px;color:var(--blue);cursor:pointer}
+#feedList>div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:8px;padding:13px 0;border-top:1px solid var(--line)}
+#feedList label{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}
+#feedList label input{width:20px;height:20px;flex-shrink:0}
+#feedList a,#feedList time{font-size:14px;font-variant-numeric:tabular-nums}
+#feedList time{color:#425b78}
+#feedList small{display:block;margin-top:3px}
+#feedList a{padding:12px 0}
+#recentPanel .upActions button,#pickTxt{min-height:44px}
+#recentPanel .upActions button.strong,#pickTxt{background:var(--blue);color:white}
+#hint,#recentMsg{color:#174f91}
+@media(max-width:640px){
+ .upModes button{padding:7px 9px;font-size:14px}
+ #feedList>div{grid-template-columns:minmax(0,1fr) auto;gap:3px}
+ #feedList label{grid-row:2;grid-column:1/-1}
+ #feedList a{grid-row:1;grid-column:2}
+ .upActions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ #recentPanel .upActions button{font-size:14px;padding:8px;white-space:normal}
+ #compare #feedKind{width:100%}
+}
+</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div id="searchIssue" role="alert"></div>
 <details id="fieldHelp"><summary>검색 방법 · 필드 검색식</summary>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
 <code>Undaria pinnatifida[Organism] AND rbcL[Gene Name]</code>
@@ -103,17 +134,34 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 </details></div></details>
 <div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p>이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk" disabled>검색 결과 전체 다운로드</button><button id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p class="fileNote">서열은 FASTA 형식의 .txt 파일로 저장됩니다. 첫 번째 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
 <p id="availability"></p><p id="chosenSize" hidden></p><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
-<div class="compare-body">
-<p><b>비교 대상은 사이트에 수집된 원본 기록입니다. 파일 내용과 검색 조건은 이 기기에서만 처리합니다.</b> 파일은 브라우저에서만 읽으며 전송하거나 저장하지 않습니다.</p>
-<h2><span>1</span> 이전 파일 선택</h2><div class="filegrid"><label>예전 FASTA (.txt · .fas · .fasta · .fna)<input id="past" type="file" accept=".txt,.fas,.fasta,.fna"></label></div>
-<p id="hint" role="status"></p><h2><span>2</span> 검색 조건 확인</h2><fieldset id="choices" hidden></fieldset><p id="scope" aria-live="polite"></p>
-<nav><button id="adjust">검색 조건 수정</button><button id="diff" disabled>현재 검색 조건으로 비교</button><button id="discard">파일 비우기</button></nav>
+<div class="upModes" role="group" aria-label="업데이트 보기">
+<button id="showNew" aria-pressed="true" aria-controls="recentPanel">최근 7일 새 서열</button><button id="showPast" aria-pressed="false" aria-controls="pastPanel">이전 파일 비교</button></div>
+<div id="recentPanel" class="compare-body">
+<div class="upLine"><div><small id="week"></small><h2 id="feedTitle">신규 공개</h2></div>
+<select id="feedKind" aria-label="업데이트 종류"><option value="new">신규 공개</option><option value="version">버전 변경</option><option value="late">이전 공개분 신규 반영</option></select></div>
+<p id="feedInfo"></p>
+<details id="dateGuide"><summary>날짜와 집계 기준</summary>
+<p>목록 대상 940종 중 이 사이트에서 받을 수 있는 서열만 표시합니다. 한국 시간(KST) 기준 확인 당일과 앞선 6일의 날짜를 사용합니다.</p>
+<p>신규 공개는 <a href="https://www.ncbi.nlm.nih.gov/books/NBK49540/table/Sequences_help_appe.T.fields_available_f/" target="_blank" rel="noopener">NCBI Entrez 공개일(PDAT)</a>과 생성일이 일치하는 첫 버전(.1)입니다. 시각이 제공되지 않아 공개일은 시차 변환 없이 표시합니다. 수정일과 사이트 수집일은 공개일로 사용하지 않습니다.</p>
+<p>버전 변경은 같은 등록번호의 버전이 올라간 경우입니다. 이전 공개분 신규 반영은 이 기간 시작 전부터 공개된 서열이 이전 목록에 없다가 추가된 경우입니다. 두 항목 모두 사이트에서 처음 변화를 확인한 날짜(KST) 기준입니다.</p>
+<small id="verifiedAt"></small></details>
+<input type="search" id="feedQ" maxlength="240" placeholder="학명, 유전자명, GenBank 등록번호" aria-label="업데이트 검색" spellcheck="false" autocapitalize="off" autocomplete="off">
+<div class="upLine"><b id="feedCount" role="status"></b><div class="upActions"><button id="feedSave" disabled>선택 항목 다운로드</button><button id="feedAll" disabled>전체 다운로드</button></div></div>
+<p id="recentMsg" role="status"></p><div id="feedList"></div><button id="moreFeed" hidden>다음 50건</button>
+</div>
+<div class="compare-body" id="pastPanel" hidden>
+<h2><span>1</span> 이전 파일 선택</h2>
+<p>이 사이트에서 받은 파일의 저장된 검색 조건으로 현재 결과와 비교합니다. NCBI에서 직접 받은 파일에는 이 사이트의 검색 조건이 저장되어 있지 않습니다.</p>
+<button id="pickTxt">이 사이트에서 받은 TXT 선택</button><input id="past" type="file" accept=".txt" hidden><p id="fileName"></p>
+<small>선택한 파일은 이 브라우저에서만 읽습니다. 파일을 전송하거나 저장하지 않습니다.</small>
+<p id="hint" role="status"></p><h2><span>2</span> 검색 조건 확인</h2><p id="scope" aria-live="polite"></p>
+<nav><button id="diff" disabled>저장된 조건으로 비교</button><button id="discard">파일 비우기</button></nav>
 <p id="historyInfo">첫 번째 FASTA 헤더에 검색 조건이 포함되므로 파일을 공유하면 검색어도 전달됩니다. 다운로드할 때 이 브라우저에 파일 지문과 검색 조건, 선택 범위, 자료 갱신 시각을 최대 30건까지 저장합니다. <button id="clearHistory">저장 기록 지우기</button><span id="clearMsg" role="status"></span></p>
 <h2 id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div><dialog id="genePicker" aria-labelledby="gTitle"><div class="gHead"><h2 id="gTitle">유전자 찾기</h2><button id="gClose">닫기</button></div>
 <input type="search" id="gSearch" placeholder="유전자명 또는 식별자 검색" aria-label="유전자명 또는 식별자 검색" autocomplete="off" spellcheck="false" autofocus>
 <div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="code">식별자·ORF</button><button data-kind="status">주석 상태</button></div>
 <p id="gInfo"></p><div class="gHead"><button id="gAll">전체 유전자</button><span id="gCount" role="status"></span></div>
-<div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script>
+<div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script><script src="recent.js"></script>
 <dialog id="statusDialog" aria-labelledby="statusHeading" aria-describedby="statusTally" closedby="closerequest">
 <div class="stBar"><div><h2 id="statusHeading"></h2><small id="statusTally" role="status"></small></div><button id="statusClose" type="button" autofocus>닫기</button></div>
 <input id="statusFilter" type="search" placeholder="목록 안에서 학명 검색" aria-label="목록 안에서 학명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
@@ -641,10 +689,14 @@ function decodeMeta(token){
  if(!/^[\w-]{1,2400}$/.test(token))throw Error()
  const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
  const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
- if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab','p',...filterKeys].includes(k)))throw Error()
+ if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab','p','feed',...filterKeys].includes(k)))throw Error()
  if(!scopeKeys.includes(v.s)||('tab' in v&&!['일치','바로 받기','검토 필요'].includes(v.tab)))throw Error()
  if(typeof v.d!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(v.d)||new Date(v.d.replace(' ','T')+'Z').toISOString().slice(0,19)!==v.d.replace(' ','T'))throw Error()
  const filters={tab:v.tab??'전체'}
+ if('feed' in v){
+  if(!['new','version','late'].includes(v.feed))throw Error()
+  filters.feed=v.feed
+ }
  for(const k of filterKeys){
   const s=k in v?v[k]:''
   if(typeof s!=='string'||s.length>(k==='keyword'?1024:160)||/[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s))throw Error()
@@ -658,6 +710,7 @@ const signature=async(token,text)=>(await digest('SWDB1.'+token+'\n'+normalizedF
 async function attachSettings(raw,scope,f,d){
  const v={s:scope,d}
  if(f.tab!=='전체')v.tab=f.tab
+ if(f.feed)v.feed=f.feed
  for(const k of filterKeys)if(f[k]){
   if(f[k].length>1024)throw Error()
   v[k]=f[k]
@@ -710,6 +763,7 @@ function settingsToken(scope,f,d,part){
  const v={s:scope,d}
  if(part)v.p=part
  if(f.tab!=='전체')v.tab=f.tab
+ if(f.feed)v.feed=f.feed
  for(const k of filterKeys)if(f[k]){
   if(f[k].length>1024)throw Error()
   v[k]=f[k]
@@ -1009,7 +1063,7 @@ el('closeParts').onclick=()=>{if(!busy){transfer=null;el('partsPanel').hidden=tr
 async function download(rows,name,scope='selected',filters=filtersNow()){
  if(!rows.length||busy)return
  rows=rows.filter(dna);if(!rows.length)return
- const notice=el('compare').hidden?el('historyMsg'):el('fileMsg')
+ const notice=el('compare').hidden?el('historyMsg'):el('recentPanel').hidden?el('fileMsg'):el('recentMsg')
  const snapshot=db.success
  let plan
  try{plan=splitPlan(rows,name,scope,filters,snapshot)}catch(e){notice.textContent=e.message;return}
@@ -1044,7 +1098,7 @@ el('rows').onclick=e=>{if(e.target.matches('button[data-index]')){const r=shown[
 const pilot='NCBI Nucleotide · 원본 등록 기록'
 const filtersNow=()=>({tab:'전체',keyword:el('q').value,...Object.fromEntries(Object.keys(fields).map(k=>[k,el(k).value]))})
 function labelQuery(f){
- return [f.tab==='전체'?'':'이전 범위 '+f.tab,f.keyword,...Object.keys(fields).map(k=>f[k]&&fields[k]+' '+(f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')||'전체'
+ return [f.feed?'최근 7일 · '+feedNames[f.feed]:'',f.tab==='전체'?'':'이전 범위 '+f.tab,f.keyword,...Object.keys(fields).map(k=>f[k]&&fields[k]+' '+(f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')||'전체'
 }
 function tag(h,k){return (h.match(new RegExp('\\['+k+'=([^\\]]+)\\]','i'))||[])[1]||''}
 function describe(r){
@@ -1108,35 +1162,13 @@ el('clearHistory').onclick=()=>{
 
 let previous=null,revision=0
 const describeScope=m=>labelQuery(m.filters)+' / '+scopeNames[m.scope]+(m.part?' 중 일부 '+m.part.join('/')+' · 이 파일에 담긴 부분만 비교합니다.':'')+' · '+m.snapshotKST+' KST'
-function showChoices(){
- const box=el('choices')
- box.replaceChildren();box.hidden=true
- if(!previous?.choices.length)return
- box.hidden=false
- const title=document.createElement('legend')
- title.textContent=previous.choices[0].embedded?'파일에 기록된 검색 조건':'이 브라우저에 기록된 검색 조건'
- box.append(title)
- for(const m of [...previous.choices,null]){
-  const label=document.createElement('label'),input=document.createElement('input')
-  input.type='radio';input.name='historyChoice';input.checked=previous.meta===m
-  input.onchange=()=>{if(input.checked){previous.meta=m;refreshCompare()}}
-  label.append(input,document.createTextNode(m?describeScope(m):'현재 검색 조건 사용'))
-  box.append(label)
- }
-}
 function refreshCompare(){
  el('report').replaceChildren()
  const m=previous?.meta
- el('adjust').hidden=!!m||!!previous&&m===undefined
- const undecided=previous&&m===undefined
- el('scope').textContent=!previous?'파일을 선택해 주세요.':undecided?'파일 내용이 같은 기록이 여러 개입니다. 비교할 조건을 선택해 주세요.':m?'비교할 조건 · '+describeScope(m)+' · '+pilot:'현재 조건 · '+labelQuery(filtersNow())+' · '+shown.length+'건'
- el('diff').textContent=undecided?'조건 선택 후 비교':m?'저장된 조건으로 비교':'현재 검색 조건으로 비교'
- const issue=m?parseFields(m.filters.keyword)?.error:searchIssue
- if(previous&&!undecided&&issue){
-  el('scope').textContent='검색식 확인 필요 · '+issue
-  el('adjust').hidden=false
- }
- el('diff').disabled=!previous||undecided||!db.success||!!issue
+ let issue=m&&parseFields(m.filters.keyword)?.error
+ if(m?.filters.feed&&!feedData())issue='업데이트 이력이 확인되지 않았습니다. 잠시 후 다시 시도해 주세요.'
+ el('scope').textContent=issue||(!m?'비교할 TXT를 선택해 주세요.':'비교할 조건 · '+describeScope(m)+' · '+pilot)
+ el('diff').disabled=!m||!db.success||!!issue
 }
 async function readArchive(file,run){
  const rawHash=shaStream(),signed=shaStream(),old=[],seen=new Set()
@@ -1196,40 +1228,34 @@ async function readArchive(file,run){
  }
  return {old,meta,invalid,hash:rawHash.end()}
 }
+el('pickTxt').onclick=()=>el('past').click()
 async function readPast(){
  const run=++revision
- previous=null;showChoices();refreshCompare()
+ previous=null;refreshCompare()
  const file=el('past').files[0]
+ el('fileName').textContent=file?.name||''
+ el('fileMsg').textContent=''
  el('hint').textContent=file?'파일을 확인하고 있습니다.':''
  if(!file)return
+ if(!/\.txt$/i.test(file.name)){el('hint').textContent='이 사이트에서 받은 TXT 파일을 선택해 주세요.';return}
+ const damaged='파일이 손상되었거나 내용이 변경되었습니다. 이 사이트에서 TXT를 다시 내려받아 주세요.'
+ const absent='비교에 필요한 저장 검색 조건이 없습니다. 이 사이트에서 받은 TXT 파일을 선택해 주세요.'
  try{
-  if(!/\.(txt|fas|fasta|fna)$/i.test(file.name))throw Error('FASTA 형식의 파일을 선택해 주세요.')
-  const {old,meta:inFile,invalid,hash}=file.size>12000000?await readArchive(file,run):await (async()=>{
-   const split=await splitSettings(await file.text())
-   return {...split,old:parseFile(split.text),hash:await fingerprint(split.text)}
-  })()
-  let meta=inFile||null,choices=inFile?[inFile]:[],blocked=false
-  if(!inFile&&!invalid)try{
-   choices=historyEntries().filter(x=>x.hash===hash)
-   if(choices.length)meta=choices.length===1?choices[0]:undefined
-  }catch{blocked=true}
+  const head=(await file.slice(0,65536).text()).split(/[\n\r]/,1)[0]
   if(run!==revision)return
-  const hints=new Set()
-  for(const x of old){
-   if(x.gene)hints.add(x.gene)
-   if(x.organism)hints.add(x.organism)
-
+  if(!head.startsWith('>')||!head.includes(' SWDB')){
+   el('hint').textContent=head.includes('SWDB1')?damaged:absent;return
   }
-  if(!meta){
-   const stems=new Set(old.slice(0,100).map(v=>stem(v.acc)))
-   for(const r of records)if(stems.has(stem(r[0]))){hints.add(details(r).name);if(r[4]>1)hints.add(geneSets[r[4]][0])}
-  }
-  previous={old,meta,choices}
-  showChoices()
-  const manual=(invalid?'파일의 검색 조건이 손상되었거나 지원하지 않는 형식입니다.':blocked?'브라우저의 저장 기록을 읽을 수 없습니다.':'일치하는 저장 기록이 없습니다.')+' 헤더·등록번호 기준 후보 · '+([...hints].slice(0,10).join(', ')||'없음')+'. 현재 검색 조건을 확인하거나 수정해 주세요.'
-  el('hint').textContent=old.length+'건 · '+(inFile?'파일에서 검색 조건을 불러왔습니다. 비교할 조건을 확인해 주세요.':choices.length?'파일 내용과 일치하는 기록을 찾았습니다. 아래에서 조건을 확인해 주세요.':manual)
+  const {old,meta,invalid}=file.size>12000000?await readArchive(file,run):await (async()=>{
+   const split=await splitSettings(await file.text())
+   return {...split,old:parseFile(split.text)}
+  })()
+  if(run!==revision)return
+  if(!meta||invalid||!old.length)throw Error()
+  previous={old,meta}
+  el('hint').textContent=fmt(old.length)+'건 · 파일에서 검색 조건을 불러왔습니다. 비교할 조건을 확인해 주세요.'
   refreshCompare()
- }catch(e){if(run===revision)el('hint').textContent=e.message.endsWith('다.')||e.message.endsWith('요.')?e.message:'파일을 읽지 못했습니다. 형식을 확인해 주세요.'}
+ }catch(e){if(run===revision)el('hint').textContent=e.message?.includes('60 MB')?e.message:damaged}
 }
 el('past').onchange=readPast
 el('discard').onclick=()=>{el('past').value='';readPast()}
@@ -1241,13 +1267,13 @@ function restore(f){
  render()
 }
 el('diff').onclick=async()=>{
- if(!previous||previous.meta===undefined||!db.success)return
+ if(!previous?.meta||!db.success||el('diff').disabled)return
  const {old,meta}=previous
- if(meta)restore(meta.filters)
- if(searchIssue)return
+ if(!meta.filters.feed)restore(meta.filters)
+ if(!meta.filters.feed&&searchIssue)return
  const current=revision,baseRows=shown,f=meta?.filters||filtersNow()
  // A legacy scope is valid for this comparison and its downloads only.
- const latest=f.tab==='전체'?baseRows:baseRows.filter(compile(f))
+ const latest=f.feed?feedRows(f).map(e=>e.r):f.tab==='전체'?baseRows:baseRows.filter(compile(f))
  const needed=new Set(old.map(x=>stem(x.acc))),lookup=new Map()
  for(const r of latest)if(needed.has(stem(r[0])))lookup.set(stem(r[0]),r)
  const same=[],changed=[],missing=[],uncertain=[],taken=new Set(),notes=new Map()
@@ -1267,6 +1293,7 @@ el('diff').onclick=async()=>{
  const report=el('report');report.replaceChildren()
  el('resultTitle').focus()
  function add(tag,text,parent=report){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+ if(f.feed)add('p','현재 업데이트 기간 '+window.releaseFeed.start+' – '+window.releaseFeed.end+'과 비교합니다. 기간을 벗어난 기록은 현재 목록에 표시되지 않습니다.')
  if(f.tab!=='전체')add('p','이전 범위 ‘'+f.tab+'’는 이 비교와 비교 결과 다운로드에만 적용합니다.')
  add('p','목록 수집 '+db.success+' KST · 현재 조건 '+fmt(latest.length)+'건')
  add('p','신규 '+fmt(added.length)+' · 변경 '+fmt(changed.length)+' · 동일 '+fmt(same.length)+' · 현재 목록에서 확인 안 됨 '+fmt(missing.length)+' · 대조 필요 '+fmt(uncertain.length))
@@ -1279,7 +1306,7 @@ el('diff').onclick=async()=>{
   b.disabled=!rows.some(dna)
   b.onclick=()=>download(rows,name+'.txt',rows===latest?'all':rows===added?'added':'changed',f)
  }
- if(!latest.length&&!el('projectGuide').hidden)add('p','프로젝트 대표 기록에는 서열 본문이 없습니다. 검색에서 구성 서열 보기를 이용해 주세요.')
+ if(!f.feed&&!latest.length&&!el('projectGuide').hidden)add('p','프로젝트 대표 기록에는 서열 본문이 없습니다. 검색에서 구성 서열 보기를 이용해 주세요.')
  for(const [list,title] of [[added,'신규'],[changed,'새 버전 또는 변경'],[same,'동일'],[missing,'현재 목록에서 확인 안 됨'],[uncertain,'대조 필요']]){
   const d=add('details','');add('summary',title+' '+fmt(list.length)+'건',d)
   let start=0
@@ -1305,6 +1332,7 @@ function activate(i){
  })
  modes[i].focus()
  if(i===0)resizeSearch()
+ else if(!feedFilter)showReleases()
 }
 modes.forEach((t,i)=>{
  t.onclick=()=>activate(i)
@@ -1313,12 +1341,84 @@ modes.forEach((t,i)=>{
   if(typeof target==='number'){e.preventDefault();activate(target)}
  }
 })
-el('adjust').onclick=()=>{
- if(previous?.meta&&parseFields(previous.meta.filters.keyword)?.error){
-  const f=previous.meta.filters
-  previous.meta=null;showChoices();restore(f)
+const feedNames={new:'신규 공개',version:'버전 변경',late:'이전 공개분 신규 반영'}
+let feedIndex=null,feedView=[],feedFilter=null,feedPicked=new Set(),feedCursor=0
+function feedData(){
+ if(feedIndex)return feedIndex
+ const x=window.releaseFeed
+ if(!x||x.snapshot!==db.success||!x.checked||!x.start||!x.end||!x.since)return null
+ const map=new Map()
+ for(const k of Object.keys(feedNames)){
+  if(!Array.isArray(x[k]))return null
+  for(const [a] of x[k])map.set(a,null)
  }
- activate(0);el('filters').open=true;el('q').focus()}
+ for(const r of records)if(dna(r)&&map.has(r[0]))map.set(r[0],r)
+ if([...map.values()].some(r=>!r))return null
+ const groups={}
+ for(const k of Object.keys(feedNames)){
+  groups[k]=x[k].map(([a,d,detail])=>({r:map.get(a),d,detail})).sort((a,b)=>b.d.localeCompare(a.d)||a.r[0].localeCompare(b.r[0]))
+ }
+ return feedIndex=groups
+}
+function feedRows(f){
+ const match=compile(f)
+ return feedData()[f.feed].filter(e=>match(e.r))
+}
+function feedButtons(){
+ const n=feedView.length,m=feedPicked.size
+ el('feedSave').disabled=!m;el('feedAll').disabled=!n
+ el('feedSave').textContent='선택 항목 다운로드 ('+fmt(m)+'건)'
+ el('feedAll').textContent='전체 다운로드 ('+fmt(n)+'건)'
+ el('feedSave').classList.toggle('strong',m>0&&m<n)
+ el('feedAll').classList.toggle('strong',m===0||m===n)
+}
+function moreReleases(){
+ const k=feedFilter.feed
+ for(const {r,d,detail} of feedView.slice(feedCursor,feedCursor+50)){
+  const li=document.createElement('div'),time=document.createElement('time'),link=document.createElement('a')
+  time.dateTime=d;time.textContent=d
+  link.textContent=r[0]+' ↗';link.href=ncbi(r[0]);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',r[0]+' NCBI 원문')
+  const label=document.createElement('label'),c=document.createElement('input'),wrap=document.createElement('div'),note=document.createElement('small')
+  c.type='checkbox';c.setAttribute('aria-label',r[0]+' 선택')
+  c.onchange=()=>{if(c.checked)feedPicked.add(r);else feedPicked.delete(r);feedButtons()}
+  const gs=geneSets[r[4]]
+  note.textContent=gs.slice(0,6).join(', ')+(gs.length>6?' 외 '+fmt(gs.length-6)+'개':'')+' · '+fmt(r[2])+' bp'+(k==='version'?' · 이전 버전 '+detail:k==='late'?' · 공개일 '+detail:'')
+  wrap.append(details(r).name,note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
+ }
+ feedCursor+=50;el('moreFeed').hidden=feedCursor>=feedView.length
+}
+function showReleases(){
+ const k=el('feedKind').value,x=window.releaseFeed,groups=feedData()
+ feedFilter={tab:'전체',feed:k,keyword:el('feedQ').value,group:'',genus:'',species:'',gene:''}
+ feedView=[];feedCursor=0;feedPicked.clear();feedButtons()
+ el('feedList').replaceChildren();el('recentMsg').textContent='';el('moreFeed').hidden=true
+ el('feedTitle').textContent=feedNames[k];el('feedCount').textContent=''
+ if(!groups){el('feedInfo').textContent='이 목록과 일치하는 업데이트 이력이 확인되지 않았습니다. 잠시 후 새로고침해 주세요.';return}
+ el('week').textContent=x.start+' – '+x.end+' · '+(k==='new'?'공개일':'반영 확인일')+'순'
+ el('verifiedAt').textContent='공개일 확인 '+x.checked+' KST · 서열 목록 반영 '+x.snapshot+' KST'
+ const pending=k==='new'?x.unknown:k==='late'?x.undated:0
+ const partial=k!=='new'&&x.since.slice(0,10)>=x.start
+ let info=k==='new'?'NCBI에서 처음 공개된 서열입니다. 수정일만 바뀐 기록은 포함하지 않습니다.':(k==='version'?'등록번호는 같고 버전이 올라간 서열입니다.':'이 기간 전에 공개되어 이번에 목록에 추가된 서열입니다.')+' '+x.since+' KST부터 추적합니다.'+(partial?' 이전 이력은 확인되지 않았습니다.':'')
+ if(pending)info+=' '+fmt(pending)+'건은 최초 공개일이 확인되지 않았습니다.'
+ el('feedInfo').textContent=info
+ const issue=parseFields(feedFilter.keyword)?.error
+ if(issue){el('feedCount').textContent=issue;return}
+ feedView=feedRows(feedFilter)
+ el('feedCount').textContent=!groups[k].length&&(partial||pending)?'확인된 기록이 없습니다. 전체 건수는 미확정입니다.':feedView.length?'검색 결과 '+fmt(feedView.length)+'건':'검색 결과 0건 · '+(groups[k].length?'검색 조건에 맞는 서열이 없습니다.':'이 기간에 해당하는 서열이 없습니다.')
+ feedButtons();moreReleases()
+}
+el('moreFeed').onclick=moreReleases
+el('feedQ').oninput=showReleases
+el('feedKind').onchange=()=>{el('feedQ').value='';showReleases()}
+el('feedSave').onclick=()=>download(feedView.map(x=>x.r).filter(r=>feedPicked.has(r)),'update-selected.txt','selected',feedFilter)
+el('feedAll').onclick=()=>download(feedView.map(x=>x.r),'update-results.txt','all',feedFilter)
+function sectionPast(past){
+ el('pastPanel').hidden=!past;el('recentPanel').hidden=past
+ el('showNew').setAttribute('aria-pressed',String(!past));el('showPast').setAttribute('aria-pressed',String(past))
+ if(!past&&!feedFilter)showReleases()
+}
+el('showNew').onclick=()=>sectionPast(false)
+el('showPast').onclick=()=>sectionPast(true)
 el('past').value=''
 init()
 </script></html>
