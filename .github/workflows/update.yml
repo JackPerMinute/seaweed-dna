@@ -45,7 +45,106 @@ jobs:
         env:
           DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         working-directory: rollout
-        run: python3 sync.py
+        run: |
+          python3 - <<'PY'
+          import sync as s
+          from pathlib import Path
+          import datetime as dt, os, re, json
+          from xml.etree import ElementTree as ET
+
+          def query(term,keys):
+              found=set()
+              while True:
+                  r=s.search(term,idtype='acc',retstart=len(found),retmax=10000,usehistory='y')
+                  t=r.get('querytranslation','')
+                  if r.get('errorlist') or r.get('warninglist',{}).get('quotedphrasesnotfound') or ' AND ' not in t or not ('Publication Date' in t or 'PDAT' in t) or any(k not in t for k in keys):
+                      raise ValueError('incomplete translation')
+                  n=int(r['count'])
+                  if found and n!=count:raise ValueError('page drift')
+                  count=n
+                  start=len(found)
+                  found.update(r['idlist'])
+                  if len(found)==n:return found
+                  if len(found)<=start or len(found)>n:raise ValueError('incomplete page')
+
+          def confirm(ids):
+              dates={}
+              for group in s.parts(sorted(ids),150):
+                  xml=ET.fromstring(s.api('esummary',id=','.join(group),retmode='xml',version='2.0'))
+                  bydate={}
+                  for x in xml.iter('DocumentSummary'):
+                      a=x.findtext('AccessionVersion')
+                      d=x.findtext('CreateDate') or ''
+                      if a in group and re.fullmatch(r'\d{4}/\d\d/\d\d',d):
+                          bydate.setdefault(d,[]).append(a)
+                  for d,aa in bydate.items():
+                      for chunk in s.parts(aa,60):
+                          term='('+' OR '.join(a+'[ACCN]' for a in chunk)+f') AND "{d}"[PDAT]'
+                          for a in query(term,[]) & set(chunk):
+                              dates[a]=dt.date.fromisoformat(d.replace('/','-')).isoformat()
+              return dates
+
+          def collect(folder,start,end):
+              parents=sorted({v['parent'] for v in s.loadmeta(folder)['names'].values()})
+              ids=set()
+              for group in s.parts(parents,80):
+                  keys=['txid'+i+'[' for i in group]
+                  term='('+' OR '.join(k+'Organism:exp]' for k in keys)+') AND ("'+start.replace('-','/')+'"[PDAT] : "'+end.replace('-','/')+'"[PDAT])'
+                  ids.update(query(term,keys))
+              return ids
+
+          def timeline(before,active,previous,day,start,stamp,ids,lookup):
+              last=previous.get('end')
+              changed={a:before[k] for k,a in active.items() if last and k in before and before[k]!=a and int(a.split('.')[-1])>int(before[k].split('.')[-1])}
+              added={active[k] for k in active.keys()-before.keys()} if last else set()
+              rows=set(active.values())
+              recent=rows & ids
+              dates=lookup({a for a in recent|added if a.endswith('.1')})
+              feed=dict(start=start,end=day,snapshot=stamp,since=previous.get('since') or s.now(),checked=s.now())
+              for kind in ['version','late']:
+                  feed[kind]=[e for e in previous.get(kind,[]) if e[0] in rows and start<=e[1]<=day]
+              feed['version']+=[[a,day,b] for a,b in sorted(changed.items())]
+              feed['late']+=[[a,day,dates[a]] for a in sorted(added) if a in dates and dates[a]<min(last,start)]
+              feed['new']=[[a,dates[a]] for a in sorted(recent) if a in dates and start<=dates[a]<=day]
+              feed['unknown']=len(recent)-len(feed['new'])
+              feed['undated']=len(added-dates.keys())
+              return feed
+
+          def index(folder):
+              return {s.marker(r[0]):r[0] for i in range(len(s.loadmeta(folder)['shards'])) for r in s.decode(folder/f'i{i}.js') if r[2]>0}
+
+          def refresh(folder,checkpoint,manual):
+              state=s.get(checkpoint) if checkpoint.exists() else {}
+              prior=state.get('recent',{})
+              day=s.now()[:10]
+              start=(dt.date.fromisoformat(day)-dt.timedelta(days=6)).isoformat()
+              before=index(folder)
+              for k,v in state.get('updates',{}).items():
+                  if s.kind(v['acc'],v['doc'][2],v['doc'][4],v['doc'][5])=='프로젝트':before.pop(k,None)
+                  else:before[k]=v['acc']
+              publish=s.refresh(folder,checkpoint,manual or prior.get('end')!=day)
+              p=checkpoint.with_suffix('.pending')
+              state=s.get(p)
+              if publish:
+                  active=index(folder)
+                  recent=timeline(before,active,prior,day,start,state['stamp'],collect(folder,start,day),confirm)
+                  assert recent['snapshot']==s.loadmeta(folder)['success']
+                  assert all(re.fullmatch(r'[A-Za-z0-9_]+\.\d+',e[0]) for k in ('new','version','late') for e in recent[k])
+                  s.atomic(folder/'recent.js',b'window.releaseFeed='+json.dumps(recent,separators=(',',':')).encode())
+                  if sum(x.stat().st_size for x in folder.iterdir())>=1000000000:raise ValueError('size limit')
+                  state['recent']=recent
+                  print('Verified releases',len(recent['new']),'Unconfirmed',recent['unknown'])
+              else:state['recent']=prior
+              s.put(p,state)
+              return publish
+
+          if __name__=='__main__':
+              try:
+                  publish=refresh(Path('site'),Path('changes.json'),os.environ.get('DEPLOY')=='1')
+                  with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('publish='+str(publish).lower(),file=f)
+              except Exception as e:
+                  raise SystemExit('Incomplete refresh. Retaining last successful release. '+type(e).__name__) from None
+          PY
       - name: Verify public status lists against this release
         if: steps.update.outputs.publish == 'true'
         working-directory: rollout/site
