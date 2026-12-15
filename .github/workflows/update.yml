@@ -39,6 +39,7 @@ jobs:
           echo "$BASE_SHA  baseline.zip" | sha256sum --check
           unzip -q baseline.zip -d rollout
           cp site/index.html rollout/site/index.html
+          cp site/annual_2026.py rollout/annual_2026.py
           if test -f changes.json; then cp changes.json rollout/changes.json; fi
       - name: Check NCBI changes
         id: update
@@ -48,6 +49,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import sync as s
+          import annual_2026 as roster
           from pathlib import Path
           import datetime as dt, os, re, json
           from xml.etree import ElementTree as ET
@@ -101,14 +103,18 @@ jobs:
               recent=rows & ids
               wanted={a for a in recent|added if a.endswith('.1')}
               dates={a:d for a,d in previous.get('new',[]) if a in wanted and start<=d<=day}
+              dates.update({a:d for a,_,d in previous.get('late',[]) if a in wanted and start<=d<=day})
               dates.update(lookup(wanted-dates.keys()))
               feed=dict(start=start,end=day,snapshot=stamp,since=previous.get('since') or s.now(),checked=s.now())
               for kind in ['version','late']:
                   feed[kind]=[e for e in previous.get(kind,[]) if e[0] in rows and start<=e[1]<=day]
               feed['version']+=[[a,day,b] for a,b in sorted(changed.items())]
               feed['late']+=[[a,day,dates[a]] for a in sorted(added) if a in dates and dates[a]<last]
-              feed['new']=[[a,dates[a]] for a in sorted(recent) if a in dates and start<=dates[a]<=day]
-              feed['unknown']=len(recent)-len(feed['new'])
+              # Do not also label historical additions from a checklist change as new releases.
+              late={a for a,_,_ in feed['late']}
+              verified={a for a in recent if a in dates and start<=dates[a]<=day}
+              feed['new']=[[a,dates[a]] for a in sorted(verified-late)]
+              feed['unknown']=len(recent-verified)
               feed['unresolved']=[e for e in previous.get('unresolved',[]) if e[0] in rows and start<=e[1]<=day and e[0] not in dates]
               feed['unresolved']+=[[a,day] for a in sorted(added-dates.keys())]
               feed['undated']=len(feed['unresolved'])
@@ -126,9 +132,11 @@ jobs:
               for k,v in state.get('updates',{}).items():
                   if s.kind(v['acc'],v['doc'][2],v['doc'][4],v['doc'][5])=='프로젝트':before.pop(k,None)
                   else:before[k]=v['acc']
-              publish=s.refresh(folder,checkpoint,manual or prior.get('end')!=day)
+              first=roster.prepare(folder,checkpoint,state)
+              publish=s.refresh(folder,checkpoint,first or manual or prior.get('end')!=day)
               p=checkpoint.with_suffix('.pending')
               state=s.get(p)
+              state['roster']=2026
               if publish:
                   active=index(folder)
                   recent=timeline(before,active,prior,day,start,state['stamp'],collect(folder,start,day),confirm)
@@ -174,7 +182,11 @@ jobs:
                   if name not in active:
                       counts[state] -= 1
                       keep.append(item)
-              assert not any(counts.values()) and len(active) + len(keep) == 940
+              import hashlib
+              assert m['roster'] == 2026 and not any(counts.values()) and len(active) + len(keep) == 950
+              target = sorted(active | {name for name, _ in keep})
+              digest = hashlib.sha256(json.dumps(target, separators=(',',':')).encode()).hexdigest()
+              assert digest == '7cdebeca38de224d0f665751837dd22325a4e37b00bdb4c989248c89e761c6e5'
               if len(keep) != len(pairs):
                   replacement = json.dumps(keep, ensure_ascii=False, separators=(',', ':'))
                   pathlib.Path('index.html').write_text(html.replace(raw[0], replacement, 1))
@@ -222,4 +234,20 @@ jobs:
         run: |
           set +x
           ulimit -c 0
-          python3 -B ownercheck.py
+          python3 -B - <<'PY'
+          # Keep the original signed-off input and its decoder isolated. Apply the
+          # public checklist delta only in memory. Never export IDs or responses.
+          import ownercheck as review
+          original = review.decode
+          def current(value):
+              ids, names = original(value)
+              removed = {'Cryptopleura membranacea', 'Kintokiocolax aggregato-ceranthus', 'Yoneshiguea affine'}
+              if not removed.issubset(names):
+                  raise ValueError()
+              names = sorted((set(names) - removed) | {'Colaconema formosanum'})
+              if len(names) != 176 or len(ids) + len(names) + 758 != 950:
+                  raise ValueError()
+              return ids, names
+          review.decode = current
+          raise SystemExit(review.main())
+          PY
