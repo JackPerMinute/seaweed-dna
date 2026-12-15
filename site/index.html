@@ -200,6 +200,117 @@ header>div{gap:8px 16px;justify-content:space-between}
  #scopeClose{grid-area:1/2/3}
  #scopeBadge{font-size:13px}
 }
+#scopeTime{margin:16px 0;padding:0 16px;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+#scopeTime .timeHeading,#scopeTime dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px}
+#scopeTime .timeHeading{color:#1b324e;padding:13px 0 8px}
+#scopeTime .timeHeading span{font-size:12px;color:#52657a}
+#scopeTime dl{margin:0;padding:0 0 6px}
+#scopeTime dl>div{border-top:1px solid #edf0f5;padding:9px 0}
+#scopeTime dd{margin:0;color:#223a54;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scopeTime #priorChecks{border-top:1px solid var(--line);margin:0}
+#scopeTime #priorChecks>summary{width:100%;padding:12px 0;line-height:1.5;font-size:14px;font-weight:550}
+@media(max-width:530px){
+ #scopeTime{padding:0 12px}
+ #scopeTime dl>div{grid-template-columns:1fr;gap:2px}
+ #scopeTime dt{font-size:13px;color:#51657a}
+ #scopeTime dd{font-weight:550}
+ #scopeTime .timeHeading{column-gap:6px}
+}
+/* Species and verification share a quiet list layout and the existing controls. */
+.modes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}
+.modes button{font-size:clamp(14px,2.25vw,18px);white-space:nowrap;position:relative;min-height:48px;padding:0}
+#watchDot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e55238;top:8px;margin-left:3px}
+#sources #summary{text-align:left;font-weight:600;margin:12px 0 0}
+#basis>summary{line-height:1.5;padding:12px 0}
+#gModes{grid-template-columns:1fr 1fr}
+#extraGene{font-size:13px;color:#485970;line-height:1.5}
+#extraGene>summary{min-height:32px;line-height:32px;color:var(--blue)}
+#codeKind{min-height:36px;padding:0 9px}
+#codeKind[aria-pressed=true],.hub .strong{background:var(--blue);color:white}
+article .taxonLink{display:inline;padding:4px 0;background:transparent;color:#114e8a;font-size:inherit;font-weight:550;min-height:32px;text-align:left;overflow-wrap:anywhere}
+article .taxonLink:hover i{text-decoration:underline}
+article .taxonLink span{font-style:normal;color:var(--blue)}
+.localRev{margin-bottom:12px}
+.hub{--ink:#192b42;--sub:#53657a;color:var(--ink);overflow-wrap:anywhere;letter-spacing:-.015em;font-size:15px}
+.hub .switches{margin:0 auto 20px;display:grid;width:fit-content;max-width:100%;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;background:#e8ecf2;padding:3px}
+.hub .switches button{background:none;color:#47596f;min-height:39px;padding:0 18px;white-space:nowrap}
+.hub .switches [aria-pressed=true]{background:white;box-shadow:0 1px 4px #06244218;color:var(--blue)}
+.hub .sheet{background:white;border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:0 auto 16px;max-width:890px;box-shadow:0 2px 12px #162a4005}
+.hub h2,.hub h3{font-weight:650;letter-spacing:-.032em;margin:0}
+.hub h2{font-size:20px}
+.hub h3{font-size:16px}
+.hub .muted,.hub .meta{color:var(--sub);font-size:13px;line-height:1.6;margin:5px 0}
+.hub .meta{display:block;margin:3px 0 0;font-weight:400}
+.hub .quiet,.hub .openLink{background:none;color:var(--blue);padding:0 4px}
+.hub .toolRow,.hub .spread,.hub .sheetTop,.hub .item{display:flex;align-items:center;justify-content:space-between;gap:8px 14px}
+.hub .toolRow,.hub .spread{flex-wrap:wrap}
+.hub .toolRow{margin:0 0 20px}
+.hub input,.hub textarea,.hub select{min-height:44px;min-width:0;max-width:100%;border-radius:13px;border:1px solid #d1d9e3;padding:9px 13px;background:#f7f9fc;font:inherit;font-size:16px;color:var(--ink)}
+.hub input[type=search]{flex:1 1 210px;width:100%}
+.hub select{background:white}
+.hub .item,.hub .auditBtn,.hub .auditLine{padding:12px 0;border-top:1px solid #e9edf2;min-width:0}
+.hub .item>*{min-width:0}
+.hub .itemMain{flex:1;text-align:left;background:transparent;font-size:16px;padding:0;color:var(--ink);font-weight:560}
+.hub .itemMain:hover,.hub .itemMain:focus-visible{color:var(--blue)}
+.hub .star{width:44px;height:44px;flex:none;padding:0;display:grid;place-items:center;color:#60718a;background:transparent}
+.hub .star[aria-pressed=true],.hub #saveSpecies[aria-pressed=true]{color:#915300;background:#fff6de}
+.hub .star[aria-pressed=true] svg,.hub #saveSpecies[aria-pressed=true] svg{fill:#ffc64d}
+.hub #saveSpecies{display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.hub .moreBtn{display:block;margin:12px auto 0;width:100%;background:#f3f7fd}
+.hub .empty{margin:15px 0;padding:22px 15px;background:#f5f8fc;border-radius:13px;text-align:center;line-height:1.7;color:var(--sub)}
+.hub .newTag{display:inline-block;border-radius:8px;background:#e9f3ff;color:#0657bc;font-weight:600;padding:3px 8px;font-size:13px}
+.hub .ok{color:#006b59}.hub .warn{color:#904d00}
+.hub .auditLine:first-child,.hub #reviewChoices,.hub #directory{margin-top:12px}
+.hub .auditLine{font-size:14px}
+.hub .auditLine a{line-height:1.5;min-height:0}
+.hub .auditBtn{display:flex;align-items:center;width:100%;background:transparent;gap:8px;text-align:left;font-size:15px;border-radius:0;color:var(--ink)}
+.hub .auditBtn>span{flex:1}.hub .auditBtn>b{color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub .auditBtn[aria-expanded=true],.hub .auditBtn:hover{color:var(--blue)}
+#reviewPanel,#speciesChanges,#speciesGenes{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+#reviewPanel input{margin:8px 0}
+dialog.hub{margin:auto;width:min(94vw,700px);max-width:none;max-height:90vh;max-height:90dvh;padding:0;overscroll-behavior:contain;box-shadow:0 24px 85px #0c284628}
+body:has(dialog.hub[open]){overflow:hidden}
+.hub .sheetTop{position:sticky;top:0;z-index:1;padding:14px 24px;background:#fffffff5;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.hub .sheetTop button{flex:none;background:none;padding:0 3px}
+.hub .sheetBody{padding:18px 24px 24px}
+#speciesTitle{font-size:clamp(19px,4vw,25px);font-style:italic}
+.hub .facts{display:grid;grid-template-columns:96px 1fr;gap:9px 14px;background:#f6f8fb;border-radius:14px;padding:16px;font-size:14px}
+.hub dt{color:var(--sub)}.hub dd{margin:0}
+.hub summary,.hub a{color:var(--blue);min-height:0;line-height:1.5}
+.hub summary{padding:12px 0}
+.hub .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px;margin:10px 0}
+.hub .links button{background:#f1f6fe;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left}
+.hub .links b{white-space:nowrap;color:#38536e;font-weight:450}
+.hub .subList{max-height:275px;overflow:auto;overscroll-behavior:contain}
+.hub .editRow{padding:14px 0;border-top:1px solid var(--line)}
+.hub .editRow p{white-space:pre-wrap;margin:9px 0}
+.hub .editRow button{margin:4px 6px 4px 0}
+.hub #newCopy label{display:grid;grid-template-columns:1fr;gap:7px;margin:15px 0 7px;font-weight:600;font-size:14px}
+#newCopy label>*{width:100%;font-weight:400}
+.hub input[type=file]{font-size:14px}
+#editStatus{color:#844600;font-size:14px;margin:12px 0}
+#starAlert:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:12px 18px;text-align:center;border-radius:16px;color:white;background:#182a40;z-index:10;box-shadow:0 4px 18px #1c344d20}
+@media(max-width:600px){
+ .hub .sheet,.hub .sheetBody{padding:15px}.hub .sheetTop{padding:10px 15px}
+ .hub .sheet{border-radius:16px}.hub .switches{margin-bottom:14px}.hub .switches button{padding:0 12px}
+ .hub .toolRow>*{width:100%}.hub .toolRow{margin-bottom:14px}
+ .hub h2{font-size:18px}.hub .facts{grid-template-columns:1fr;gap:2px;padding:12px}.hub dd+dt{margin-top:7px}
+ .hub .item{gap:5px}.hub .itemMain{font-size:15px}.hub .spread{gap:6px 9px}
+ .hub .auditBtn{font-size:14px}.hub .meta,.hub .muted{font-size:12px}
+ .hub button{padding:0 10px}.hub .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #speciesActions,#speciesActions button,#saveSpecies{width:100%}
+ .modes{margin-bottom:16px}
+}
+@media(max-width:365px){.modes button{font-size:13px}.hub .links{grid-template-columns:1fr}#watchDot{top:4px;margin-left:0}}
+.hub svg{color:inherit}
+.hub .linkTools{display:flex;align-items:center;gap:10px}
+#speciesPermalink{font-size:13px}
+#speciesPermalink svg{vertical-align:middle}
+article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color:#774409;padding:4px 7px;font-size:12px;min-height:31px;margin:4px 0}
+#verifiedAt{white-space:pre-line;text-align:left;font-variant-numeric:tabular-nums}
+#editStatus:not(:empty){padding:10px 12px;border-radius:12px;background:#fff7ea}
+.hub input[type=file]::file-selector-button{border:0;padding:7px 8px;border-radius:9px;background:#e6effa;color:#0455b8;font:inherit;margin-right:8px}
+@media(max-width:600px){.hub .sheetTop .linkTools{flex:none;flex-direction:column-reverse;gap:0}.hub .sheetTop .linkTools button{min-height:36px}}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><div class="siteStatus"><span id="brief"></span><button id="scopeControl" aria-expanded="false" aria-controls="criteria" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>수집 범위 현황<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></header><main>
 <div id="criteria" role="region" aria-labelledby="scopeTitle" hidden>
 <div class="overview">
@@ -215,12 +326,91 @@ header>div{gap:8px 16px;justify-content:space-between}
 <p><a href="https://www.data.go.kr/data/15094770/openapi.do" target="_blank" rel="noopener noreferrer">국립해양생물자원관 종 정보</a>로 세 분류군의 학명을 한 종씩 대조합니다. 온라인 목록의 변동은 연간 목록과 구분합니다.</p>
 </div>
 <details id="sources"><summary>집계 기준 및 출처</summary>
-<p id="summary"></p><p id="pilotStats"></p><p id="scopeTime"></p>
+<p id="summary"></p>
+<details id="basis"><summary>등록 기록과 서열 수가 다른 이유</summary>
+<p>프로젝트 대표 기록 <b id="masterCount"></b>은 여러 서열을 묶은 목록입니다. 자체 염기서열이 없어 다운로드 수에서 제외합니다. 대표 등록번호를 검색하면 구성 서열을 확인할 수 있습니다.</p><p id="pilotStats"></p></details>
+<div id="scopeTime" role="group" aria-labelledby="scopeTimeHeading">
+ <div class="timeHeading"><strong id="scopeTimeHeading">자료 반영 일시</strong><span>한국 시간 (KST)</span></div>
+ <dl>
+  <div><dt>서열 DB 최근 반영</dt><dd><time data-stamp="success"></time></dd></div>
+  <div><dt>2026년판 종목록 적용</dt><dd><time datetime="2026-12-15">2026-12-15</time></dd></div>
+ </dl>
+ <details id="priorChecks">
+  <summary>이전 종목록 검증 이력</summary>
+  <dl>
+   <div><dt>이전 목록 확인</dt><dd><time data-stamp="primaryTime"></time></dd></div>
+   <div><dt>WoRMS 대조</dt><dd><time data-stamp="aliasTime"></time></dd></div>
+   <div><dt>AlgaeBase 대조</dt><dd><time data-stamp="abTime"></time></dd></div>
+   <div><dt>명명자 대조</dt><dd><time data-stamp="authorityTime"></time></dd></div>
+  </dl>
+ </details>
+</div>
 <p><a href="https://www.mbris.kr/species/stats/species-files" target="_blank" rel="noopener noreferrer">2026 국가 해양수산생물종 목록집</a>의 해양식물 편에서 홍조류 590종, 녹조류 150종, 갈조류 210종을 선정했습니다. 기준 학명과 검증된 이명을 NCBI 학명·분류 ID와 대조합니다. 서열과 FASTA 헤더는 NCBI 원문을 유지합니다.</p>
 <p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
 <p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
 <p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 950종에 포함됩니다. 프로젝트는 정확한 대표 등록번호를 검색하면 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
-</details></div></div><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><div class="searchAid"><p id="guide">공백·쉼표·줄바꿈으로 나눈 단어가 모두 포함된 기록을 찾습니다.</p><button id="helpControl" aria-controls="fieldHelp" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>검색 도움말</button></div><div id="searchIssue" role="alert"></div>
+</details></div></div><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">검증 현황</button></nav>
+<div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
+ <div class="switches"><button id="browseAll" aria-pressed="true">전체 종</button><button id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
+ <div class="sheet">
+  <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명 또는 이명으로 종 찾기" placeholder="학명 또는 이명으로 종 찾기" spellcheck="false">
+  <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option>홍조류</option><option>녹조류</option><option>갈조류</option><option>연결 없음·미확인·검토</option></select></div>
+  <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span></div>
+  <p class="muted" id="taxaNote"></p>
+  <div id="directory"></div><button hidden id="nextTaxa" class="moreBtn">더 보기</button>
+ </div>
+</div>
+<dialog class="hub" id="speciesSheet" aria-labelledby="speciesTitle">
+ <div class="sheetTop"><div><div id="speciesGroup" class="muted"></div><h2 id="speciesTitle"></h2></div><div class="linkTools"><button id="speciesPermalink" class="quiet">링크 복사</button><button id="closeSpecies" autofocus>닫기</button></div></div>
+ <div class="sheetBody">
+  <div class="spread"><div id="speciesActions"></div><button id="saveSpecies"></button></div>
+  <p class="muted" id="watchState" role="status"></p><div id="taxaFacts"></div>
+  <div id="speciesGenes"><h3>유전자별 서열 수</h3><div id="geneLinks"></div></div>
+  <div id="speciesChanges"><div class="spread"><h3>최근 변경 이력</h3><button id="seen" hidden>신규 공개 확인 완료</button></div>
+  <div id="changesTable"></div></div>
+ </div>
+</dialog>
+<div id="checkPanel" class="hub" role="tabpanel" aria-labelledby="checkMode" hidden>
+ <div class="switches"><button id="overviewChoice" aria-pressed="true">데이터 검증</button><button id="historyChoice" aria-pressed="false">서열 수정 이력</button></div>
+ <div id="checkOverview">
+  <div class="sheet">
+   <div class="spread"><h2>수집 상태</h2><button class="quiet" id="checkAgain">다시 확인</button></div>
+   <div id="integrity" role="status"></div>
+   <div id="collectionJobs" aria-live="polite"></div>
+   <p class="muted">실행 결과는 수집 작업의 상태입니다. 반영된 기록은 업데이트에서 확인하세요.</p>
+  </div>
+  <div class="sheet">
+   <h2>검토할 항목</h2>
+   <div id="reviewChoices"></div>
+   <div id="reviewPanel" hidden>
+    <div class="spread"><h3 id="reviewHeading" tabindex="-1"></h3><button id="closeReview" class="quiet">목록 닫기</button></div>
+    <p id="reviewDesc" class="muted"></p><input type="search" id="reviewQuery" aria-label="검토 목록 검색" placeholder="학명 또는 등록번호 검색">
+    <p id="reviewCount" class="muted" role="status"></p><div id="reviewList"></div><button id="nextReview" class="moreBtn" hidden>더 보기</button>
+   </div>
+  </div>
+ </div>
+ <div id="localHistory" hidden>
+  <div class="sheet">
+   <div class="spread"><h2>내 수정 이력</h2><button id="newRev" class="strong">수정본 추가</button></div>
+   <p class="muted">원본과 수정본, 수정 사유를 이 브라우저에만 보관합니다. 공용 기기에서는 사용에 주의하세요. 사이트 데이터 삭제 시 이력이 사라지므로 백업을 보관하세요.</p>
+   <div class="toolRow"><input type="search" id="editQuery" placeholder="학명 또는 등록번호 검색" aria-label="수정 이력 검색"><button id="importOpen">백업 불러오기</button><input hidden type="file" id="importFile" accept=".json"></div>
+   <p id="historyNote" class="muted" role="status"></p><div id="historyList"></div>
+  </div>
+ </div>
+</div>
+<dialog id="revisionSheet" class="hub" aria-labelledby="revTitle">
+ <div class="sheetTop"><h2 id="revTitle">수정본 추가</h2><button id="exitEdit">닫기</button></div>
+ <form class="sheetBody" id="newCopy" autocomplete="off">
+  <p class="muted">공개 DB와 검색 결과는 NCBI 원본을 유지합니다. 수정본은 이 브라우저에만 저장되며 연구실 NAS와 공유되지 않습니다.</p>
+  <label>등록번호와 버전<input id="revAcc" type="text" spellcheck="false" placeholder="예) PX555716.1" required maxlength="60"></label>
+  <label>수정한 TXT 한 건<input id="editedFile" type="file" accept=".txt" required></label>
+  <p class="muted">첫 줄의 &gt;와 등록번호·버전을 유지한 단일 FASTA 파일을 선택하세요. 원본은 해당 등록번호로 확인합니다. 파일당 최대 64 MB입니다.</p>
+  <label>수정 사유<textarea id="why" rows="3" maxlength="1200" placeholder="어떤 부분을 왜 수정했나요?" required></textarea></label>
+  <div id="editStatus" role="status"></div><button class="strong" id="saveEdit">원본 대조 후 저장</button>
+ </form>
+</dialog>
+<div id="starAlert" role="status"></div>
+<section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><div class="searchAid"><p id="guide">공백·쉼표·줄바꿈으로 나눈 단어가 모두 포함된 기록을 찾습니다.</p><button id="helpControl" aria-controls="fieldHelp" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>검색 도움말</button></div><div id="searchIssue" role="alert"></div>
 <div id="fieldHelp" role="region" aria-labelledby="helpTitle" hidden><strong id="helpTitle">검색 방법과 필드 검색식</strong>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
 <code>Undaria pinnatifida[Organism] AND rbcL[Gene Name]</code>
@@ -257,7 +447,8 @@ header>div{gap:8px 16px;justify-content:space-between}
 <p id="historyInfo">첫 번째 FASTA 헤더에 검색 조건이 포함되므로 파일을 공유하면 검색어도 전달됩니다. 다운로드할 때 이 브라우저에 파일 지문과 검색 조건, 선택 범위, 자료 갱신 시각을 최대 30건까지 저장합니다. <button id="clearHistory">저장 기록 지우기</button><span id="clearMsg" role="status"></span></p>
 <h2 id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div><dialog id="genePicker" aria-labelledby="gTitle"><div class="gHead"><h2 id="gTitle">유전자 찾기</h2><button id="gClose">닫기</button></div>
 <input type="search" id="gSearch" placeholder="유전자명 또는 식별자 검색" aria-label="유전자명 또는 식별자 검색" autocomplete="off" spellcheck="false" autofocus>
-<div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="code">식별자·ORF</button><button data-kind="status">주석 상태</button></div>
+<div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="status">주석 상태</button></div>
+<details id="extraGene"><summary>고급 검색</summary><button data-kind="code" id="codeKind">식별자·ORF</button> <span>등록자가 쓴 코드나 단백질을 만들 가능성이 있는 구간(ORF)을 찾습니다.</span></details>
 <p id="gInfo"></p><div class="gHead"><button id="gAll">전체 유전자</button><span id="gCount" role="status"></span></div>
 <div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script><script src="recent.js"></script>
 <dialog id="mbrisAlert" aria-labelledby="mbrisHeading" aria-describedby="mbrisPeriod mbrisHelp">
@@ -479,9 +670,18 @@ async function init(){
  setupHelp()
  if(lists)setupStatusLists(lists)
  else el('stats').after(document.createTextNode('현황과 목록의 기준이 달라 학명 목록 표시를 보류합니다.'))
- el('scopeTime').textContent='2026년판 적용 2026-12-15 · 이전 목록 확인 '+db.primaryTime+' KST · WoRMS 대조 '+db.aliasTime+' KST · AlgaeBase 대조 '+db.abTime+' KST · 명명자 대조 '+db.authorityTime+' KST · 최근 반영 '+db.success+' KST'
+ for(const node of el('scopeTime').querySelectorAll('time[data-stamp]')){
+  const stamp=db[node.dataset.stamp]
+  if(typeof stamp==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)){
+   node.dateTime=stamp.replace(' ','T')+'+09:00'
+   node.textContent=stamp
+  }else{
+   node.replaceWith(document.createTextNode('확인 전'))
+  }
+ }
  el('pilotStats').textContent='등록 기록 '+fmt(c.records)+'건 중 하위 분류군 '+fmt(c.desc)+'건입니다. 유전자 주석 확인은 '+fmt(c.annotationsChecked)+'건입니다. 학명 옆 ⓘ에서 확인할 사항을 볼 수 있습니다.'
- el('summary').textContent='공개 서열 '+fmt(c.local+c.linked)+'건 · 프로젝트 대표 기록 '+fmt(c.projects)+'건'
+ el('summary').textContent='다운로드 가능한 공개 서열 '+fmt(c.local+c.linked)+'건'
+ el('masterCount').textContent=fmt(c.projects)+'건'
  try{
   for(let i=0;i<db.shards.length;i++){
    el('rows').textContent='검색 목록을 불러오고 있습니다. '+(i+1)+' / '+db.shards.length
@@ -491,7 +691,10 @@ async function init(){
   }
   if(records.length!==c.records)throw Error()
   indexGenes();cascade();ready=true;el('compareMode').disabled=false;render()
- }catch{el('rows').textContent='전체 목록을 불러오지 못했습니다. 최신 브라우저에서 다시 시도해 주세요.'}
+ }catch{el('rows').textContent='전체 목록을 불러오지 못했습니다. 최신 브라우저에서 다시 시도해 주세요.';ready=false}
+ loadingIndex=false
+ if(ready)startLibrary()
+ if(!el('checkPanel').hidden)showChecks()
 }
 const fields={group:'분류군',genus:'속',species:'종',gene:'유전자'}
 const groups=['홍조류','갈조류','녹조류']
@@ -566,15 +769,18 @@ const modeText={
  status:'유전자명 주석이 없거나 확인되지 않은 기록을 찾습니다.'
 }
 const namesByType={name:'유전자명',code:'식별자·ORF',status:'주석 상태'}
+const geneButtons=[...el('gModes').children,el('codeKind')]
+el('extraGene').ontoggle=()=>{if(!el('extraGene').open&&kind==='code')switchGeneMode('name')}
 let optionsShown=[]
 function showGeneList(){
+ if(kind==='code')el('extraGene').open=true
  const q=normalize(gInput.value)
  const matches=geneOptions.filter(v=>geneCounts.has(v)&&(!q||v.toLowerCase().includes(q)))
  const available=matches.filter(v=>geneType(v)===kind)
  const rank=v=>v.toLowerCase()===q?0:v.toLowerCase().startsWith(q)?1:2
  available.sort((a,b)=>rank(a)-rank(b)||geneCounts.get(b)-geneCounts.get(a)||a.localeCompare(b,'en',{numeric:true}))
  optionsShown=available
- for(const b of el('gModes').children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind))
+ for(const b of geneButtons)b.setAttribute('aria-pressed',String(b.dataset.kind===kind))
  el('gCount').textContent='분류 조건 내 '+fmt(available.length)+'개'
  el('gInfo').textContent=modeText[kind]
  list.replaceChildren();list.scrollTop=0
@@ -619,14 +825,14 @@ function chooseGene(v){
 }
 el('gOpen').onclick=()=>{
  if(!ready)return
- kind=geneType(el('gene').value)
+ kind=geneType(el('gene').value);el('extraGene').open=kind==='code'
  gInput.value=''
  showGeneList();picker.showModal();gInput.focus()
 }
 el('gClose').onclick=()=>picker.close()
 picker.onclose=()=>el('gOpen').focus()
 el('gAll').onclick=()=>chooseGene('')
-for(const b of el('gModes').children)b.onclick=()=>switchGeneMode(b.dataset.kind)
+for(const b of geneButtons)b.onclick=()=>{el('extraGene').open=b.dataset.kind==='code';switchGeneMode(b.dataset.kind)}
 gInput.oninput=showGeneList
 gInput.onkeydown=e=>{
  if(e.isComposing)return
@@ -741,7 +947,7 @@ function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions='<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>'
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><i>'+esc(d.former?d.query:d.name)+'</i>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+esc(d.group+' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" aria-label="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+esc(d.group+' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><button class="localRev" data-revise="'+esc(r[0])+'">수정 이력 보기 · 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -758,6 +964,7 @@ function draw(){
  const offset=page*SIZE
  el('rows').innerHTML=shown.slice(offset,offset+SIZE).map((r,i)=>row(r,offset+i)).join('')||(!searchIssue&&el('projectGuide').hidden&&el('archiveNote').hidden?emptyReason():'')
  decorateRows(offset)
+ flagCopies()
  el('page').textContent=searchIssue?'':(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
  el('prev').disabled=!page;el('next').disabled=offset+SIZE>=shown.length
 }
@@ -1466,7 +1673,7 @@ el('diff').onclick=async()=>{
   more.onclick=chunk;chunk()
  }
 }
-const modes=[el('searchMode'),el('compareMode')]
+const modes=[...document.querySelectorAll('.modes [role=tab]')]
 function activate(i){
  modes.forEach((t,j)=>{
   el(t.getAttribute('aria-controls')).hidden=i!==j
@@ -1475,13 +1682,17 @@ function activate(i){
  })
  modes[i].focus()
  if(i===0)resizeSearch()
+ else if(modes[i]===el('taxaMode'))showDirectory()
+ else if(modes[i]===el('checkMode'))showChecks()
  else if(!feedFilter||lastSeenDay!==koreaDay())showReleases()
 }
 modes.forEach((t,i)=>{
  t.onclick=()=>activate(i)
  t.onkeydown=e=>{
-  const target={ArrowRight:1-i,ArrowLeft:1-i,Home:0,End:1}[e.key]
-  if(typeof target==='number'){e.preventDefault();activate(target)}
+  const enabled=modes.filter(b=>!b.disabled),j=enabled.indexOf(t)
+  const tab={ArrowRight:enabled[(j+1)%enabled.length],ArrowLeft:enabled[(j+enabled.length-1)%enabled.length],Home:enabled[0],End:enabled.at(-1)}[e.key]
+  const target=tab&&modes.indexOf(tab)
+  if(target>=0){e.preventDefault();activate(target)}
  }
 })
 const feedNames={new:'신규 공개',version:'버전 업데이트',both:'신규 공개 + 버전 업데이트',late:'기존 서열 새로 수집'}
@@ -1584,7 +1795,7 @@ function showReleases(){
  el('feedTitle').textContent=feedNames[k];el('feedCount').textContent=''
  el('week').textContent=''
  if(!groups){el('feedInfo').textContent='이 목록과 일치하는 업데이트 이력이 확인되지 않았습니다. 잠시 후 새로고침해 주세요.';return}
- el('verifiedAt').textContent='공개일 대조 기간 '+x.start+' – '+x.end+' · 확인 시각 '+x.checked+' KST · 서열 목록 반영 '+x.snapshot+' KST'
+ el('verifiedAt').textContent='공개일 대조 기간　'+x.start+' – '+x.end+'\n대조 완료　'+x.checked+' KST\n서열 DB 반영　'+x.snapshot+' KST'
  if(custom&&(!isoDay(span)||span>today)){
   el('feedInfo').textContent='';el('feedCount').textContent='오늘('+today+', KST)까지의 시작일을 선택해 주세요.';return
  }
@@ -1620,6 +1831,489 @@ function sectionPast(past){
 el('showNew').onclick=()=>sectionPast(false)
 el('showPast').onclick=()=>sectionPast(true)
 el('past').value=''
+// Keep taxonomic rollups on the checklist name, including subordinate taxa.
+const speciesBook=new Map(), watchKey='seaweed-dna.follow.1', starIcon='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="m12 2.7 2.95 5.96 6.58.97-4.77 4.64 1.13 6.56L12 17.74l-5.89 3.09 1.13-6.56-4.77-4.64 6.58-.97Z"/></svg>'
+let follows=new Map(),favoritesOnly=false,taxaRows=[],taxaLimit=30,currentSpecies=null,toastTimer
+const quietText=s=>'<p class="muted">'+esc(s)+'</p>'
+const emptyBox=s=>'<div class="empty">'+esc(s)+'</div>'
+const publicLink=(href,s)=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(s)+' ↗</a>'
+const accLink=a=>publicLink(ncbi(a),a)
+const switchPair=(a,b,right)=>{el(a).setAttribute('aria-pressed',String(!right));el(b).setAttribute('aria-pressed',String(right))}
+const starMessage=s=>{el('starAlert').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('starAlert').textContent='',2900)}
+function startLibrary(){
+ for(const d of data){
+  const name=d.query
+  if(!speciesBook.has(name))speciesBook.set(name,{name,group:d.group,entries:[],size:0,events:[]})
+  const item=speciesBook.get(name)
+  item.entries.push(d)
+  for(const n of pools.get(d)?.values()||[])item.size+=n
+ }
+ for(const [status,names] of statusGroups()||[])for(const name of names)speciesBook.set(name,{name,status,entries:[],events:[]})
+ const timeline=feedData()
+ if(timeline)for(const k of ['new','version','late'])for(const event of timeline[k])speciesBook.get(details(event.r).query).events.push({...event,k})
+ for(const t of speciesBook.values()){
+  t.primary=t.entries.find(d=>db.names[d.parent]===d)||t.entries[0]
+  t.aliases=[...new Set(t.entries.flatMap(d=>d.aliases))].filter(n=>n!==t.name)
+  t.lookup=normalize([t.name,...t.entries.flatMap(d=>[d.base,d.former,d.name]),...t.aliases].join(' '))
+  t.events.sort((a,b)=>b.d.localeCompare(a.d)||a.r[0].localeCompare(b.r[0]))
+ }
+ el('taxaMode').disabled=false
+ loadMarkers()
+ readStars()
+ openLinkedSpecies()
+}
+function readStars(){
+ try{
+  const entries=JSON.parse(localStorage.getItem(watchKey)||'[]')
+  follows=new Map(entries.filter(([name,v])=>typeof name==='string'&&isoDay(v.day)&&Array.isArray(v.ids)))
+ }catch{el('starHint').textContent='브라우저 저장 설정을 확인하세요.'}
+ refreshStars()
+}
+function unread(t){
+ const mark=follows.get(t.name)
+ if(!mark||!feedIndex)return []
+ const ids=new Set(mark.ids)
+ return t.events.filter(e=>e.k==='new'&&e.d>=mark.day&&!ids.has(e.r[0]))
+}
+function refreshStars(){
+ let n=0,newCount=0
+ for(const name of follows.keys()){
+  const t=speciesBook.get(name)
+  if(t){n++;newCount+=unread(t).length}
+ }
+ el('starHint').textContent=favoritesOnly?'학명을 누르면 변경 이력을 볼 수 있습니다.':'별표를 눌러 관심 종에 추가하세요.'
+ el('starNum').textContent=n?' '+n:''
+ el('watchDot').hidden=!newCount
+ el('watchDot').setAttribute('aria-label','관심 종 신규 공개 '+fmt(newCount)+'건')
+ if(!el('taxaPanel').hidden)showDirectory(false)
+ if(el('speciesSheet').open)drawStar()
+}
+function setStar(t,follow){
+ const next=new Map(follows)
+ if(follow){
+  const day=koreaDay()
+  next.set(t.name,{day,ids:t.events.filter(e=>e.k==='new'&&e.d>=day).map(e=>e.r[0])})
+ }else next.delete(t.name)
+ try{localStorage.setItem(watchKey,JSON.stringify([...next]))}
+ catch{
+  const s='관심 종을 저장하지 못했습니다. 브라우저의 사이트 데이터 설정을 확인하세요.'
+  if(el('speciesSheet').open)el('watchState').textContent=s
+  else starMessage(s)
+  return
+ }
+ follows=next;refreshStars()
+ if(!el('speciesSheet').open)starMessage(follow?'관심 종에 추가했습니다.':'관심 종에서 해제했습니다.')
+}
+window.addEventListener('storage',e=>{if(ready&&(e.key===watchKey||e.key===null))readStars()})
+function chooseDirectory(on){
+ favoritesOnly=on;el('taxaQuery').value=el('taxaGroup').value=''
+ switchPair('browseAll','onlyStars',on);showDirectory()
+}
+el('browseAll').onclick=()=>chooseDirectory(false)
+el('onlyStars').onclick=()=>chooseDirectory(true)
+el('taxaQuery').oninput=el('taxaGroup').onchange=()=>showDirectory()
+function showDirectory(reset=true){
+ if(reset)taxaLimit=30
+ const g=el('taxaGroup').value,q=normalize(el('taxaQuery').value),all=[...speciesBook.values()]
+ taxaRows=all.filter(t=>(!favoritesOnly||follows.has(t.name))&&(!g||g===(t.group||'연결 없음·미확인·검토'))&&t.lookup.includes(q))
+ for(const t of taxaRows)t.unread=unread(t).length
+ taxaRows.sort((a,b)=>b.unread-a.unread||a.name.localeCompare(b.name,'en'))
+ el('starHint').textContent=favoritesOnly?'학명을 누르면 변경 이력을 볼 수 있습니다.':'별표를 눌러 관심 종에 추가하세요.'
+ el('taxaCount').textContent=(favoritesOnly?'관심 종 ':'종 목록 ')+fmt(taxaRows.length)+'종'
+ const unmatched=[...follows.keys()].filter(n=>!speciesBook.has(n))
+ const notice=!feedIndex?'변경 이력을 불러오지 못해 알림을 확인할 수 없습니다.':favoritesOnly?'등록한 날부터 새로 확인된 NCBI 신규 공개를 표시합니다. 버전 변경과 이전 공개분은 별도입니다. 확인 기준일은 '+window.releaseFeed.end+'입니다.':''
+ el('taxaNote').textContent=(speciesBook.size===950?'':'학명과 검증 현황이 일치하지 않아 일부 종을 보류했습니다. ')+
+  (favoritesOnly?'이 브라우저에만 저장됩니다. '+(unmatched.length?'현재 목록에서 찾지 못한 관심 종 '+unmatched.join(', ')+'. ':''):'')+
+  (g&&g!=='연결 없음·미확인·검토'?'분류가 연결된 종만 표시합니다. ':'')+notice
+ drawDirectory()
+}
+function drawDirectory(){
+ el('directory').innerHTML=taxaRows.slice(0,taxaLimit).map(t=>{
+  const saved=follows.has(t.name)
+  const hint=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
+  const alias=normalize(el('taxaQuery').value)
+  const match=alias&&!normalize(t.name).includes(alias)&&t.aliases.find(a=>normalize(a).includes(alias))
+  return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+' 관심 종" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i> <span class="meta">'+esc(hint)+(match?' · 이명 '+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">신규 '+fmt(t.unread)+'건</span>':'')+'<span aria-hidden="true">›</span></div>'
+ }).join('')||emptyBox(favoritesOnly&&!follows.size?'전체 종에서 학명 옆의 별표를 눌러 관심 종을 등록하세요.':'조건에 맞는 종이 없습니다.')
+ el('nextTaxa').hidden=taxaRows.length<=taxaLimit
+}
+el('nextTaxa').onclick=()=>{taxaLimit+=30;drawDirectory()}
+function goSearch(t,gene='',keyword=''){
+ if(el('speciesSheet').open)el('speciesSheet').close()
+ activate(0)
+ restore({keyword,tab:'전체',species:t?.name||'',genus:'',group:'',gene})
+ el('filters').open=!!t
+ el('q').focus({preventScroll:true})
+ el('lookup').scrollIntoView({block:'start'})
+}
+function drawStar(){
+ const t=currentSpecies,on=follows.has(t.name),pending=unread(t)
+ el('saveSpecies').setAttribute('aria-pressed',String(on))
+ el('saveSpecies').innerHTML=starIcon+(on?'관심 종 해제':'관심 종 등록')
+ el('seen').hidden=!pending.length
+ el('watchState').textContent=on?(!feedIndex?'신규 공개 확인을 보류했습니다.':(pending.length?'확인 전 신규 공개 '+fmt(pending.length)+'건 · ':'')+'이 브라우저에서 관심 종으로 등록했습니다.'+(follows.get(t.name).day<window.releaseFeed.start?' 확인 범위 이전 이력은 제공되지 않습니다.':'')):''
+ if(!t.status)drawEvents(t,pending)
+}
+el('saveSpecies').onclick=()=>setStar(currentSpecies,!follows.has(currentSpecies.name))
+el('seen').onclick=()=>setStar(currentSpecies,true)
+function drawEvents(t,pending){
+ const x=window.releaseFeed
+ if(!feedIndex){el('changesTable').innerHTML=quietText('현재 서열과 같은 시점의 이력을 확인할 수 없습니다.');return}
+ const fresh=new Set(pending)
+ const line=e=>'<div class="item"><div><b>'+(fresh.has(e)?'<span class="newTag">미확인</span> ':'')+feedNames[e.k]+'</b><span class="meta">'+esc(e.d)+(e.k==='version'?' · 이전 버전 '+esc(e.detail):e.k==='late'?' · 최초 공개 '+esc(e.detail):'')+'</span></div>'+accLink(e.r[0])+'</div>'
+ const list=[...pending,...t.events.filter(e=>!fresh.has(e))]
+ el('changesTable').innerHTML=quietText('공개일 확인 '+x.start+' ~ '+x.end+' · 버전 변경과 기존 자료 편입은 '+x.since.slice(0,10)+'부터 추적합니다.')+
+  (list.length?list.slice(0,4).map(line).join('')+(list.length>4?'<details><summary>나머지 '+fmt(list.length-4)+'건 보기</summary><div class="subList">'+list.slice(4).map(line).join('')+'</div></details>':''):quietText('확인 범위에 표시할 변경 이력이 없습니다.'))
+}
+function geneSummary(t){
+ const freq=new Map()
+ for(const d of t.entries)for(const [id,n] of pools.get(d)||[])for(const label of new Set(geneSets[id]))freq.set(label,(freq.get(label)||0)+n)
+ const sorted=[...freq].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+ const links=entries=>'<div class="links">'+entries.map(([g,n])=>'<button data-pick="'+esc(g)+'"><span>'+esc(g)+'</span><b>'+fmt(n)+'건</b></button>').join('')+'</div>'
+ const names=sorted.filter(([g])=>geneType(g)==='name')
+ const extra=sorted.filter(([g])=>geneType(g)!=='name')
+ return quietText('항목을 선택하면 해당 서열을 검색합니다. 한 서열에 여러 주석이 있으면 항목별로 한 번씩 셉니다.')+
+  (names.length?links(names.slice(0,6)):quietText('일반 유전자명으로 분류된 항목이 없습니다.'))+
+  (names.length>6?'<details><summary>나머지 유전자명 '+fmt(names.length-6)+'개</summary><div class="subList">'+links(names.slice(6))+'</div></details>':'')+
+  (extra.length?'<details><summary>주석 상태와 식별자·ORF 보기</summary><div class="subList">'+links(extra)+'</div></details>':'')
+}
+function openSpecies(t){
+ if(!t)return
+ currentSpecies=t
+ el('speciesPermalink').textContent='링크 복사'
+ el('speciesPermalink').onclick=async()=>{
+  const link=location.origin+location.pathname+'#species='+encodeURIComponent(t.name)
+  try{await navigator.clipboard.writeText(link);el('speciesPermalink').textContent='복사 완료'}
+  catch{el('watchState').textContent='이 주소를 복사하세요. '+link}
+ }
+ el('speciesTitle').textContent=t.name
+ el('speciesGroup').textContent=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
+ const d=t.primary
+ el('speciesActions').innerHTML=d?'<button class="strong" id="findSpecies">서열 '+fmt(t.size)+'건 보기</button>':''
+ el('speciesGenes').hidden=el('speciesChanges').hidden=!d
+ if(d){
+  el('findSpecies').onclick=()=>goSearch(t)
+  const fact=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
+  el('taxaFacts').innerHTML='<dl class="facts">'+fact('기준 학명','<i>'+esc(t.name)+'</i>')+
+   fact('NCBI 학명',publicLink('https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+encodeURIComponent(d.parent),d.base))+
+   fact('확인된 이명',esc(t.aliases.join(', ')||'표시할 이명이 없습니다.'))+
+   (d.former?fact('이전 표기',esc(d.former)):'')+fact('분류',esc(d.tax.replaceAll('; ',' › ')))+'</dl>'
+  el('geneLinks').innerHTML=geneSummary(t)
+ }else el('taxaFacts').innerHTML=emptyBox(cardHelp.find(([k])=>k===t.status)[1])
+ drawStar()
+ el('speciesSheet').showModal();el('speciesSheet').scrollTop=0
+}
+el('closeSpecies').onclick=()=>el('speciesSheet').close()
+function openLinkedSpecies(){
+ if(!location.hash.startsWith('#species='))return
+ try{const t=speciesBook.get(decodeURIComponent(location.hash.slice(9)));if(t&&!el('speciesSheet').open){activate(1);openSpecies(t)}}catch{}
+}
+window.addEventListener('hashchange',openLinkedSpecies)
+el('speciesSheet').onclose=()=>{if(location.hash.startsWith('#species='))history.replaceState(null,'',location.pathname+location.search)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const ds=b.dataset
+ if(ds.species)openSpecies(speciesBook.get(ds.species))
+ else if(ds.star){
+  const idx=[...el('directory').querySelectorAll('[data-star]')].indexOf(b)
+  setStar(speciesBook.get(ds.star),!follows.has(ds.star))
+  const items=[...el('directory').querySelectorAll('[data-star]')]
+  ;(items.find(i=>i.dataset.star===ds.star)||items[idx]||items.at(-1)||el('onlyStars')).focus({preventScroll:true})
+ }
+ else if(ds.pick)goSearch(currentSpecies,ds.pick)
+ else if(ds.jump)goSearch(null,'',ds.jump)
+ else if(ds.revise)openHistory(ds.revise)
+})
+// Only pull public run metadata on demand. Failures never turn into a clean bill of health.
+let reviews=null,choice=-1,reviewLimit=25,jobsAt=0,loadingIndex=true
+const actionsRoot='https://github.com/JackPerMinute/seaweed-dna/actions/'
+const localStamp=iso=>new Date(Date.parse(iso)+32400000).toISOString().slice(0,16).replace('T',' ')+' KST'
+const auditLine=(title,value,ok=true)=>'<div class="auditLine spread"><b>'+esc(title)+'</b><span class="'+(ok?'ok':'warn')+'">'+esc(value)+'</span></div>'
+async function checkRuns(force=false){
+ if(el('checkAgain').disabled||(!force&&Date.now()-jobsAt<60000))return
+ el('checkAgain').disabled=true
+ const out=el('collectionJobs')
+ out.innerHTML=quietText('최근 수집 작업을 확인하고 있습니다.')
+ try{
+  const rows=await Promise.all([['update.yml','NCBI 서열 수집'],['mbris.yml','MBRIS 표본 대조']].map(async([workflow,label])=>{
+   const path='workflows/'+workflow,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500)
+   try{
+    const res=await fetch('https://api.github.com/repos/JackPerMinute/seaweed-dna/actions/'+path+'/runs?branch=main&per_page=10',{signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+    if(!res.ok)throw Error()
+    const runs=(await res.json()).workflow_runs.filter(r=>Number.isSafeInteger(r.id)&&r.head_branch==='main')
+    const last=runs[0]
+    if(!last)throw Error()
+    const labels={failure:'실패',timed_out:'시간 초과',cancelled:'취소',success:'성공',skipped:'건너뜀',in_progress:'진행 중',queued:'대기 중'}
+    const failures=runs.filter(r=>['failure','timed_out','startup_failure','action_required'].includes(r.conclusion))
+    const previous=failures.filter(r=>r.id!==last.id)
+    const log=r=>publicLink(actionsRoot+'runs/'+r.id,localStamp(r.created_at))
+    const overdue=Date.now()-Date.parse(last.created_at)>(workflow==='update.yml'?6:48)*3600000
+    return '<div class="auditLine"><div class="spread"><b>'+label+'</b><span class="'+(last.conclusion==='success'&&!overdue?'ok':'warn')+'">'+(last.event==='schedule'?'예약':'수동')+' 실행 '+(labels[last.conclusion||last.status]||'확인 필요')+(overdue?' · 최근 실행 확인 필요':'')+'</span></div><div class="meta">시작 '+log(last)+' · 최근 '+runs.length+'회 중 실패 '+failures.length+'회</div>'+
+     (previous.length?'<details><summary>이전 실패 기록</summary>'+previous.map(r=>'<div>'+log(r)+'</div>').join('')+'</details>':'')+'</div>'
+   }catch{return '<div class="auditLine spread"><b>'+label+'</b><span class="warn">조회 불가 · '+publicLink(actionsRoot+path,'실행 기록 확인')+'</span></div>'}
+   finally{clearTimeout(timer)}
+  }))
+  out.innerHTML=rows.join('');jobsAt=Date.now()
+ }finally{el('checkAgain').disabled=false}
+}
+function checkIndex(){
+ const lists=statusGroups(),c=db.counts
+ const ids=new Set(),warnings=[],different=[],unverified=[],context=[],unknown=[]
+ let duplicates=0,invalid=0
+ for(const r of records){
+  if(ids.has(r[0]))duplicates++
+  ids.add(r[0])
+  if(!(db.types[r[3]]==='PDB'?/^[0-9A-Z]{4}_[a-zA-Z0-9]+$/:/^[A-Za-z0-9_]+\.\d+$/).test(r[0])||!details(r)||!geneSets[r[4]]||!Number.isInteger(r[2])||r[2]<0)invalid++
+  if(!dna(r))continue
+  if(details(r).habitatReview)different.push(r)
+  if(r[9]){
+   const reason=r[5]<1000?titleFlags.get(r[0]):null
+   ;(reason==='unverified'?unverified:reason==='environmental'?context:warnings).push(r)
+  }
+  if(!r[4])unknown.push(r)
+ }
+ const ok=!duplicates&&!invalid&&records.length===c.records&&sequenceRecords.length===c.local+c.linked&&records.length-sequenceRecords.length===c.projects
+ el('integrity').innerHTML=auditLine('서열 색인',ok?fmt(sequenceRecords.length)+'건 · 등록번호 중복 없음':'중복 '+fmt(duplicates)+'건 · 형식 이상 '+fmt(invalid)+'건 · 집계 대조 필요',ok)+
+  auditLine('종목록 집계',lists?'950종 일치 · 서열 연결 '+c.verified+'종':'대상 학명 또는 집계 확인 필요',!!lists)+
+  auditLine('변경 이력',feedIndex?'서열 목록과 반영 시점 일치':'시점 또는 등록번호 대조 필요',!!feedIndex)
+ reviews=[]
+ for(const [name,rows] of lists||[])reviews.push({name,rows,desc:cardHelp.find(a=>a[0]===name)[1],taxa:true})
+ reviews.push(
+  {name:'서식 환경 표기 차이',rows:different,desc:'국내 목록과 WoRMS에서 서식 환경이 다릅니다. 학명과 계통은 일치합니다.'},
+  {name:'NCBI 미검증 표시',rows:unverified,desc:'표제에 UNVERIFIED가 있습니다. 등록번호에서 원문과 주석을 확인하세요.'},
+  {name:'표제 확인 대기',rows:warnings,desc:'표제에 확인할 표현이 있습니다. 원문에서 의미를 확인하세요.'},
+  {name:'환경 관련 표현',rows:context,desc:'표제의 environmental은 환경 변화를 뜻합니다. 서열 품질 경고와 구분합니다.'},
+  {name:'주석 확인 대기',rows:unknown,desc:'아직 주석을 확인하지 못한 서열입니다. 유전자명 주석이 없는 경우와 구분합니다.'})
+ if(feedIndex){
+  const notDated=new Set(window.releaseFeed.unresolved?.map(r=>r[0])||[])
+  reviews.push({name:'새로 수집한 자료 중 공개일 미확인',rows:sequenceRecords.filter(r=>notDated.has(r[0])),desc:'사이트에 들어온 날과 NCBI 최초 공개일을 구분합니다.'})
+  if(window.releaseFeed.unknown)el('integrity').innerHTML+=auditLine('최근 공개일 대조 미완료',fmt(window.releaseFeed.unknown)+'건',false)
+ }
+ el('reviewChoices').innerHTML=reviews.map(({name,rows,taxa},i)=>
+  '<button class="auditBtn" data-review="'+i+'" aria-expanded="false" aria-controls="reviewPanel" '+(!rows.length?'disabled':'')+'><span>'+esc(name)+'</span><b>'+fmt(rows.length)+(taxa?'종':'건')+(rows.length?'　›':'')+'</b></button>').join('')+
+  quietText('항목을 누르면 근거와 대상 목록이 열립니다. 검토 대상으로 표시된 기록도 오류로 확정된 것은 아닙니다.')
+}
+function showChecks(){
+ if(!el('localHistory').hidden){listEdits();return}
+ checkRuns()
+ if(!ready){
+  el('integrity').innerHTML=auditLine('서열 색인',loadingIndex?'불러오는 중':'불러오기 실패 · 페이지를 새로고침하세요.',false)
+  el('reviewChoices').innerHTML=quietText('서열 목록을 확인한 뒤 표시합니다.');return
+ }
+ if(!reviews)checkIndex()
+}
+el('checkAgain').onclick=()=>checkRuns(true)
+el('reviewChoices').onclick=e=>{
+ const b=e.target.closest('[data-review]')
+ if(!b)return
+ const i=+b.dataset.review
+ if(choice===i){el('closeReview').click();return}
+ choice=i
+ for(const c of el('reviewChoices').querySelectorAll('button'))c.setAttribute('aria-expanded',String(b===c))
+ el('reviewHeading').textContent=reviews[i].name
+ el('reviewDesc').textContent=reviews[i].desc
+ el('reviewQuery').value='';el('reviewPanel').hidden=false
+ showReview();el('reviewHeading').focus();el('reviewPanel').scrollIntoView({block:'start'})
+}
+function showReview(reset=true){
+ if(reset)reviewLimit=25
+ const q=normalize(el('reviewQuery').value),{rows,taxa}=reviews[choice]
+ const matches=rows.filter(r=>normalize(taxa?r:r[0]+' '+details(r).query+' '+details(r).name).includes(q))
+ el('reviewCount').textContent=fmt(matches.length)+(taxa?'종':'건')
+ el('reviewList').innerHTML=matches.slice(0,reviewLimit).map(r=>taxa?
+  '<div class="item"><button class="itemMain" data-species="'+esc(r)+'"><i>'+esc(r)+'</i> ›</button></div>':
+  '<div class="item"><button class="itemMain" data-jump="'+esc(r[0])+'">'+esc(r[0])+' ›<span class="meta"><i>'+esc(details(r).query)+'</i></span></button>'+publicLink(ncbi(r[0]),'NCBI 원문')+'</div>').join('')||emptyBox('일치하는 항목이 없습니다.')
+ el('nextReview').hidden=reviewLimit>=matches.length
+}
+el('reviewQuery').oninput=()=>showReview()
+el('nextReview').onclick=()=>{reviewLimit+=25;showReview(false)}
+el('closeReview').onclick=()=>{
+ const b=el('reviewChoices').querySelector('[aria-expanded=true]')
+ b?.setAttribute('aria-expanded','false');choice=-1;el('reviewPanel').hidden=true;b?.focus()
+}
+function checkSection(historyOn){
+ switchPair('overviewChoice','historyChoice',historyOn)
+ el('localHistory').hidden=!historyOn;el('checkOverview').hidden=historyOn;showChecks()
+}
+el('overviewChoice').onclick=()=>checkSection(false)
+el('historyChoice').onclick=()=>{el('editQuery').value='';checkSection(true)}
+// Private copies never enter the public index, download queue or comparison history.
+// Keep large payloads separate so listing the journal only loads metadata.
+let journalPromise,editList=[],listTicket=0
+function localJournal(){
+ if(!journalPromise)journalPromise=new Promise((ok,no)=>{
+  const req=indexedDB.open('seaweed-dna.copies.1',1)
+  req.onupgradeneeded=()=>{req.result.createObjectStore('entries');req.result.createObjectStore('files')}
+  req.onerror=()=>no(req.error)
+  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();journalPromise=null};ok(db)}
+ }).catch(e=>{journalPromise=null;throw e})
+ return journalPromise
+}
+async function journalOp(store,key,value){
+ const db=await localJournal()
+ return new Promise((ok,no)=>{
+  const tx=db.transaction(value?['entries','files']:[store],value?'readwrite':'readonly')
+  let req
+  tx.oncomplete=()=>ok(req?.result)
+  tx.onabort=()=>no(tx.error)
+  if(value){
+   tx.objectStore('entries').add(value.meta,key)
+   tx.objectStore('files').add(value.files,key)
+  }else req=key?tx.objectStore(store).get(key):tx.objectStore(store).getAll()
+ })
+}
+function openHistory(acc){
+ el('editQuery').value=acc
+ el('localHistory').hidden=false;el('checkOverview').hidden=true
+ switchPair('overviewChoice','historyChoice',true);activate(3)
+ el('checkPanel').scrollIntoView({block:'start'})
+}
+function strError(s){throw new Error(s)}
+const archiveLimit=64*1024*1024
+function fileRecord(text,acc){
+ if(typeof text!=='string'||text.length>archiveLimit)strError('파일이 너무 큽니다. 한 파일당 64 MB까지 지원합니다.')
+ const raw=normalizedFile(text),end=raw.indexOf('\n')
+ if(end<2||!raw.startsWith('>')||raw.indexOf('\n>')>=0)strError('FASTA 한 건이 담긴 TXT를 선택하세요.')
+ const line=raw.slice(0,end),id=remoteId(line)
+ if(id!==acc)strError('파일의 등록번호 또는 버전이 원본과 다릅니다.')
+ const sequence=raw.slice(end+1).replace(/\s/g,'').toUpperCase()
+ if(!sequence||!/^[ACGTURYSWKMBDHVN*-]+$/.test(sequence))strError('서열이 비어 있거나 허용되지 않는 문자가 있습니다.')
+ // A copied SWDB1 token belongs to the unedited search result only.
+ const header=line.replace(/ SWDB\d+\.\S+/g,'').replace(/ \[LAB_EDIT\]/g,'')
+ return {header,sequence}
+}
+function validatePair(files,acc){
+ const source=fileRecord(files.original,acc),edit=fileRecord(files.copy,acc)
+ const originalSize=source.sequence.length,copySize=edit.sequence.length
+ if(source.sequence===edit.sequence&&source.header===edit.header)strError('원본과 내용이 같습니다. 줄바꿈이나 대소문자만 다른 경우 저장하지 않습니다.')
+ return {originalSize,copySize,headerOnly:source.sequence===edit.sequence}
+}
+async function packageEdit(meta,files){
+ const originalHash=await digest(files.original),copyHash=await digest(files.copy)
+ const id=await digest(JSON.stringify([meta.acc,meta.name,meta.reason,meta.at,meta.snapshot,originalHash,copyHash]))
+ return {meta:{...meta,...validatePair(files,meta.acc),originalHash,copyHash,id},files}
+}
+async function verifyCopy(meta,files){
+ if(!meta||!files||![meta.acc,meta.name,meta.reason,meta.at,meta.snapshot].every(s=>typeof s==='string'&&s.trim())||
+    !/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(meta.acc)||meta.name.length>160||meta.reason.length>1200||
+    !Number.isFinite(Date.parse(meta.at))||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(meta.snapshot))throw Error()
+ const {acc,name,reason,at,snapshot}=meta
+ if(new Date(at).toISOString()!==at||at.length!==24)throw Error()
+ const packet=await packageEdit({acc,name,reason,at,snapshot},{original:files.original,copy:files.copy})
+ if(meta.id!==packet.meta.id||meta.originalHash!==packet.meta.originalHash||meta.copyHash!==packet.meta.copyHash)throw Error()
+ return packet
+}
+async function listEdits(note=''){
+ const ticket=++listTicket
+ try{
+  const entries=await journalOp('entries')
+  if(ticket!==listTicket)return
+  editList=entries.sort((a,b)=>b.at.localeCompare(a.at))
+  el('historyNote').textContent=note;drawEdits()
+  markEdits(editList)
+ }catch{el('historyNote').textContent='브라우저 저장소를 열 수 없습니다. 이 기기의 사이트 데이터 권한을 확인하세요.'}
+}
+function drawEdits(){
+ const q=normalize(el('editQuery').value),set=editList.filter(m=>normalize(m.acc+' '+m.name).includes(q))
+ el('historyList').innerHTML=set.map(m=>{
+  const changed=m.headerOnly?'헤더 수정':(m.originalSize===m.copySize?'서열 수정 · '+fmt(m.copySize)+' bp':fmt(m.originalSize)+' bp → '+fmt(m.copySize)+' bp')
+  return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · <i>'+esc(m.name)+'</i></b><span class="newTag">연구실 수정본</span></div>'+
+   '<div class="muted">'+esc(localStamp(m.at))+' · '+changed+(m.restored?' · 백업에서 복원':'')+'</div><p>'+esc(m.reason)+'</p>'+
+   '<button data-file="original">원본 TXT</button><button data-file="copy">수정본 TXT</button><button data-file="backup">이 이력 백업</button>'+
+   '<details><summary>원본 시점과 파일 검증값</summary><div class="muted">공개 DB 반영 '+esc(m.snapshot)+' KST<br>저장된 원본 SHA-256<br>'+esc(m.originalHash)+'<br>보관한 수정 파일 SHA-256<br>'+esc(m.copyHash)+'</div></details></div>'
+ }).join('')||emptyBox(q?'해당 이력이 없습니다. 수정본 추가로 새 이력을 남길 수 있습니다.':'아직 저장한 수정본이 없습니다.')
+}
+el('editQuery').oninput=drawEdits
+el('newRev').onclick=()=>{
+ const q=el('editQuery').value.trim()
+ el('newCopy').reset();el('revAcc').value=/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(q)?q:''
+ el('editStatus').textContent='';el('revisionSheet').showModal()
+}
+el('exitEdit').onclick=()=>el('revisionSheet').close()
+el('revisionSheet').onclose=()=>el('newCopy').reset()
+el('revisionSheet').oncancel=e=>{if(el('saveEdit').disabled)e.preventDefault()}
+el('newCopy').onsubmit=async e=>{
+ e.preventDefault()
+ const acc=el('revAcc').value.trim(),file=el('editedFile').files[0],reason=el('why').value.trim()
+ const out=el('editStatus')
+ if(!ready){out.textContent='서열 색인이 준비된 뒤 시도하세요.';return}
+ if(!file||!/\.txt$/i.test(file.name)||file.size>archiveLimit){out.textContent='64 MB 이하의 TXT 파일을 선택하세요.';return}
+ if(!reason){out.textContent='수정 사유를 입력하세요.';return}
+ const r=sequenceRecords.find(r=>r[0]===acc)
+ if(!r){out.textContent='공개 DB에서 등록번호와 버전이 일치하는 서열을 찾지 못했습니다.';return}
+ if(r[2]>archiveLimit){out.textContent='이 브라우저의 수정 이력은 파일당 64 MB까지 지원합니다.';return}
+ const lock=on=>{for(const id of ['revAcc','editedFile','why','saveEdit','exitEdit'])el(id).disabled=on}
+ lock(true)
+ let message='수정한 TXT를 읽을 수 없습니다.'
+ try{
+  const copy=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())
+  fileRecord(copy,acc)
+  out.textContent='등록번호와 원본을 확인하고 있습니다.'
+  message='원본 대조를 마치지 못해 저장하지 않았습니다.'
+  const source=r[6]?await unpack('s'+r[5]):await fromNCBI([r])
+  const [header,seq]=source[acc]
+  if(remoteId(header)!==acc||seq.length!==r[2])throw Error()
+  if(r[6]&&((await digest(seq)).slice(0,32)!==r[7]||(await digest(header)).slice(0,16)!==r[10]))throw Error()
+  const original=fas({header,seq})
+  const packet=await packageEdit({acc,name:details(r).query,reason,at:new Date().toISOString(),snapshot:db.success},{original,copy})
+  message='저장 공간이나 브라우저 권한을 확인하세요. 이력을 추가하지 못했습니다.'
+  await journalOp('entries',packet.meta.id,packet)
+  el('revisionSheet').close();el('editQuery').value=acc
+  await listEdits('원본과 수정본을 별도로 저장했습니다. 이력 백업에는 두 파일과 수정 사유가 포함됩니다.')
+ }catch(e){out.textContent=e.name==='Error'&&/[가-힣]/.test(e.message)?e.message:message}
+ finally{lock(false)}
+}
+el('historyList').onclick=async e=>{
+ const b=e.target.closest('button[data-file]');if(!b)return
+ const id=b.closest('[data-edit]').dataset.edit,m=editList.find(m=>m.id===id)
+ try{
+  const checked=await verifyCopy(m,await journalOp('files',id))
+  const kind=b.dataset.file,base=m.acc+'_'+m.at.slice(0,19).replace(/[:T]/g,'-')+'Z'
+  if(kind==='backup'){
+   receiveFile(new Blob([JSON.stringify({format:'SWDB-LAB-1',...checked})],{type:'application/json'}),base+'_lab.json')
+   el('historyNote').textContent='백업에 원본·수정본·사유가 들어 있습니다. 비공개로 보관하세요.'
+  }else{
+   const rec=fileRecord(checked.files.copy,m.acc)
+   const text=kind==='original'?checked.files.original:fas({header:rec.header+' [LAB_EDIT]',seq:rec.sequence})
+   receiveFile(new Blob([text],{type:'text/plain'}),base+(kind==='original'?'_NCBI.txt':'_LAB_EDIT.txt'))
+   el('historyNote').textContent=kind==='original'?'저장 당시의 NCBI 원본입니다.':'수정본에는 [LAB_EDIT]를 표시하고 검색 조건 표지는 제거합니다. 입력한 파일은 이력 백업에 보관됩니다.'
+  }
+ }catch{el('historyNote').textContent='저장된 파일 검증에 실패했습니다. 내려받기를 중단했습니다.'}
+}
+el('importOpen').onclick=()=>el('importFile').click()
+el('importFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return
+ const out=el('historyNote')
+ try{
+  if(file.size>archiveLimit*3||!file.name.toLowerCase().endsWith('.json'))throw Error()
+  const v=JSON.parse(await file.text())
+  if(v.format!=='SWDB-LAB-1')throw Error()
+  const packet=await verifyCopy(v.meta,v.files)
+  packet.meta.restored=true
+  await journalOp('entries',packet.meta.id,packet)
+  el('editQuery').value=packet.meta.acc
+  await listEdits('백업의 파일과 검증값을 대조해 복원했습니다. 현재 NCBI 원문과의 일치 여부는 별도 확인이 필요합니다.')
+ }catch(err){out.textContent=err.name==='ConstraintError'?'이미 보관한 이력입니다.':'백업 형식, 검증값 또는 저장 공간을 확인하세요. 복원하지 못했습니다.'}
+}
+let localAccessions=new Set()
+function flagCopies(){
+ for(const b of el('rows').querySelectorAll('.localRev')){
+  const cell=b.closest('article').querySelector('span')
+  if(!localAccessions.has(b.dataset.revise)||cell.querySelector('.labFlag'))continue
+  const flag=document.createElement('button')
+  flag.className='labFlag';flag.dataset.revise=b.dataset.revise;flag.textContent='내 수정본 보기'
+  cell.append(document.createElement('br'),flag)
+ }
+}
+function markEdits(entries){
+ localAccessions=new Set(entries.map(m=>m.acc))
+ flagCopies()
+}
+async function loadMarkers(){
+ try{markEdits(await journalOp('entries'))}catch{}
+}
+
 init()
 </script>
 <script>
