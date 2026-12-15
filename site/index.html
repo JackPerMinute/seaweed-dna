@@ -263,8 +263,8 @@ article .taxonLink span{font-style:normal;color:var(--blue)}
 .hub .auditLine:first-child,.hub #reviewChoices,.hub #directory{margin-top:12px}
 .hub .auditLine{font-size:14px}
 .hub .auditLine a{line-height:1.5;min-height:0}
-.hub .auditBtn{display:flex;align-items:center;width:100%;background:transparent;gap:8px;text-align:left;font-size:15px;border-radius:0;color:var(--ink)}
-.hub .auditBtn>span{flex:1}.hub .auditBtn>b{color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub .auditBtn{display:grid;grid-template-columns:minmax(0,1fr) max-content 12px;align-items:center;width:100%;background:transparent;gap:8px;text-align:left;font-size:15px;border-radius:0;color:var(--ink)}
+.hub .auditBtn>span{min-width:0;word-break:keep-all}.hub .auditBtn>b{text-align:right;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hub .auditBtn[aria-expanded=true],.hub .auditBtn:hover{color:var(--blue)}
 #reviewPanel,#speciesChanges,#speciesGenes{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
 #reviewPanel input{margin:8px 0}
@@ -311,6 +311,66 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
 #editStatus:not(:empty){padding:10px 12px;border-radius:12px;background:#fff7ea}
 .hub input[type=file]::file-selector-button{border:0;padding:7px 8px;border-radius:9px;background:#e6effa;color:#0455b8;font:inherit;margin-right:8px}
 @media(max-width:600px){.hub .sheetTop .linkTools{flex:none;flex-direction:column-reverse;gap:0}.hub .sheetTop .linkTools button{min-height:36px}}
+/* A view preference independent of the search criteria. */
+.koSwitch,.hub .koSwitch{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:9px;
+ white-space:nowrap;background:transparent;min-height:44px;padding:0 3px;
+ color:#334960;font-size:14px;font-weight:520;line-height:1.4;border-radius:10px
+}
+.koSwitch:focus-visible{outline:3px solid #007aff;outline-offset:2px}
+.koRail{display:inline-block;position:relative;flex:none;width:56px;height:25px;
+ border-radius:22px;background:#8b8e94;box-shadow:inset 0 0 0 .5px #0001;
+ transition:background .2s ease}
+.koRail::before,.koRail::after{content:"";position:absolute;box-sizing:border-box}
+.koRail::before{width:9px;height:9px;border:1.5px solid #fff;border-radius:50%;top:8px;right:9px}
+.koRail::after{width:32px;height:21px;top:2px;left:2px;background:white;
+ border-radius:18px;box-shadow:0 1px 2px #0002,0 1px 5px #0001;
+ transition:transform .23s cubic-bezier(.25,.75,.25,1)}
+.koSwitch[aria-checked=true] .koRail{background:#34c759}
+.koSwitch[aria-checked=true] .koRail::before{width:2px;height:10px;background:white;border:0;border-radius:1px;top:7.5px;right:auto;left:12px}
+.koSwitch[aria-checked=true] .koRail::after{transform:translateX(20px)}
+.koSwitch:active .koRail::after{scale:1.035 1.02}
+@media(prefers-reduced-motion:reduce){.koRail,.koRail::after{transition:none}}
+@media(forced-colors:active){.koRail{border:1px solid ButtonText}.koRail::after{background:ButtonText}.koSwitch[aria-checked=true] .koRail{background:Highlight}}
+.filterHead #koSearch{position:absolute;top:6px;left:152px}
+#filters>summary span{display:none}
+#koDetail{font-size:13px}
+.hub .nameTools{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+.hub .nameTools .muted{margin:0}
+.hub .nameTools+.muted:empty{display:none}
+.koName{display:none;font-style:normal;font-weight:500;letter-spacing:-.02em;
+ margin-inline-start:.5em;color:#465a70;font-size:.91em;word-break:keep-all;overflow-wrap:anywhere}
+html.koOn .koName{display:inline}
+#speciesTitle .koName{font-size:.76em;vertical-align:middle}
+#statusEntries .koName{font-size:14px}
+#feedList .koName{color:#465a70}
+@media(max-width:740px){
+ .filterHead #koSearch{left:128px;top:5px;font-size:13px;gap:6px}
+ .hub .nameTools .muted{display:none}
+ .hub .sheetTop #koDetail{min-height:40px}
+ .koName{word-break:normal}
+}
+@media(max-width:390px){
+ .filterHead #koSearch{left:119px}
+ .filterHead #reset{font-size:0;gap:0;width:38px;justify-content:center;padding:0}
+ .filterHead #reset svg{width:18px;height:18px}
+}
+@media(max-width:340px){
+ .filterHead #filters>summary svg:first-child{display:none}
+ .filterHead #koSearch{left:99px}
+}
+article .taxonLink .koName{color:#465a70}
+.taxonLink .koAction{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){
+ #speciesSheet .nameTools{width:100%;justify-content:space-between;gap:6px 10px}
+ #speciesSheet .nameTools #saveSpecies{width:auto;min-width:116px}
+ #speciesSheet .nameTools #koDetail[hidden]+#saveSpecies{width:100%}
+ #koDetail{gap:6px}
+}
+
+.hub .auditBtn>svg{justify-self:end;color:var(--blue)}
+.hub .auditBtn:disabled>svg{visibility:hidden}
+.hub .auditBtn[aria-expanded=true]>svg{transform:rotate(90deg)}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><div class="siteStatus"><span id="brief"></span><button id="scopeControl" aria-expanded="false" aria-controls="criteria" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>수집 범위 현황<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></header><main>
 <div id="criteria" role="region" aria-labelledby="scopeTitle" hidden>
 <div class="overview">
@@ -346,6 +406,7 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
  </details>
 </div>
 <p><a href="https://www.mbris.kr/species/stats/species-files" target="_blank" rel="noopener noreferrer">2026 국가 해양수산생물종 목록집</a>의 해양식물 편에서 홍조류 590종, 녹조류 150종, 갈조류 210종을 선정했습니다. 기준 학명과 검증된 이명을 NCBI 학명·분류 ID와 대조합니다. 서열과 FASTA 헤더는 NCBI 원문을 유지합니다.</p>
+<p>국명은 2026년판 해양식물 본문 885종과 같은 책의 국외반출승인대상종 목록 2종에서 확인했습니다. 기준 학명에 대응하는 국명만 표시하며, 나머지 63종은 학명만 표시합니다. 국명 표시 설정은 이 브라우저에 저장됩니다.</p>
 <p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
 <p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
 <p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 950종에 포함됩니다. 프로젝트는 정확한 대표 등록번호를 검색하면 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
@@ -355,7 +416,7 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
  <div class="sheet">
   <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명 또는 이명으로 종 찾기" placeholder="학명 또는 이명으로 종 찾기" spellcheck="false">
   <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option>홍조류</option><option>녹조류</option><option>갈조류</option><option>연결 없음·미확인·검토</option></select></div>
-  <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span></div>
+  <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><div class="nameTools"><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span><button type="button" class="koSwitch" id="koList" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button></div></div>
   <p class="muted" id="taxaNote"></p>
   <div id="directory"></div><button hidden id="nextTaxa" class="moreBtn">더 보기</button>
  </div>
@@ -363,7 +424,7 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
 <dialog class="hub" id="speciesSheet" aria-labelledby="speciesTitle">
  <div class="sheetTop"><div><div id="speciesGroup" class="muted"></div><h2 id="speciesTitle"></h2></div><div class="linkTools"><button id="speciesPermalink" class="quiet">링크 복사</button><button id="closeSpecies" autofocus>닫기</button></div></div>
  <div class="sheetBody">
-  <div class="spread"><div id="speciesActions"></div><button id="saveSpecies"></button></div>
+  <div class="spread"><div id="speciesActions"></div><div class="nameTools"><button type="button" class="koSwitch" id="koDetail" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button id="saveSpecies"></button></div></div>
   <p class="muted" id="watchState" role="status"></p><div id="taxaFacts"></div>
   <div id="speciesGenes"><h3>유전자별 서열 수</h3><div id="geneLinks"></div></div>
   <div id="speciesChanges"><div class="spread"><h3>최근 변경 이력</h3><button id="seen" hidden>신규 공개 확인 완료</button></div>
@@ -412,12 +473,13 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
 <div id="starAlert" role="status"></div>
 <section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><div class="searchAid"><p id="guide">공백·쉼표·줄바꿈으로 나눈 단어가 모두 포함된 기록을 찾습니다.</p><button id="helpControl" aria-controls="fieldHelp" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>검색 도움말</button></div><div id="searchIssue" role="alert"></div>
 <div id="fieldHelp" role="region" aria-labelledby="helpTitle" hidden><strong id="helpTitle">검색 방법과 필드 검색식</strong>
+<p>검색 필터 옆의 ‘국명 표시’를 켜면 학명과 함께 국명을 볼 수 있습니다. 검색과 파일 저장에는 기존 학명 기준을 사용합니다.</p>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
 <code>Undaria pinnatifida[Organism] AND rbcL[Gene Name]</code>
 <p>대괄호를 입력하면 필드 검색을 사용합니다. [Organism]은 학명 또는 확인된 이명 전체와, [Gene Name]은 색인에 있는 유전자명 또는 확인된 표기 전체와 일치해야 합니다. 유전자명 주석이 없는 서열은 유전자 조건과 일치하지 않습니다.</p>
 <p>한 조건만 사용하거나 AND로 연결합니다. 같은 기록에서 모든 조건과 선택한 필터를 함께 적용합니다. OR, NOT, 따옴표, 괄호, 와일드카드와 다른 필드 태그는 지원하지 않습니다. 대괄호가 없으면 AND도 일반 검색어로 찾습니다.</p>
 <p>이 사이트에서 내려받을 수 있는 공개 서열만 검색합니다. 표제·본문 검색, NCBI 실시간 조회 및 자동 용어 번역은 제공하지 않습니다.</p>
-</div><div class="filterHead"><button id="reset" aria-label="검색어와 필터 초기화"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>초기화</button><details id="filters"><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>검색 필터<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>분류군 · 속 · 종 · 유전자</span></summary><div class="fields"><label><span>분류군</span><select id="group"></select></label><label><span>속</span><select id="genus"></select></label><label><span>종</span><select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
+</div><div class="filterHead"><button type="button" class="koSwitch" id="koSearch" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button title="검색어와 필터 초기화" id="reset" aria-label="검색어와 필터 초기화"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>초기화</button><details id="filters"><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>검색 필터<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>분류군 · 속 · 종 · 유전자</span></summary><div class="fields"><label><span>분류군</span><select id="group"></select></label><label><span>속</span><select id="genus"></select></label><label><span>종</span><select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
 <div id="archiveNote" hidden role="status">2025년판의 <i>Hildenbrandia dawsonii</i> 기록은 2026년판 <i>Hildenbrandia ardreae</i>와의 관계를 검토 중입니다. 현재 검색·다운로드 집계에서 제외했습니다. <a href="https://www.ncbi.nlm.nih.gov/nuccore/AF534413.1" target="_blank" rel="noopener noreferrer">AF534413.1 원문 보기</a></div>
 <div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p>이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk" disabled>검색 결과 전체 다운로드</button><button id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p class="fileNote">서열은 FASTA 형식의 .txt 파일로 저장됩니다. 첫 번째 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
 <p id="availability"></p><p id="chosenSize" hidden></p><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
@@ -465,11 +527,941 @@ article .labFlag{display:inline-block;background:#fff3dd;border-radius:7px;color
 <input id="statusFilter" type="search" placeholder="목록 안에서 학명 검색" aria-label="목록 안에서 학명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
 <ul id="statusEntries" tabindex="0" aria-label="학명과 확인 상태"></ul>
 </dialog>
+<script type="application/json" id="koreanNames2026">
+{
+ "Acanthophora muscoides": ["방망이가시서실",34],
+ "Acinetospora asiatica": ["아시아솜말",14],
+ "Acinetospora crinita": ["솜말",14],
+ "Acinetospora filamentosa": ["실솜말",14],
+ "Acrochaetium canariense": ["다발붉은솜",27],
+ "Acrochaetium catenulatum": ["애기손붉은솜",27],
+ "Acrochaetium humile": ["낮은붉은솜",27],
+ "Acrochaetium inkyui": ["제주붉은솜",27],
+ "Acrochaetium microscopicum": ["굵은자루붉은솜",27],
+ "Acrochaetium moniliforme": ["염주붉은솜",27],
+ "Acrochaetium phacelorhizum": ["껍질붉은솜",27],
+ "Acrochaetium plumosum": ["곱슬붉은솜",27],
+ "Acrochaetium sancti-thomae": ["천사붉은솜",27],
+ "Acrochaetium scapae": ["비녀붉은솜",27],
+ "Acrochaetium secundatum": ["얼레기붉은솜",27],
+ "Acrochaetium terminale": ["상투붉은솜",27],
+ "Acrosiphonia spinescens": ["가시털말",3],
+ "Acrosorium ciliolatum": ["갈고리분홍잎",31],
+ "Acrosorium flabellatum": ["부채분홍잎",31],
+ "Acrosorium minus": ["작은분홍잎",31],
+ "Acrosorium polyneurum": ["잔금분홍잎",31],
+ "Acrosorium yendoi": ["누은분홍잎",31],
+ "Acrothamnion preissii": ["끝동비단깃풀",29],
+ "Acrothrix pacifica": ["끈말더부살이",14],
+ "Actinotrichia fragilis": ["고리방사털",51],
+ "Agardhiella subulata": ["미끌바늘",47],
+ "Agarum clathratum subsp. yakishiriense": ["구멍쇠미역",20],
+ "Agissea harveyana": ["붉은바다표고",53],
+ "Agissea orientalis": ["애기바다표고",53],
+ "Aglaothamnion callophyllidicola": ["엇깃풀",28],
+ "Aglaothamnion oosumiense": ["가는엇깃풀",28],
+ "Ahnfeltia plicata": ["싹새기",28],
+ "Alaria esculenta": ["나래미역",21],
+ "Alatocladia modesta": ["참화살깃산호말",40],
+ "Amalthea rubida": ["붉은연도박",48],
+ "Amphiroa anceps": ["넓은게발",41],
+ "Amphiroa beauvoisii": ["고리마디게발",41],
+ "Amphiroa echigoensis": ["왜게발",41],
+ "Amphiroa ephedraea": ["납작마디게발",41],
+ "Amphiroa foliacea": ["눈썹마디게발",41],
+ "Amphiroa galapagensis": ["잔디게발",41],
+ "Amphiroa itonoi": ["더부살이두층게발",41],
+ "Amphiroa misakiensis": ["난장이게발",41],
+ "Amphiroa pusilla": ["애기게발",41],
+ "Amphiroa rigida": ["몽우리두층게발",41],
+ "Amphiroa valonioides": ["둥근마디게발",41],
+ "Analipus japonicus": ["헛가지말",22],
+ "Anotrichium furcellatum": ["갈래민털이풀",38],
+ "Anotrichium tenue": ["헛가지민털이풀",38],
+ "Anotrichium yagii": ["야기민털이풀",38],
+ "Antithamnion aglandum": ["제주참깃풀",29],
+ "Antithamnion callocladum": ["거북손참깃풀",29],
+ "Antithamnion hubbsii": ["가는참깃풀",29],
+ "Antithamnion nipponicum": ["참깃풀",29],
+ "Antithamnion okiense": ["조막손참깃풀",29],
+ "Antithamnion pectinatum": ["양가지참깃풀",29],
+ "Antithamnion secundum": ["외가지참깃풀",29],
+ "Antithamnion sparsum": ["윗가지참깃풀",29],
+ "Antithamnionella breviramosa": ["애기참깃풀사촌",29],
+ "Antithamnionella spirographidis": ["참깃풀사촌",29],
+ "Apoglossum minimum": ["외톨난장이혀",31],
+ "Ardissonula regularis": ["다홍나래풀",34],
+ "Asparagopsis taxiformis": ["바다고리풀",28],
+ "Asterocladon rhodochortonoides": ["별솜털",12],
+ "Balliella amphiglanda": ["은방울덤불분홍풀",38],
+ "Balliella subcorticata": ["덤불분홍풀",38],
+ "Bangia fuscopurpurea": ["김파래",25],
+ "Bangia gloiopeltidicola": ["털김파래",25],
+ "Benzaitenia yenoshimensis": ["서실더부살이",34],
+ "Besa catenata": ["가는부챗살",46],
+ "Besa paradoxa": ["철사부챗살",46],
+ "Binghamia californica": ["분홍애기풀",54],
+ "Blidingia minima": ["애기파래",8],
+ "Bonnemaisonia hamifera": ["참갈고리풀",28],
+ "Boodlea coacta": ["이끼좀대롱말",5],
+ "Boreolithothamnion corallioides": ["잔가지쩍",50],
+ "Boreolithothamnion lemoineae": ["혹쩍",50],
+ "Bostrychia radicans": ["조막손",34],
+ "Bostrychia tenella": ["곱슬바위털",34],
+ "Botryocladia wrightii": ["누른끈적이",55],
+ "Botrytella micromora": ["바다오디",14],
+ "Botrytella pacifica": ["대양바다오디",14],
+ "Botrytella parva": ["외쪽바다오디",14],
+ "Botrytella reinboldii": ["가지바다오디",14],
+ "Bryocladia atlantica": ["큰열매붉은실",34],
+ "Bryocladia scopulorum": ["외깃가지붉은실",34],
+ "Bryocladia subtilissima": ["각시붉은실",34],
+ "Bryopsis africana": ["아프리카깃털말",3],
+ "Bryopsis australis": ["속깃털말",3],
+ "Bryopsis caespitosa": ["가시깃털말",3],
+ "Bryopsis corticulans": ["덮개깃털말",3],
+ "Bryopsis corymbosa": ["술깃털말",3],
+ "Bryopsis foliosa": ["야자깃털말",4],
+ "Bryopsis hypnoides": ["이끼깃털말",4],
+ "Bryopsis indica": ["인도깃털말",4],
+ "Bryopsis maxima": ["왕깃털말",4],
+ "Bryopsis minor": ["작은깃털말",4],
+ "Bryopsis muscosa": ["끈적깃털말",4],
+ "Bryopsis pennata var. minor": ["애기깃털말",4],
+ "Bryopsis pennata var. secunda": ["편생깃털말",4],
+ "Bryopsis plumosa": ["참깃털말",4],
+ "Bryopsis ryukyuensis": ["류큐깃털말",4],
+ "Bryopsis stolonifera": ["헛뿌리깃털말",4],
+ "Bryopsis triploramosa": ["흐린깃털말",4],
+ "Calliblepharis saidana": ["사이다가시우무",43],
+ "Callithamniella pacifica": ["외깃풀사촌",29],
+ "Callithamnion corymbosum": ["술외깃풀",28],
+ "Callithamnion pinnatum": ["홍실외깃풀",28],
+ "Callophyllis adhaerens": ["좁은붉은잎",45],
+ "Callophyllis adnata": ["넓은붉은잎",45],
+ "Callophyllis cartilaginea": ["물렁뼈붉은잎",45],
+ "Callophyllis crispata": ["주름붉은잎",45],
+ "Callophyllis hayamensis": ["하야마붉은잎",46],
+ "Callophyllis japonica": ["볏붉은잎",46],
+ "Callophyllis mageshimensis": ["제주붉은잎",46],
+ "Callophyllis mollitia": ["여린붉은잎",46],
+ "Callophyllis palmata": ["팔손이붉은잎",46],
+ "Callophyllis repens": ["기는붉은잎",46],
+ "Callophyllis rhynchocarpa": ["부리붉은잎",46],
+ "Callophyllis serratifolia": ["톱니붉은잎",46],
+ "Callophyllis undulata": ["파랑붉은잎",46],
+ "Campylaephora borealis": ["북방석묵",29],
+ "Campylaephora boydenii": ["단박",29],
+ "Campylaephora crassa": ["굵은석묵",29],
+ "Campylaephora hypnaeoides": ["석묵",29],
+ "Campylaephora kondoi": ["비단풀",29],
+ "Campylaephora sungminbooi": ["애기손비단풀",29],
+ "Canistrocarpus cervicornis": ["노루뿔그물바탕말",12],
+ "Capsosiphon fulvescens": ["매생이",8],
+ "Carpomitra costata": ["줄의관말",23],
+ "Carradoriella elongella": ["긴새붉은실",34],
+ "Caulacanthus okamurae": ["애기가시덤불",43],
+ "Caulerpa ambigua": ["애기옥덩굴붙이",4],
+ "Caulerpa geminata": ["두줄옥덩굴",4],
+ "Caulerpa okamurae": ["옥덩굴",4],
+ "Caulerpa racemosa var. macrophysa": ["막덩굴",4],
+ "Centroceras distichum": ["누은가시풀",29],
+ "Centroceras gasparrinii": ["가시풀",29],
+ "Ceramium aduncum": ["고리비단풀",29],
+ "Ceramium borneense": ["보르네오비단풀",29],
+ "Ceramium diaphanum": ["실비단풀",30],
+ "Ceramium nakamurae": ["누은비단풀",30],
+ "Ceramothamnion codii": ["청각비단풀",30],
+ "Ceramothamnion japonicum": ["깃꼴비단풀",30],
+ "Ceramothamnion pacificum": ["잔가지비단풀",30],
+ "Ceratodictyon variabile": ["물잔디",54],
+ "Chaetomorpha aerea": ["애기염주말",6],
+ "Chaetomorpha brachygona": ["덩이염주말",6],
+ "Chaetomorpha gracilis": ["곱슬염주말",6],
+ "Chaetomorpha linum": ["실염주말",6],
+ "Chaetomorpha macrotona": ["큰염주말",6],
+ "Chaetomorpha melagonium": ["타래염주말",6],
+ "Chaetomorpha moniligera": ["염주말",6],
+ "Chaetomorpha spiralis": ["나선염주말",6],
+ "Champia bifida": ["두갈래사슬풀",54],
+ "Champia expansa": ["넓은사슬풀",54],
+ "Champia inkyui": ["갈고리사슬풀",54],
+ "Champia japonica": ["왜사슬풀",54],
+ "Champia lubrica": ["미끌사슬풀",54],
+ "Champia recta": ["참사슬풀",54],
+ "Chlorodesmis caespitosa": ["포분솔",5],
+ "Chlorodesmis fastigiata": ["고분솔",5],
+ "Chondracanthus cincinnus": ["곱슬돌가사리",45],
+ "Chondracanthus intermedius": ["애기돌가사리",45],
+ "Chondracanthus teedei": ["가시돌가사리",45],
+ "Chondracanthus tenellus": ["돌가사리",45],
+ "Chondria arcuata": ["굽은개서실",34],
+ "Chondria atropurpurea": ["검둥이개서실",34],
+ "Chondria chejuensis": ["제주개서실",34],
+ "Chondria crassicaulis": ["개서실",34],
+ "Chondria dasyphylla": ["각시개서실",34],
+ "Chondria expansa": ["덤불개서실",34],
+ "Chondria intertexta": ["꼬인개서실",34],
+ "Chondria lanceolata": ["잔가시개서실",34],
+ "Chondria lancifolia": ["납작개서실",34],
+ "Chondria littoralis": ["큰개서실",35],
+ "Chondria mageshimensis": ["야윈개서실",35],
+ "Chondria pellucida": ["맑은개서실",35],
+ "Chondria stolonifera": ["기는줄기개서실",35],
+ "Chondrophycus cartilagineus": ["물렁뼈고들서실",35],
+ "Chondrophycus kangjaewonii": ["새고들서실",35],
+ "Chondrophycus undulatus": ["혹고들서실",35],
+ "Chondrus armatus": ["가시깃꼴진두발",45],
+ "Chondrus crispus": ["주름진두발",45],
+ "Chondrus elatus": ["넓은진두발",45],
+ "Chondrus giganteus": ["왕진두발",45],
+ "Chondrus nipponicus": ["가락진두발",45],
+ "Chondrus ocellatus": ["진두발",45],
+ "Chondrus pinnulatus": ["깃꼴진두발",45],
+ "Chondrus retortus": ["애기진두발사촌",45],
+ "Chondrus verrucosus": ["애기진두발",45],
+ "Chondrus yendoi": ["먹도박",45],
+ "Chorda asiatica": ["끈말",12],
+ "Chordaria flagelliformis": ["민가지말",14],
+ "Chordaria gracilis": ["가는민가지말",15],
+ "Choreonema thuretii": ["새깃산호말혹",50],
+ "Chrysymenia barimifolia": ["바림잎끈적이",55],
+ "Chrysymenia grandis": ["주머니끈적이",55],
+ "Cladophora albida": ["솜대마디말",6],
+ "Cladophora dalmatica": ["복술대마디말",6],
+ "Cladophora flexuosa": ["빗살대마디말",6],
+ "Cladophora glomerata": ["수정대마디말",6],
+ "Cladophora hutchinsiae": ["갈래대마디말",6],
+ "Cladophora hutchinsioides": ["헐렁대마디말",6],
+ "Cladophora lehmanniana": ["주머니대마디말",6],
+ "Cladophora oligoclada": ["작은가지대마디말",6],
+ "Cladophora oligocladoidea": ["빈가지대마디말",6],
+ "Cladophora opaca": ["흐린대마디말",6],
+ "Cladophora sericea": ["덤불대마디말",6],
+ "Cladophora stimpsonii": ["명주대마디말",6],
+ "Cladophora vadorum": ["금발대마디말",6],
+ "Cladophora vagabunda": ["송이가지대마디말",6],
+ "Cladophora wrightiana var. minor": ["갈색대마디말",6],
+ "Cladosiphon umezakii": ["미끌큰실말",15],
+ "Coccophora langsdorfii": ["삼나무말",19],
+ "Codium arabicum": ["떡청각",4],
+ "Codium barbatum": ["애기청각",4],
+ "Codium coactum": ["누운청각",4],
+ "Codium contractum": ["몽우리청각",4],
+ "Codium cylindricum": ["기둥청각",4],
+ "Codium dimorphum": ["형광떡청각",4],
+ "Codium fragile": ["청각",4],
+ "Codium hubbsii": ["방석청각",4],
+ "Codium intricatum": ["덤불청각",4],
+ "Codium latum": ["넓청각",4],
+ "Codium minus": ["구슬청각",4],
+ "Codium platylobium": ["띠청각",4],
+ "Codium repens": ["닻청각",4],
+ "Codium saccatum": ["주맹기청각",4],
+ "Codium simulans": ["불가사리청각",5],
+ "Codium spinulosum": ["가시청각",5],
+ "Codium subtubulosum": ["말청각",5],
+ "Codium tenuifolium": ["우단청각",5],
+ "Codium tomentosum": ["개청각",5],
+ "Codium vermilara": ["사슴뿔청각",5],
+ "Codium yezoense": ["큰청각",5],
+ "Colaconema attenuatum": ["가는가지붉은솜",39],
+ "Colaconema bisporum": ["두포자홍다발솔",40],
+ "Colaconema caespitosum": ["큰홍다발솔",40],
+ "Colaconema codicola": ["청각홍다발솔",40],
+ "Colaconema comptum": ["편생홍다발솔",40],
+ "Colaconema daviesii": ["송이홍다발솔",40],
+ "Colaconema dictyotae": ["가는홍다발솔",40],
+ "Colaconema elegans": ["고비홍다발솔",40],
+ "Colaconema hyalosiphoniae": ["가시홍다발솔",40],
+ "Colaconema infestans": ["해면홍다발솔",40],
+ "Colaconema rhizoideum": ["헛뿌리홍다발솔",40],
+ "Colaconema robustum": ["긴가지붉은솜",40],
+ "Colaconema thuretii": ["왕홍다발솔",40],
+ "Collinsiella cava": ["공초록혹",7],
+ "Collinsiella japonica": ["보목초록혹",7],
+ "Collinsiella tuberculata": ["마디초록혹",7],
+ "Colpomenia claytoniae": ["큰불레기말",17],
+ "Colpomenia ecuticulata": ["벗은불레기말",17],
+ "Colpomenia expansa": ["다실불레기말",17],
+ "Colpomenia peregrina": ["반질불레기말",17],
+ "Colpomenia sinuosa": ["불레기말",17],
+ "Compsonema sporangiiferum": ["물수염란",15],
+ "Congregatocarpus kurilensis": ["바다떡갈잎",31],
+ "Corallina aberrans": ["방황혹산호말",40],
+ "Corallina berteroi": ["넓적산호말",40],
+ "Corallina confusa": ["비늘산호말",40],
+ "Corallina crassisima": ["둘레혹산호말",40],
+ "Corallina maxima": ["큰산호말",40],
+ "Corallina officinalis": ["참산호말",40],
+ "Corallina pilulifera": ["작은구슬산호말",40],
+ "Corynophlaea globulifera": ["구슬머리부스럼말",15],
+ "Corynophlaea verruculiformis": ["작은혹부스럼말",15],
+ "Costaria costata": ["쇠미역",21],
+ "Craspedocarpus jindoensis": ["진도장미꼴",43],
+ "Crouania attenuata": ["헛가지자루풀",28],
+ "Cryptonemia asiatica": ["상추말",48],
+ "Cryptonemia palmetta": ["상추바다선인장",48],
+ "Cryptonemia tuniformis": ["바다선인장",48],
+ "Cryptopleura ramosa": ["니토필",31],
+ "Cumathamnion serrulatum": ["톱니보라잎사촌",31],
+ "Cutleria adspersa": ["겹부채채찍말",24],
+ "Dactylosiphon bullosus": ["긴불레기말",18],
+ "Dactylosiphon wynnei": ["대롱불레기말",18],
+ "Dasya collabens": ["깃가지다홍풀",31],
+ "Dasya pedicellata": ["보석다홍풀",31],
+ "Dasya scoparia": ["빗자루다홍풀",31],
+ "Dasya villosa": ["털다지다홍풀",31],
+ "Dasyclonium flaccidum": ["각시빗꼴털",35],
+ "Dasysiphonia chejuensis": ["제주분홍풀",31],
+ "Dasysiphonia japonica": ["엇가지분홍풀",31],
+ "Dasysiphonia sessilis": ["민자루다홍풀",31],
+ "Delisea pulchra": ["나도꿩꼬리",28],
+ "Derbesia indica": ["나곡엉킨실",5],
+ "Derbesia marina": ["초록엉킨실",5],
+ "Derbesia minima": ["작은엉킨실",5],
+ "Derbesia rhizophora": ["헛뿌리엉킨실",5],
+ "Derbesia tenuissima": ["가는엉킨실",5],
+ "Dermonema pulvinatum": ["놀래기",51],
+ "Desmarestia dudresnayi subsp. tabacoides": ["담배잎산말",12],
+ "Desmarestia ligulata": ["참산말",12],
+ "Desmarestia viridis": ["쇠꼬리산말",12],
+ "Dichotomaria apiculata": ["뾰족두가닥바닷말",51],
+ "Dichotomaria australis": ["털두가닥바닷말",51],
+ "Dichotomaria falcata": ["여린두가닥바닷말",51],
+ "Dichotomaria marginata": ["널두가닥바닷말",51],
+ "Dictyopteris divaricata": ["미끈뼈대그물말",12],
+ "Dictyopteris latiuscula": ["넓은뼈대그물말",12],
+ "Dictyopteris pacifica": ["참가시그물바탕말",12],
+ "Dictyopteris prolifera": ["가시뼈대그물말",12],
+ "Dictyopteris undulata": ["주름뼈대그물말",12],
+ "Dictyosphaeria cavernosa": ["그물공말",7],
+ "Dictyota ciliolata": ["큰그물바탕말",13],
+ "Dictyota coriacea": ["참가죽그물바탕말",13],
+ "Dictyota dichotoma": ["그물바탕말",13],
+ "Dictyota friabilis": ["기는그물바탕말",13],
+ "Dictyota implexa": ["실그물바탕말",13],
+ "Digenea simplex": ["해인초",35],
+ "Dipterocladia yongdeokkoi": ["제주깃가지분홍말",32],
+ "Distromium decumbens": ["두켜부채",13],
+ "Dudresnaya japonica": ["자주비로드",44],
+ "Dudresnaya kuroshioensis": ["좀진자주비로드",44],
+ "Dumontia simplex": ["미끌풀",44],
+ "Ecklonia cava": ["감태",21],
+ "Ecklonia cava subsp. stolonifera": ["곰피",21],
+ "Ectocarpus acutus": ["납작솜털",17],
+ "Ectocarpus corticulatus": ["센솜털",17],
+ "Ectocarpus crouaniorum": ["크뢰앙솜털",17],
+ "Ectocarpus flagelliferus": ["헛뿌리솜털",17],
+ "Ectocarpus penicillatus": ["붓꼴솜털",17],
+ "Ectocarpus siliculosus": ["참솜털",17],
+ "Ectocarpus siliculosus var. dasycarpus": ["변이참솜털",17],
+ "Eisenia bicyclis": ["대황",21],
+ "Elachista falcata": ["호미모자반털",15],
+ "Elachista flaccida": ["잘록모자반털",15],
+ "Elachista nigra": ["곤지모자반털",15],
+ "Elachista nipponica": ["왜모자반털",15],
+ "Elachista okamurae": ["성게모자반털",15],
+ "Elachista tenuis": ["알쏭이모자반털",15],
+ "Ellisolandia elongata": ["긴가지산호말",40],
+ "Endoplura jejuensis": ["제주바위납작말",22],
+ "Endoplura koreana": ["한국바위납작말",22],
+ "Erythrocladia irregularis": ["갯불꽃",26],
+ "Erythroglossum minimum": ["꼬마붉은혀",32],
+ "Erythroglossum pinnatum": ["날개붉은혀",32],
+ "Erythrotrichia biseriata": ["두줄붉은털",26],
+ "Erythrotrichia carnea": ["붉은털",26],
+ "Erythrotrichia johnawestii": ["대천붉은털",26],
+ "Erythrotrichia parietalis": ["홍별붉은털",26],
+ "Erythrotrichia reflexa": ["굽은붉은털",26],
+ "Erythrotrichia tetraseriata": ["겹붉은털",26],
+ "Eudesme crassa": ["부푼말",15],
+ "Eudesme qingdaoensis": ["청도부푼말사촌",15],
+ "Feldmannia chitonicola": ["전복솜털",14],
+ "Feldmannia indica": ["인도좀솜털",14],
+ "Feldmannia irregularis": ["민좀솜털",14],
+ "Feldmannia lebelii": ["참좀솜털",14],
+ "Feldmannia mitchelliae": ["미첼좀솜털",14],
+ "Feldmannia rhizoidea": ["헛뿌리좀솜털",14],
+ "Fissipedicella orientalis": ["갯바위딱지",22],
+ "Fucus distichus subsp. evanescens": ["돌말",19],
+ "Fushitsunagia catenata": ["마디잘록이",55],
+ "Galaxaura rugosa": ["애기가위손말",51],
+ "Galene rotunda": ["둥근바다선인장",48],
+ "Galene scutae": ["엷은잎바다선인장",48],
+ "Gayliella fimbriata": ["깃색동풀",30],
+ "Gayliella mazoyerae": ["명주비단풀",30],
+ "Gayralia oxysperma": ["나팔개홑파래",7],
+ "Gelidiophycus freshwateri": ["애기우뭇가사리",42],
+ "Gelidium australe": ["호주우뭇가사리",42],
+ "Gelidium coreanum": ["참우뭇가사리",42],
+ "Gelidium corneum": ["가시우뭇가사리",42],
+ "Gelidium crinale": ["다발우뭇가사리",42],
+ "Gelidium elegans": ["우뭇가사리",42],
+ "Gelidium eucorneum": ["뿔우뭇가사리",42],
+ "Gelidium galapagense": ["조막손우뭇가사리",42],
+ "Gelidium japonicum": ["왜우뭇가사리",42],
+ "Gelidium jejuense": ["제주우뭇가사리",42],
+ "Gelidium johnstonii": ["존스튼우뭇가사리",42],
+ "Gelidium longiramulosum": ["긴잎새발",43],
+ "Gelidium microphysa": ["작은잎우뭇가사리",43],
+ "Gelidium minimum": ["작은우뭇가사리",43],
+ "Gelidium pacificum": ["왕우뭇가사리",43],
+ "Gelidium prostratum": ["누운우뭇가사리",43],
+ "Gelidium pusillum": ["실우뭇가사리",43],
+ "Gelidium tenue": ["엷은우뭇가사리",43],
+ "Gelidium vagum": ["막우뭇가사리",43],
+ "Gelidium yoshidae": ["새발",43],
+ "Gloeophycus koreanus": ["분홍염주마디풀",45],
+ "Gloiocladia japonica": ["보들애기풀사돈",54],
+ "Gloiocladia spinulosa": ["갈래잎주걱",54],
+ "Gloioderma iyoense": ["애기풀사돈",54],
+ "Gloiopeltis furcata": ["불등풀가사리",44],
+ "Gloiopeltis tenax": ["참풀가사리",44],
+ "Gloiosiphonia capillaris": ["실풀",45],
+ "Goniotrichopsis reniformis": ["부채털",56],
+ "Gracilaria cuneifolia": ["쐐기꼴꼬시래기",47],
+ "Gracilaria gigas": ["큰꼬시래기",48],
+ "Gracilaria incurvata": ["꼬불꼬시래기",48],
+ "Gracilaria parvispora": ["각시꼬시래기",48],
+ "Gracilaria textorii": ["잎꼬시래기",48],
+ "Gracilaria vermiculophylla": ["꼬시래기",48],
+ "Gracilariopsis chorda": ["개꼬시래기",48],
+ "Grateloupia acuminata": ["왕지누아리",48],
+ "Grateloupia angusta": ["붉은뼈까막살",48],
+ "Grateloupia asiatica": ["지네지누아리",48],
+ "Grateloupia catenata": ["사슬지누아리",48],
+ "Grateloupia chiangii": ["가지까막살",48],
+ "Grateloupia cornea": ["붉은까막살",48],
+ "Grateloupia crispata": ["주름까막살",48],
+ "Grateloupia divaricata": ["뼈지누아리",48],
+ "Grateloupia elata": ["긴까막살",48],
+ "Grateloupia elliptica": ["참개도박",48],
+ "Grateloupia jejuensis": ["댓잎도박",48],
+ "Grateloupia kurogii": ["얼룩도박",48],
+ "Grateloupia latissima": ["긴가지지누아리",49],
+ "Grateloupia livida": ["넓은지누아리",49],
+ "Grateloupia patens": ["작은톱니지누아리",49],
+ "Grateloupia prolongata": ["개지누아리",49],
+ "Grateloupia ramosissima": ["가는지누아리",49],
+ "Grateloupia sparsa": ["명주지누아리",49],
+ "Grateloupia subpectinata": ["빗살도박",49],
+ "Grateloupia turuturu": ["미끌도박",49],
+ "Griffithsia coacta": ["마디비단잘록이",38],
+ "Griffithsia heteroclada": ["엇가지비단잘록이",38],
+ "Griffithsia heteromorpha": ["구슬비단잘록이",38],
+ "Griffithsia okiensis": ["부채비단잘록이",39],
+ "Griffithsia tomo-yamadae": ["야마다비단잘록이",39],
+ "Griffithsia venusta": ["고운비단잘록이",39],
+ "Gymnogongrus flabelliformis": ["부챗살",46],
+ "Gymnothamnion elegans": ["비단공작풀",28],
+ "Haematocelis zonalis": ["빨간얼룩이",52],
+ "Halarachnion latissimum": ["매끈곱단이",44],
+ "Halarachnion parvum": ["애기곱단이",44],
+ "Halichrysis micans": ["바위버섯",55],
+ "Halopeltis adnata": ["겹가지분홍치",55],
+ "Halopteris dura": ["물잔털",23],
+ "Halopteris filicina": ["바다깃꼴",23],
+ "Halothrix ambigua": ["더부살이반지털",15],
+ "Halothrix lumbricalis": ["반지털",15],
+ "Halymenia formosa": ["가시왕도박",49],
+ "Hapterophycus canaliculatus": ["매끈이고리매",18],
+ "Haraldiophyllum bonnemaisonii": ["갈래엷은잎사촌",32],
+ "Hecatonema terminale": ["난쟁이말",15],
+ "Helminthocladia australis": ["큰가지국수나물",51],
+ "Helminthocladia yendoana": ["잔가지국수나물",51],
+ "Herpochondria corallinae": ["산호잇바디가지",30],
+ "Herpochondria dentata": ["잇바디가지",30],
+ "Herpochondria elegans": ["각시잇바디가지",30],
+ "Herpochondria pygmaea": ["작은구두리",30],
+ "Herposiphonia caespitosa": ["잔디거미줄",35],
+ "Herposiphonia donghaensis": ["동해거미줄",35],
+ "Herposiphonia fissidentoides": ["제주거미줄",35],
+ "Herposiphonia insidiosa": ["애기거미줄",35],
+ "Herposiphonia jejuinsula": ["민털거미줄",35],
+ "Herposiphonia parca": ["기는거미줄",35],
+ "Herposiphonia plumula": ["엇깃꼴거미줄",35],
+ "Herposiphonia sparsa": ["외쪽거미줄",35],
+ "Herposiphonia subdisticha": ["두줄거미줄",35],
+ "Heteroralfsia saxicola": ["외가지말",22],
+ "Heterosiphonia pulchra": ["털엇가지풀",32],
+ "Hideophyllum yezoense": ["섬엷은잎자매",32],
+ "Hildenbrandia ardreae": ["연골분홍딱지",51],
+ "Hildenbrandia crouaniorum": ["크로앙분홍딱지",51],
+ "Hildenbrandia rubra": ["진분홍딱지",51],
+ "Hincksia granulosa": ["세가닥긴털실말",14],
+ "Hincksia onslowensis": ["온슬로긴털실말",14],
+ "Hincksia ovata": ["알꼴긴털실말",14],
+ "Hincksia sandriana": ["다닥주머니긴털실말",14],
+ "Hincksia secunda": ["외쪽긴털실말",14],
+ "Hincksia sordida": ["깃대긴털실말",14],
+ "Hyalosiphonia caespitosa": ["붉은유리관",44],
+ "Hydroclathrus clathratus": ["그물바구니",18],
+ "Hydrolithon farinosum": ["애기가시돌잎",41],
+ "Hydrolithon sargassi": ["모자반껍데기",41],
+ "Hypnea asiatica": ["가시우무",43],
+ "Hypnea cervicornis": ["왕가시우무",43],
+ "Hypnea cornuta": ["뿔가시우무",43],
+ "Hypnea esperi": ["잔가시가시우무",43],
+ "Hypnea flagelliformis": ["털가시우무",44],
+ "Hypnea japonica": ["갈고리가시우무",44],
+ "Hypnea pannosa": ["덩어리가시우무",44],
+ "Hypnea spinella": ["잔디가시우무",44],
+ "Hypnea variabilis": ["통통가시우무",44],
+ "Hypoglossum barbatum": ["참빗살잎",32],
+ "Hypoglossum caloglossoides": ["잘록빗살잎",32],
+ "Hypoglossum minimum": ["애기빗살잎",32],
+ "Hypoglossum simulans": ["나도참빗살잎",32],
+ "Ishige foliacea": ["넓패",20],
+ "Ishige okamurae": ["패",20],
+ "Jania arborescens": ["나무꼴애기산호말",41],
+ "Jania nipponica": ["왜애기산호말",41],
+ "Jania pedunculata var. adhaerens": ["덩이애기산호말",41],
+ "Jania radiata": ["부채꼴애기산호말",41],
+ "Jania rubens": ["붉은애기산호말",41],
+ "Jania squamata": ["눈금애기산호말",41],
+ "Jania ungulata": ["발굽애기산호말",41],
+ "Jania yenoshimensis": ["잔가지애기산호말",41],
+ "Kallymenia callophylloides": ["봉숭아붉은땀띠",46],
+ "Kallymenia crassiuscula": ["붉은땀띠",46],
+ "Kallymenia oligonema": ["귀자루땀띠",46],
+ "Kallymenia sessilis": ["민자루땀띠",46],
+ "Kintokiocolax aggregatoceranthus": ["까막살만축",49],
+ "Kjellmaniella crassifolia": ["개다시마",21],
+ "Kornmannia leptoderma": ["홑파래사촌",8],
+ "Kuckuckia spinosa": ["킬린모솜털",17],
+ "Laurencia chinensis": ["애기사촌서실",35],
+ "Laurencia composita": ["겹가지서실",36],
+ "Laurencia dendroidea": ["붉은서실",36],
+ "Laurencia hamata": ["갈고리서실",36],
+ "Laurencia intercalaris": ["사이서실",36],
+ "Laurencia intricata": ["타래서실",36],
+ "Laurencia morimotoi": ["모리모토서실혹",36],
+ "Laurencia nidifica": ["애기외사촌서실",36],
+ "Laurencia nipponica": ["큰서실",36],
+ "Laurencia obtusa": ["몽우리서실",36],
+ "Laurencia okamurae": ["쌍발이서실",36],
+ "Laurencia pinnata": ["깃꼴서실",36],
+ "Laurencia succulenta": ["몽다리서실",36],
+ "Laurencia tropica": ["삼열생서실",36],
+ "Laurencia venusta": ["애기서실",36],
+ "Leathesia marina": ["바위두둑",15],
+ "Leptofauchea leptophylla": ["엷은잎바위주걱",54],
+ "Leptofauchea rhodymenioides": ["납작잎바위주걱",54],
+ "Leptonematella fasciculata": ["홑가는털",15],
+ "Lesleigha yamadae": ["민자루미끌부채",56],
+ "Leveillea jungermannioides": ["반달타래",36],
+ "Liagora robusta": ["굳은분홍국수말",52],
+ "Lithophyllum canescens": ["회색혹돌잎",42],
+ "Lithophyllum corallinae": ["산호혹돌잎",42],
+ "Lithophyllum dispar": ["짝자기혹돌잎",42],
+ "Lithophyllum okamurae": ["혹돌잎",42],
+ "Lithophyllum tumidulum": ["덧우무혹돌잎",42],
+ "Lomentaria flaccida": ["연마디잘록이",55],
+ "Lomentaria lubrica": ["가는마디잘록이",55],
+ "Lomentaria pinnata": ["깃마디잘록이",55],
+ "Lophocladia japonica": ["집게가지",36],
+ "Lychaete dotyana": ["낫대마디말",6],
+ "Lychaete herpestica": ["대마디붙이",6],
+ "Lychaete japonica var. kajimurae": ["큰대마디말",6],
+ "Lychaete ohkuboana": ["오오쿠보대마디말",6],
+ "Lychaete pellucida": ["투명대마디말",6],
+ "Lychaete pygmaea": ["난쟁이대마디말",7],
+ "Lychaete sakaii": ["술대마디말",7],
+ "Madagascaria erythrocladioides": ["점붉꽃",26],
+ "Magnephycus simulans": ["기와지붕쩍",50],
+ "Marionella schmitziana": ["반맥비단",32],
+ "Martensia albida": ["명주비단망사",32],
+ "Martensia flammifolia": ["민비단망사",32],
+ "Martensia jejuensis": ["제주비단망사",32],
+ "Mastocarpus pacificus": ["넓은혹돌가사리",47],
+ "Mazzaella canaliculata": ["대롱진두발",45],
+ "Mazzaella japonica": ["붉은은행초",45],
+ "Melanothamnus decumbens": ["누은새붉은실",36],
+ "Melanothamnus flavimarinus": ["황해새붉은실",36],
+ "Melanothamnus harlandii": ["가시새붉은실",36],
+ "Melanothamnus harveyi": ["서양붉은실",36],
+ "Melanothamnus japonicus": ["떨기나무새붉은실",36],
+ "Melanothamnus notoensis": ["검둥이새붉은실",36],
+ "Melanothamnus porrectus": ["장다리새붉은실",36],
+ "Melanothamnus savatieri": ["사바티새붉은실",36],
+ "Melanothamnus simplex": ["작은새붉은실",37],
+ "Melanothamnus sphaerocarpus": ["알쏭이새붉은실",37],
+ "Melanothamnus teradomariensis": ["테라도마리새붉은실",37],
+ "Melanothamnus tongatensis": ["통가새붉은실",37],
+ "Melanothamnus yendoi": ["쇠털새붉은실",37],
+ "Melyvonnea erubescens": ["돌나무쩍",50],
+ "Membranoptera robbeniensis": ["가는그물잎",32],
+ "Meristotheca coacta": ["작은갈래곰보",47],
+ "Meristotheca papulosa": ["갈래곰보",47],
+ "Mesogloia ikomae": ["대롱부푼말",16],
+ "Mesophyllum crassiusculum": ["잔가시돌나무쩍",50],
+ "Microdictyon japonicum": ["잎맥말",5],
+ "Microdictyon nigrescens": ["검정잎맥말",5],
+ "Microspongium stilophorae": ["바늘점말",16],
+ "Mikrosyphar polysiphoniae": ["그물무늬말",16],
+ "Monosporus indicus": ["외포자비단풀",39],
+ "Monosporus inkyui": ["새외포자비단풀",39],
+ "Monostroma alitorale": ["동해홑파래",8],
+ "Monostroma angicava": ["삿갓홑파래",8],
+ "Monostroma crassidermum": ["주름겹홑파래",8],
+ "Monostroma crassissimum": ["부은홑파래",8],
+ "Monostroma grevillei": ["주머니홑파래",8],
+ "Monostroma grevillei var. arcticum": ["극홑파래",8],
+ "Monostroma latissimum": ["넓은홑파래",8],
+ "Monostroma nitidum": ["참홑파래",8],
+ "Monostroma pacificum": ["퍼진홑파래",8],
+ "Mutimo cylindricus": ["회초리말",24],
+ "Myagropsis myagroides": ["외톨개모자반",19],
+ "Myelophycus cavus": ["꼬인바위수염",18],
+ "Myelophycus simplex": ["바위수염",18],
+ "Myriactula sargassi": ["모자반사촌",16],
+ "Myriogramme livida": ["줄엷은잎",32],
+ "Myrionema strangulans": ["둥근반점말",16],
+ "Nemacystus decipiens": ["미끈가지",16],
+ "Nemalion vermiculare": ["참국수나물",52],
+ "Neodilsea yendoana": ["붉은새손잎",44],
+ "Neogoniolithon setchellii": ["주름가시돌잎",42],
+ "Neoharaldiophyllum udoense": ["우도엷은잎사촌",33],
+ "Neoholmesia japonica": ["왜갈래댕기잎",33],
+ "Neoleptonema yongpilii": ["가는모자반털",16],
+ "Neomiuraea migitae": ["참분홍김",25],
+ "Neopyropia katadae": ["카타다돌김",25],
+ "Neopyropia kinositae": ["엷은방사무늬돌김",25],
+ "Neopyropia koreana": ["비단잎돌김",25],
+ "Neopyropia retorta": ["꼬인돌김",25],
+ "Neopyropia submarina": ["우도불꽃돌김",25],
+ "Neopyropia yezoensis": ["방사무늬돌김",25],
+ "Neoralfsia expansa": ["먹돌새바위딱지",22],
+ "Neorhodomela aculeata": ["새빨간검둥이",37],
+ "Neorhodomela larix": ["민새빨간검둥이",37],
+ "Neorhodomela munita": ["가는새빨간검둥이",37],
+ "Nitophyllum stellatocorticatum": ["별덮개엷은잎",33],
+ "Odonthalia corymbifera": ["참빗풀",37],
+ "Olokunia japonica": ["고둥옷",53],
+ "Orthocarpa chejuense": ["낭과쩍",50],
+ "Otohimella japonica": ["외분홍국수말",52],
+ "Pachymeniopsis gargiuloi": ["띠개도박",49],
+ "Pachymeniopsis lanceolata": ["개도박",49],
+ "Pachymeniopsis shinchonai": ["덩이개도박",49],
+ "Pachymeniopsis volvita": ["멍석개도박",49],
+ "Padina arborescens": ["부챗말",13],
+ "Padina australis": ["호주부챗말",13],
+ "Padina durvillei": ["두비라부챗말",13],
+ "Padina gymnospora": ["분부챗말",13],
+ "Padina japonica": ["엷은부챗말",13],
+ "Padina minor": ["애기부챗말",13],
+ "Palisada amabilis": ["나도굽은담서실",37],
+ "Palisada capituliformis": ["부리담서실",37],
+ "Palisada intermedia": ["검은담서실",37],
+ "Palisada perforata": ["사마귀담서실",37],
+ "Palisada robusta": ["강한담서실",37],
+ "Palisada yamadana": ["굽은담서실",37],
+ "Palmaria palmata": ["팔손이풀",53],
+ "Palmophyllum crassum": ["초록방석말",11],
+ "Papenfussiella densa": ["독도연두털말",16],
+ "Papenfussiella kuromo": ["연두털말",16],
+ "Pedobesia simplex": ["홑엉킨실붙이",5],
+ "Petalonia binghamiae": ["미역쇠",18],
+ "Petalonia fascia": ["개미역쇠",18],
+ "Petroderma maculiforme": ["원반납작패",20],
+ "Petrospongium rugosum": ["바위주름",17],
+ "Peyssonnelia boergesenii": ["아롱바다표고",53],
+ "Peyssonnelia caulifera": ["자루바다표고",53],
+ "Peyssonnelia dubyi": ["두비바다표고",53],
+ "Peyssonnelia rumoiana": ["바위바다표고",53],
+ "Phacelocarpus japonicus": ["꿩꼬리풀",46],
+ "Phaeophila dendroides": ["꼬인속살이말",9],
+ "Phaeophysema pulvinata": ["넓바위두둑사촌",16],
+ "Phrix spatulata": ["복슬난장이혀",33],
+ "Phycodrys australasica": ["애기바다참나무잎",33],
+ "Phycodrys denticulata": ["톱니보라잎더부살이",33],
+ "Phycodrys fimbriata": ["바다참나무잎",33],
+ "Phycodrys radicosa": ["헛뿌리바다참나무잎",33],
+ "Planosiphon gracilis": ["가는미역실",18],
+ "Planosiphon zosterifolius": ["미역실",18],
+ "Pleonosporium pusillum": ["애기오디풀",39],
+ "Pleonosporium segawae": ["세가와오디풀",39],
+ "Pleonosporium tohyamanum": ["잔가지오디풀",39],
+ "Plocamium cartilagineum": ["가는곱슬이",53],
+ "Plocamium ovicorne": ["애기곱슬이",54],
+ "Plocamium recurvatum": ["뒷고리곱슬이",54],
+ "Plocamium suhrii": ["수리곱슬이",54],
+ "Plocamium telfairiae": ["참곱슬이",54],
+ "Plumariella yoshikawae": ["깃가지덮개",39],
+ "Pneophyllum fragile": ["비늘말",41],
+ "Pneophyllum zostericola": ["잘피껍데기",41],
+ "Polycoelia harveyana": ["반자루땀띠",46],
+ "Polyopes affinis": ["참까막살",49],
+ "Polyopes lancifolius": ["털지누아리",49],
+ "Polyopes polyideoides": ["다지까막살",49],
+ "Polyopes prolifer": ["부채까막살",49],
+ "Polysiphonia crassa": ["굵은붉은실",37],
+ "Polysiphonia dokdoensis": ["독도붉은실",37],
+ "Polysiphonia morrowii": ["큰수염붉은실",37],
+ "Polysiphonia sertularioides": ["비단새붉은실",37],
+ "Porolithon craspedium": ["장승가시돌잎",42],
+ "Porolithon gardineri": ["나팔가시돌잎",42],
+ "Porphyra akasakae": ["얇은긴잎돌김",25],
+ "Porphyra angusta": ["쐐기꼴돌김",25],
+ "Porphyra irregularis": ["선홍긴잎돌김",25],
+ "Porphyra okamurae": ["오카무라돌김",25],
+ "Porphyra oligospermatangia": ["넓은참김",25],
+ "Porphyra suborbiculata f. latifolia": ["넓은둥근돌김",25],
+ "Porphyrostromium japonicum": ["넓은붉은털",27],
+ "Portieria hornemannii": ["가는잎송진내",47],
+ "Portieria japonica": ["왜잎송진내",47],
+ "Predaea bisporifera": ["상추해파리말",52],
+ "Predaea tokidae": ["보들해파리말",52],
+ "Prionitis imbricata": ["꽃지누아리",49],
+ "Proselachista taeniiformis": ["파도초롱",16],
+ "Protectocarpus speciosus": ["가지반점말",16],
+ "Protomonostroma undulatum": ["주름얇은홑파래",8],
+ "Psaromenia stipitata": ["자루잎땀띠",46],
+ "Pseudoceramium inkyui": ["인규비단풀",30],
+ "Pseudoceramium paniculatum": ["바늘비단풀",30],
+ "Pseudoceramium tenerrimum": ["털비단풀",30],
+ "Pseudocladophora conchopheria": ["고둥옷헛대마디말",7],
+ "Pseudopolyneura hyacinthina": ["푸른빛붉은혀",33],
+ "Pseudopolyneura japonica": ["왜다맥잎사촌",33],
+ "Pseudopolyneura koreana": ["토종다맥잎사촌",33],
+ "Pseudoralfsia verrucosa": ["바위딱지",75],
+ "Pseudorhizoclonium africanum": ["헛뿌리말",7],
+ "Pseudulvella consociata": ["녹색반점말",10],
+ "Pterocladiella capillacea": ["개우무",43],
+ "Pterocladiella nana": ["작은개우무",43],
+ "Pterocladiella tenuis": ["큰개우무",43],
+ "Pterothamnion intermedium": ["네날개깃말",30],
+ "Pterothamnion yezoense": ["날개깃말",30],
+ "Ptilonia okadae": ["제주꿩나래",28],
+ "Ptilota filicina": ["참빗가지",39],
+ "Ptilota phacelocarpoides": ["헛빗가지",39],
+ "Ptilota serrata": ["톱니빗가지",39],
+ "Punctaria flaccida": ["보들넓은미역쇠",16],
+ "Punctaria latifolia": ["넓은미역쇠",17],
+ "Punctaria plantaginea": ["댕기넓은미역쇠",17],
+ "Punctaria projecta": ["연넓은미역쇠",17],
+ "Pylaiella littoralis": ["가온열매실말",14],
+ "Pylaiella varia": ["큰열매실말",14],
+ "Pyropia crassa": ["부푼돌김",26],
+ "Pyropia dentata": ["잇바디돌김",26],
+ "Pyropia ishigecola": ["패돌김",26],
+ "Pyropia kuniedae": ["쿠니에다돌김",26],
+ "Pyropia lacerata": ["갈래잎돌김",26],
+ "Pyropia onoi": ["오노돌김",26],
+ "Pyropia pseudolinearis": ["긴잎돌김",26],
+ "Pyropia seriata": ["모무늬돌김",26],
+ "Pyropia suborbiculata": ["둥근돌김",26],
+ "Pyropia tenera": ["참김",26],
+ "Pyropia vittata": ["띠돌김",26],
+ "Ralfsia confusa": ["넓바위딱지",22],
+ "Ralfsia fungiformis": ["가는바위딱지",22],
+ "Ralfsia integra": ["둥근바위딱지",22],
+ "Rama rupestris": ["바위대마디말",7],
+ "Ramipedicella longicellularis": ["긴세포겹딱지",22],
+ "Ramipedicella miniloba": ["겹딱지",22],
+ "Reinboldiella schmitziana": ["애기얼룩이",30],
+ "Rhizoclonium riparium": ["돌헛뿌리말",7],
+ "Rhodochorton purpureum": ["융단자리풀",27],
+ "Rhodonematella subimmersa": ["숨긴붉은털",53],
+ "Rhodophysema georgei": ["버짐더부살이",53],
+ "Rhodymenia coacta": ["애기분홍치",55],
+ "Rhodymenia intricata": ["두갈래분홍치",55],
+ "Roseolithon crispatum": ["인도쩍",50],
+ "Roseolithon sabulosum": ["모래장미돌말",50],
+ "Rugulopteryx okamurae": ["개그물바탕말",13],
+ "Saccharina cichorioides": ["주름다시마",21],
+ "Saccharina japonica": ["다시마",21],
+ "Saccharina japonica var. ochotensis": ["북방다시마",21],
+ "Saccharina japonica var. religiosa": ["애기다시마",21],
+ "Saccharina latissima": ["가는다시마",21],
+ "Sahlingia subintegra": ["갯불꽃사촌",27],
+ "Sargassum angii": ["꼰실모자반",75],
+ "Sargassum autumnale": ["싸리비모자반",19],
+ "Sargassum confusum": ["알쏭이모자반",19],
+ "Sargassum coreanum": ["큰잎모자반",19],
+ "Sargassum fulvellum": ["모자반",19],
+ "Sargassum fusiforme": ["톳",19],
+ "Sargassum giganteifolium": ["큰톱날모자반",19],
+ "Sargassum hemiphyllum": ["짝잎모자반",19],
+ "Sargassum horneri": ["괭생이모자반",19],
+ "Sargassum macrocarpum": ["큰열매모자반",19],
+ "Sargassum micracanthum": ["잔가시모자반",19],
+ "Sargassum microceratium": ["명주실잎모자반",19],
+ "Sargassum miyabei": ["검은싸리모자반",19],
+ "Sargassum muticum": ["경단구슬모자반",19],
+ "Sargassum nigrifolium": ["검둥모자반",19],
+ "Sargassum nipponicum": ["꼬마모자반",19],
+ "Sargassum okamurae": ["새끼실모자반",19],
+ "Sargassum pallidum": ["큰잎알쏭이모자반",19],
+ "Sargassum patens": ["쌍발이모자반",20],
+ "Sargassum piluliferum": ["구슬모자반",20],
+ "Sargassum pinnatifidum": ["갈래잎모자반",20],
+ "Sargassum polyporum": ["가시모자반",20],
+ "Sargassum sagamianum": ["비틀대모자반",20],
+ "Sargassum serratifolium": ["톱니모자반",20],
+ "Sargassum siliquastrum": ["꽈배기모자반",20],
+ "Sargassum siliquosum": ["구직말",20],
+ "Sargassum tenuifolium": ["엷은잎모자반",20],
+ "Sargassum thunbergii": ["지충이",20],
+ "Sargassum yendoi": ["긴자루구슬모자반",20],
+ "Sargassum yezoense": ["덤불모자반",20],
+ "Schimmelmannia plumosa": ["깃털납작풀",27],
+ "Schizoseris bombayensis": ["난쟁이갈래줄잎",33],
+ "Schizoseris subdichotoma": ["참갈래줄잎",33],
+ "Schizymenia apoda": ["자루갈래잎",52],
+ "Schizymenia dubyi": ["갈래잎",52],
+ "Scinaia confusa": ["알쏭흐늘풀",52],
+ "Scinaia flabellata": ["부채흐늘풀",52],
+ "Scinaia japonica": ["외흐늘풀",52],
+ "Scinaia johnstoniae": ["탕건흐늘풀",52],
+ "Scinaia latifrons": ["넓은흐늘풀",52],
+ "Scinaia okamurae": ["매끈흐늘풀",52],
+ "Scinaia okiensis": ["완장흐늘풀",52],
+ "Scytosiphon dotyi": ["꼬인고리매",18],
+ "Scytosiphon lomentaria": ["잘록이고리매",18],
+ "Sebdenia flabellata": ["미끌부채",56],
+ "Silvetia babingtonii": ["바빙톤뜸부기",19],
+ "Silvetia siliquosa": ["뜸부기",19],
+ "Solieria pacifica": ["굵은끈적살",47],
+ "Solieria tenuis": ["가는끈적살",47],
+ "Sonderophycus capensis": ["아프리카바다표고",53],
+ "Sorella pulchra": ["가지분홍잎사촌",33],
+ "Sorella repens": ["기는분홍잎사촌",33],
+ "Sparlingia pertusa": ["구멍분홍치",55],
+ "Spatoglossum crassum": ["황색가시그물바탕말",13],
+ "Spatoglossum latum": ["주걱가시그물바탕말",13],
+ "Spatoglossum solieri": ["명주가시그물바탕말",13],
+ "Sphacelaria californica": ["굵은갯쇠털",23],
+ "Sphacelaria didichotoma": ["누은갯쇠털",23],
+ "Sphacelaria fusca": ["세가닥갯쇠털",23],
+ "Sphacelaria lutea": ["누른갯쇠털",23],
+ "Sphacelaria recurva": ["뒷가지갯쇠털",23],
+ "Sphacelaria rigidula": ["가위갯쇠털",23],
+ "Sphacelaria solitaria": ["외톨이갯쇠털",23],
+ "Sphacelaria yamadae": ["갈래끝갯쇠털",23],
+ "Sphaerotrichia firma": ["잔가지말",17],
+ "Spongites colliculosum": ["돌구멍쩍",41],
+ "Spongoclonium caribaeum": ["카리브돌림가지말",39],
+ "Spongoclonium yagii": ["돌림가지말",39],
+ "Sporochnus moorei": ["무어털비말",23],
+ "Sporochnus radiciformis": ["털비말",23],
+ "Spyridia elongata": ["긴비단사돈풀",38],
+ "Spyridia filamentosa": ["큰비단사돈풀",38],
+ "Stenogramma coreanum": ["가는줄풀",47],
+ "Stephanocystis hakodatensis": ["팥꼴헛모자반",20],
+ "Stragularia clavata": ["개바위딱지",18],
+ "Stylonema alsidii": ["마디털",56],
+ "Stylonema cornu-cervi": ["쇠뿔마디털",56],
+ "Symphyocladia glabra": ["민털보라색우무",37],
+ "Symphyocladia jejuinsula": ["제주보라색우무",38],
+ "Symphyocladia latiuscula": ["참보라색우무",38],
+ "Symphyocladia linearis": ["가는보라색우무",38],
+ "Symphyocladia lithophila": ["잔디보라색우무",38],
+ "Symphyocladia marchantioides": ["넓은보라색우무",38],
+ "Symphyocladia pumila": ["애기보라색우무",38],
+ "Symphyocladiella spinifera": ["나래붉은깃",38],
+ "Symphyocolax koreanus": ["보라색우무털",38],
+ "Tichocarpus crinitus": ["마른나무",47],
+ "Tiffaniella codicola": ["청각포자털",39],
+ "Tiffaniella suyehiroi": ["쓰이히로포자털",39],
+ "Tricleocarpa cylindrica": ["민가락말",51],
+ "Tricleocarpa fragilis": ["연가락말",51],
+ "Tricleocarpa jejuensis": ["제주민가락말",51],
+ "Tsengia lancifolia": ["끈적이가는잎",49],
+ "Tsengia nakamurae": ["나까무라가는잎",49],
+ "Turbinaria ornata": ["왕관잎모자반",20],
+ "Turnerella pennyi": ["양가죽도박",44],
+ "Ulothrix flacca": ["초록실",8],
+ "Ulothrix implexa": ["굵은초록실",8],
+ "Ulva adhaerens": ["연접갈파래",9],
+ "Ulva arasakii": ["아라사키갈파래",9],
+ "Ulva australis": ["구멍갈파래",9],
+ "Ulva californica": ["캘리포니아갈파래",9],
+ "Ulva clathrata": ["격자파래",9],
+ "Ulva compressa": ["납작파래",9],
+ "Ulva conglobata": ["모란갈파래",9],
+ "Ulva flexuosa": ["연갈파래",9],
+ "Ulva intestinalis": ["창자파래",9],
+ "Ulva lactuca": ["참갈파래",9],
+ "Ulva linza": ["잎파래",9],
+ "Ulva ohnoi": ["큰갈파래",9],
+ "Ulva polyclada": ["털가지파래",9],
+ "Ulva prolifera": ["가시파래",9],
+ "Ulva pseudo-ohnoi": ["넓은큰갈파래",9],
+ "Ulva reticulata": ["그물갈파래",9],
+ "Ulva rigida": ["경갈파래",9],
+ "Ulva sublitoralis": ["동해갈파래",9],
+ "Ulva taeniata": ["댕기갈파래",9],
+ "Ulva torta": ["실갈파래",9],
+ "Ulvaria obscura": ["개홑파래",9],
+ "Ulvella leptochaete": ["얇은녹실딱지",10],
+ "Ulvella ramosa": ["다지녹실딱지",10],
+ "Ulvella viridis": ["가지녹실딱지",10],
+ "Umbraulva amamiensis": ["형광초록갈파래",9],
+ "Umbraulva dangeardii": ["구멍초록갈파래",9],
+ "Umbraulva japonica": ["초록갈파래",9],
+ "Umbraulva yunseulla": ["윤슬초록갈파래",9],
+ "Undaria crenata": ["다실미역",21],
+ "Undaria pinnatifida": ["미역",21],
+ "Urospora penicilliformis": ["초록털말",8],
+ "Vertebrata fucoides": ["큰붉은실",38],
+ "Vertebrata stimpsonii": ["타래말",38],
+ "Vimineoleathesia japonica": ["공바위두둑",17],
+ "Wrangelia argus": ["털가지풀",39],
+ "Wrangelia tanegana": ["큰깃복슬털",39],
+ "Wynneophycus geminatus": ["쌍빗살잎",33],
+ "Yendoa hakodatensis": ["애기마디잘록이",55],
+ "Yoneshiguea affinis": ["나도비단풀",30],
+ "Yoshidaphycus ciliatus": ["털댕기잎",34],
+ "Zonaria diesingiana": ["반주름말",13],
+ "Zonaria flabellata": ["갈기반주름말",13]
+}
+</script>
 <script type="application/json" id="publicStatuses">[["Acanthophora muscoides","NCBI 대응 미확인"],["Acrochaetium canariense","NCBI 대응 미확인"],["Acrochaetium inkyui","NCBI 대응 미확인"],["Acrochaetium pacificum","NCBI 대응 미확인"],["Acrochaetium phacelorhizum","NCBI 대응 미확인"],["Acrochaetium sancti-thomae","NCBI 대응 미확인"],["Acrochaetium scapae","NCBI 대응 미확인"],["Acrochaetium terminale","NCBI 대응 미확인"],["Acrosorium minus","NCBI 대응 미확인"],["Amphiroa echigoensis","NCBI 대응 미확인"],["Amphiroa galapagensis","NCBI 대응 미확인"],["Amphiroa itonoi","NCBI 대응 미확인"],["Amphiroa misakiensis","NCBI 대응 미확인"],["Amphiroa pusilla","NCBI 대응 미확인"],["Antithamnion secundum","NCBI 대응 미확인"],["Antithamnionella breviramosa","NCBI 대응 미확인"],["Apoglossum minimum","NCBI 대응 미확인"],["Ardissonula regularis","NCBI 대응 미확인"],["Balliella amphiglanda","NCBI 대응 미확인"],["Balliella subcorticata","NCBI 대응 미확인"],["Botrytella pacifica","NCBI 대응 미확인"],["Botrytella parva","NCBI 대응 미확인"],["Bryopsis australis","NCBI 대응 미확인"],["Bryopsis caespitosa","NCBI 대응 미확인"],["Bryopsis indica","NCBI 대응 미확인"],["Bryopsis minor","NCBI 대응 미확인"],["Bryopsis ryukyuensis","NCBI 대응 미확인"],["Bryopsis stolonifera","NCBI 대응 미확인"],["Bryopsis triploramosa","NCBI 대응 미확인"],["Callithamniella pacifica","NCBI 대응 미확인"],["Callithamnion pinnatum","NCBI 대응 미확인"],["Callophyllis mageshimensis","NCBI 대응 미확인"],["Callophyllis palmata","NCBI 대응 미확인"],["Centroceras distichum","NCBI 대응 미확인"],["Ceramium borneense","NCBI 대응 미확인"],["Chaetomorpha macrotona","NCBI 대응 미확인"],["Chondria chejuensis","NCBI 대응 미확인"],["Chondria lancifolia","NCBI 대응 미확인"],["Chondria pellucida","NCBI 대응 미확인"],["Chondria stolonifera","NCBI 대응 미확인"],["Chordaria gracilis","NCBI 대응 미확인"],["Chrysymenia barimifolia","NCBI 대응 미확인"],["Cladophora wrightiana var. minor","NCBI 대응 미확인"],["Codium spinulosum","NCBI 대응 미확인"],["Colaconema bisporum","NCBI 대응 미확인"],["Colaconema comptum","NCBI 대응 미확인"],["Colaconema dictyotae","NCBI 대응 미확인"],["Colaconema elegans","NCBI 대응 미확인"],["Colaconema hyalosiphoniae","NCBI 대응 미확인"],["Collinsiella cava","NCBI 대응 미확인"],["Collinsiella japonica","NCBI 대응 미확인"],["Compsonema sporangiiferum","NCBI 대응 미확인"],["Corynophlaea globulifera","NCBI 대응 미확인"],["Corynophlaea verruculiformis","NCBI 대응 미확인"],["Dasya scoparia","NCBI 대응 미확인"],["Derbesia indica","NCBI 대응 미확인"],["Ectocarpus acutus","NCBI 대응 미확인"],["Ectocarpus corticulatus","NCBI 대응 미확인"],["Ectocarpus flagelliferus","NCBI 대응 미확인"],["Ectocarpus penicillatus","NCBI 대응 미확인"],["Elachista falcata","NCBI 대응 미확인"],["Erythrotrichia biseriata","NCBI 대응 미확인"],["Erythrotrichia parietalis","NCBI 대응 미확인"],["Erythrotrichia reflexa","NCBI 대응 미확인"],["Erythrotrichia tetraseriata","NCBI 대응 미확인"],["Eudesme qingdaoensis","NCBI 대응 미확인"],["Feldmannia indica","NCBI 대응 미확인"],["Feldmannia rhizoidea","NCBI 대응 미확인"],["Galene scutae","NCBI 대응 미확인"],["Gelidium microphysa","NCBI 대응 미확인"],["Gloeophycus koreanus","NCBI 대응 미확인"],["Grateloupia latissima","NCBI 대응 미확인"],["Grateloupia prolongata","NCBI 대응 미확인"],["Griffithsia coacta","NCBI 대응 미확인"],["Griffithsia heteroclada","NCBI 대응 미확인"],["Haematocelis zonalis","NCBI 대응 미확인"],["Helminthocladia yendoana","NCBI 대응 미확인"],["Herpochondria dentata","NCBI 대응 미확인"],["Herpochondria pygmaea","NCBI 대응 미확인"],["Hideophyllum yezoense","NCBI 대응 미확인"],["Hincksia onslowensis","NCBI 대응 미확인"],["Hincksia secunda","NCBI 대응 미확인"],["Hydrolithon farinosum","NCBI 대응 미확인"],["Hydrolithon sargassi","NCBI 대응 미확인"],["Hypnea esperi","NCBI 대응 미확인"],["Hypoglossum barbatum","NCBI 대응 미확인"],["Hypoglossum caloglossoides","NCBI 대응 미확인"],["Hypoglossum minimum","NCBI 대응 미확인"],["Hypoglossum simulans","NCBI 대응 미확인"],["Jania arborescens","NCBI 대응 미확인"],["Jania nipponica","NCBI 대응 미확인"],["Jania yenoshimensis","NCBI 대응 미확인"],["Kallymenia callophylloides","NCBI 대응 미확인"],["Kallymenia crassiuscula","NCBI 대응 미확인"],["Kallymenia oligonema","NCBI 대응 미확인"],["Laurencia composita","NCBI 대응 미확인"],["Laurencia hamata","NCBI 대응 미확인"],["Laurencia intercalaris","NCBI 대응 미확인"],["Laurencia pinnata","NCBI 대응 미확인"],["Laurencia succulenta","NCBI 대응 미확인"],["Laurencia tropica","NCBI 대응 미확인"],["Lithophyllum canescens","NCBI 대응 미확인"],["Lithophyllum dispar","NCBI 대응 미확인"],["Lithophyllum tumidulum","NCBI 대응 미확인"],["Lomentaria lubrica","NCBI 대응 미확인"],["Lychaete japonica var. kajimurae","NCBI 대응 미확인"],["Magnephycus simulans","NCBI 대응 미확인"],["Martensia flammifolia","NCBI 대응 미확인"],["Melanothamnus porrectus","NCBI 대응 미확인"],["Mesophyllum crassiusculum","NCBI 대응 미확인"],["Microdictyon nigrescens","NCBI 대응 미확인"],["Mikrosyphar polysiphoniae","NCBI 대응 미확인"],["Monosporus inkyui","NCBI 대응 미확인"],["Monostroma crassidermum","NCBI 대응 미확인"],["Monostroma crassissimum","NCBI 대응 미확인"],["Monostroma pacificum","NCBI 대응 미확인"],["Neogoniolithon setchellii","NCBI 대응 미확인"],["Nitophyllum stellatocorticatum","NCBI 대응 미확인"],["Palisada amabilis","NCBI 대응 미확인"],["Palisada capituliformis","NCBI 대응 미확인"],["Palisada robusta","NCBI 대응 미확인"],["Phycodrys australasica","NCBI 대응 미확인"],["Pleonosporium pusillum","NCBI 대응 미확인"],["Pleonosporium segawae","NCBI 대응 미확인"],["Pleonosporium tohyamanum","NCBI 대응 미확인"],["Pneophyllum zostericola","NCBI 대응 미확인"],["Polysiphonia crassa","NCBI 대응 미확인"],["Porphyra angusta","NCBI 대응 미확인"],["Porphyra irregularis","NCBI 대응 미확인"],["Porphyra okamurae","NCBI 대응 미확인"],["Porphyra suborbiculata f. latifolia","NCBI 대응 미확인"],["Predaea bisporifera","NCBI 대응 미확인"],["Predaea tokidae","NCBI 대응 미확인"],["Psaromenia stipitata","NCBI 대응 미확인"],["Pseudopolyneura koreana","NCBI 대응 미확인"],["Pterothamnion intermedium","NCBI 대응 미확인"],["Ptilonia okadae","NCBI 대응 미확인"],["Punctaria projecta","NCBI 대응 미확인"],["Ralfsia confusa","NCBI 대응 미확인"],["Ralfsia integra","NCBI 대응 미확인"],["Rhodymenia coacta","NCBI 대응 미확인"],["Sargassum nipponicum","NCBI 대응 미확인"],["Sargassum pinnatifidum","NCBI 대응 미확인"],["Sargassum tenuifolium","NCBI 대응 미확인"],["Schizoseris bombayensis","NCBI 대응 미확인"],["Schizoseris subdichotoma","NCBI 대응 미확인"],["Scinaia flabellata","NCBI 대응 미확인"],["Scinaia johnstoniae","NCBI 대응 미확인"],["Scinaia okiensis","NCBI 대응 미확인"],["Sorella pulchra","NCBI 대응 미확인"],["Spatoglossum latum","NCBI 대응 미확인"],["Sphacelaria lutea","NCBI 대응 미확인"],["Spongoclonium yagii","NCBI 대응 미확인"],["Tiffaniella codicola","NCBI 대응 미확인"],["Tsengia nakamurae","NCBI 대응 미확인"],["Ulothrix implexa","NCBI 대응 미확인"],["Ulva sublitoralis","NCBI 대응 미확인"],["Agarum clathratum subsp. yakishiriense","개별 검토"],["Colaconema attenuatum","개별 검토"],["Colaconema formosanum","개별 검토"],["Derbesia minima","개별 검토"],["Ectocarpus flagelliformis","개별 검토"],["Ectocarpus siliculosus var. dasycarpus","개별 검토"],["Eutrichosiphonia sabulosia","개별 검토"],["Hildenbrandia ardreae","개별 검토"],["Jania radiata","개별 검토"],["Laurencia morimotoi","개별 검토"],["Monostroma alitorale","개별 검토"],["Monostroma grevillei var. arcticum","개별 검토"],["Orthocarpa chejuense","개별 검토"],["Saccharina japonica var. ochotensis","개별 검토"],["Sargassum angii","개별 검토"],["Spongites colliculosum","개별 검토"],["Stragularia clavata","개별 검토"],["Symphyocolax koreanus","개별 검토"],["Tiffaniella suyehiroi","개별 검토"],["Acrochaetium microscopicum","연결 없음"],["Chondria lanceolata","연결 없음"],["Cladophora oligoclada","연결 없음"],["Colaconema robustum","연결 없음"],["Colaconema thuretii","연결 없음"],["Cryptonemia tuniformis","연결 없음"],["Derbesia rhizophora","연결 없음"],["Hincksia ovata","연결 없음"],["Kapraunia amplacapilli","연결 없음"],["Kapraunia morroides","연결 없음"],["Leptofauchea rhodymenioides","연결 없음"],["Lomentaria flaccida","연결 없음"],["Melanothamnus notoensis","연결 없음"],["Pachymeniopsis volvita","연결 없음"],["Pyropia crassa","연결 없음"],["Ulva polyclada","연결 없음"]]</script>
 <script>
 const el=id=>document.getElementById(id), db=window.marine, records=[], data=Object.values(db.names)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=n=>n.toLocaleString('ko-KR'),normalize=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+// MBRIS 2026, marine plants. Keys are the annual checklist names, never inferred aliases.
+// A value is [Korean name, printed page]. Only the two names from the appendix use p. 75.
+const koreanSource=JSON.parse(el('koreanNames2026').textContent)
+const koreanFor=name=>db.roster===2026&&Object.hasOwn(koreanSource,name)?koreanSource[name]:null
+function nameTag(name){
+ const pair=koreanFor(name)
+ if(!pair)return ''
+ const [ko,page]=pair
+ const title='2026년판 '+(page===75?'국외반출승인대상종 ':'')+page+'쪽 · 기준 학명 '+name
+ return '<span class="koName" lang="ko" title="'+esc(title)+'">'+esc(ko)+'</span>'
+}
+function addKoreanName(node,name){
+ const markup=nameTag(name)
+ if(markup)node.insertAdjacentHTML('beforeend',markup)
+}
+const koKey='seaweed-dna.showKorean.1'
+let koVisible=false
+function speciesLabel(name){
+ const pair=koVisible&&koreanFor(name)
+ return pair?name+' · '+pair[0]:name
+}
+function updateFilterLabel(f){
+ const label=labelQuery({...f,species:speciesLabel(f.species)})
+ el('active').textContent=label==='전체'?'':label
+}
+function showKorean(on){
+ koVisible=on
+ document.documentElement.classList.toggle('koOn',on)
+ for(const button of document.querySelectorAll('button.koSwitch'))button.setAttribute('aria-checked',String(on))
+ // Relabel existing options without replacing them, triggering input, or resetting selected rows.
+ for(const option of el('species').options)if(option.value)option.text=speciesLabel(option.value)
+ if(el('species').value)updateFilterLabel(filtersNow())
+}
+try{showKorean(localStorage.getItem(koKey)==='1')}catch{showKorean(false)}
+for(const button of document.querySelectorAll('button.koSwitch'))button.onclick=()=>{
+ showKorean(!koVisible)
+ try{localStorage.setItem(koKey,koVisible?'1':'0')}catch{}
+}
+window.addEventListener('storage',e=>{if(e.key===koKey||e.key===null)showKorean(e.newValue==='1')})
 const BYTE_LIMIT=1000000000
 const SIZE=40, COUNT_CONFIRM=1000,BYTES_CONFIRM=10000000
 const fileSize=n=>n===0?'0 KB':(n<1e6?n/1000:n/1e6).toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})+(n<1e6?' KB':' MB')
@@ -628,7 +1620,7 @@ function setupStatusLists(lists){
   for(const name of found){
    const li=document.createElement('li'),term=document.createElement('i'),label=document.createElement('small')
    term.textContent=name;term.lang='la';label.textContent=status
-   li.append(term,label);rows.append(li)
+   addKoreanName(term,name);li.append(term,label);rows.append(li)
   }
   if(!found.length){
    const li=document.createElement('li')
@@ -744,7 +1736,7 @@ function cascade(restoreState=null){
   if(optionsCache.get(key)!==keyString){
    optionsCache.set(key,keyString)
    s.replaceChildren(new Option('전체 '+fields[key],''))
-   for(const v of choices)s.add(new Option(v,v))
+   for(const v of choices)s.add(new Option(key==='species'?speciesLabel(v):v,v))
   }
   s.value=old[key]&&(values.has(old[key])||restoreState)?old[key]:''
   if(old[key]&&!s.value)removed.push(fields[key])
@@ -924,7 +1916,7 @@ function render(){
  if(!ready)return
  resizeSearch()
  const f=filtersNow()
- el('active').textContent=labelQuery(f)==='전체'?'':labelQuery(f)
+ updateFilterLabel(f)
  el('archiveNote').hidden=!/^(?:AF534413(?:\.1)?|Hildenbrandia (?:dawsonii|ardreae)(?:\[Organism\])?)$/i.test(f.keyword.trim())
  const project=projectIndex.get(f.keyword.trim().toUpperCase())
  el('projectGuide').hidden=!project
@@ -947,7 +1939,7 @@ function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions='<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>'
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" aria-label="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+esc(d.group+' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><button class="localRev" data-revise="'+esc(r[0])+'">수정 이력 보기 · 추가</button></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+esc(d.group+' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><button class="localRev" data-revise="'+esc(r[0])+'">수정 이력 보기 · 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -1666,7 +2658,7 @@ el('diff').onclick=async()=>{
    for(const r of list.slice(start,start+50)){
     const li=add('div','',d)
     if(list===missing)li.textContent=caption(r)
-    else{const a=add('a',r[0]+' · '+details(r).name,li);a.href=ncbi(r[0]);a.target='_blank';a.rel='noopener';if(notes.has(r))li.append(' · '+notes.get(r))}
+    else{const a=add('a',r[0]+' · '+details(r).name,li);addKoreanName(a,details(r).query);a.href=ncbi(r[0]);a.target='_blank';a.rel='noopener';if(notes.has(r))li.append(' · '+notes.get(r))}
    }
    start+=50;if(start<list.length)d.append(more)
   }
@@ -1778,7 +2770,7 @@ function moreReleases(){
   c.onchange=()=>{if(c.checked)feedPicked.add(r);else feedPicked.delete(r);feedButtons()}
   const gs=geneSets[r[4]]
   note.textContent=gs.slice(0,6).join(', ')+(gs.length>6?' 외 '+fmt(gs.length-6)+'개':'')+' · '+fmt(r[2])+' bp' +events.map(({k,detail})=>k==='version'?' · 이전 버전 '+detail:k==='late'?' · 공개일 '+detail:'').join('')
-  wrap.append(details(r).name,note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
+  wrap.append(details(r).name);addKoreanName(wrap,details(r).query);wrap.append(note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
  }
  feedCursor+=50;el('moreFeed').hidden=feedCursor>=feedView.length
 }
@@ -1933,7 +2925,7 @@ function drawDirectory(){
   const hint=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
   const alias=normalize(el('taxaQuery').value)
   const match=alias&&!normalize(t.name).includes(alias)&&t.aliases.find(a=>normalize(a).includes(alias))
-  return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+' 관심 종" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i> <span class="meta">'+esc(hint)+(match?' · 이명 '+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">신규 '+fmt(t.unread)+'건</span>':'')+'<span aria-hidden="true">›</span></div>'
+  return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+' 관심 종" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i>'+nameTag(t.name)+' <span class="meta">'+esc(hint)+(match?' · 이명 '+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">신규 '+fmt(t.unread)+'건</span>':'')+'<span aria-hidden="true">›</span></div>'
  }).join('')||emptyBox(favoritesOnly&&!follows.size?'전체 종에서 학명 옆의 별표를 눌러 관심 종을 등록하세요.':'조건에 맞는 종이 없습니다.')
  el('nextTaxa').hidden=taxaRows.length<=taxaLimit
 }
@@ -1987,6 +2979,8 @@ function openSpecies(t){
   catch{el('watchState').textContent='이 주소를 복사하세요. '+link}
  }
  el('speciesTitle').textContent=t.name
+ addKoreanName(el('speciesTitle'),t.name)
+ el('koDetail').hidden=!koreanFor(t.name)
  el('speciesGroup').textContent=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
  const d=t.primary
  el('speciesActions').innerHTML=d?'<button class="strong" id="findSpecies">서열 '+fmt(t.size)+'건 보기</button>':''
@@ -2091,7 +3085,7 @@ function checkIndex(){
   if(window.releaseFeed.unknown)el('integrity').innerHTML+=auditLine('최근 공개일 대조 미완료',fmt(window.releaseFeed.unknown)+'건',false)
  }
  el('reviewChoices').innerHTML=reviews.map(({name,rows,taxa},i)=>
-  '<button class="auditBtn" data-review="'+i+'" aria-expanded="false" aria-controls="reviewPanel" '+(!rows.length?'disabled':'')+'><span>'+esc(name)+'</span><b>'+fmt(rows.length)+(taxa?'종':'건')+(rows.length?'　›':'')+'</b></button>').join('')+
+  '<button class="auditBtn" data-review="'+i+'" aria-expanded="false" aria-controls="reviewPanel" '+(!rows.length?'disabled':'')+'><span>'+esc(name)+'</span><b>'+fmt(rows.length)+(taxa?'종':'건')+'</b><svg aria-hidden="true" viewBox="0 0 12 16" width="12" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m4 4 4 4-4 4"/></svg></button>').join('')+
   quietText('항목을 누르면 근거와 대상 목록이 열립니다. 검토 대상으로 표시된 기록도 오류로 확정된 것은 아닙니다.')
 }
 function showChecks(){
@@ -2122,8 +3116,8 @@ function showReview(reset=true){
  const matches=rows.filter(r=>normalize(taxa?r:r[0]+' '+details(r).query+' '+details(r).name).includes(q))
  el('reviewCount').textContent=fmt(matches.length)+(taxa?'종':'건')
  el('reviewList').innerHTML=matches.slice(0,reviewLimit).map(r=>taxa?
-  '<div class="item"><button class="itemMain" data-species="'+esc(r)+'"><i>'+esc(r)+'</i> ›</button></div>':
-  '<div class="item"><button class="itemMain" data-jump="'+esc(r[0])+'">'+esc(r[0])+' ›<span class="meta"><i>'+esc(details(r).query)+'</i></span></button>'+publicLink(ncbi(r[0]),'NCBI 원문')+'</div>').join('')||emptyBox('일치하는 항목이 없습니다.')
+  '<div class="item"><button class="itemMain" data-species="'+esc(r)+'"><i>'+esc(r)+'</i>'+nameTag(r)+' ›</button></div>':
+  '<div class="item"><button class="itemMain" data-jump="'+esc(r[0])+'">'+esc(r[0])+' ›<span class="meta"><i>'+esc(details(r).query)+'</i>'+nameTag(details(r).query)+'</span></button>'+publicLink(ncbi(r[0]),'NCBI 원문')+'</div>').join('')||emptyBox('일치하는 항목이 없습니다.')
  el('nextReview').hidden=reviewLimit>=matches.length
 }
 el('reviewQuery').oninput=()=>showReview()
@@ -2218,7 +3212,7 @@ function drawEdits(){
  const q=normalize(el('editQuery').value),set=editList.filter(m=>normalize(m.acc+' '+m.name).includes(q))
  el('historyList').innerHTML=set.map(m=>{
   const changed=m.headerOnly?'헤더 수정':(m.originalSize===m.copySize?'서열 수정 · '+fmt(m.copySize)+' bp':fmt(m.originalSize)+' bp → '+fmt(m.copySize)+' bp')
-  return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · <i>'+esc(m.name)+'</i></b><span class="newTag">연구실 수정본</span></div>'+
+  return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · <i>'+esc(m.name)+'</i>'+nameTag(m.name)+'</b><span class="newTag">연구실 수정본</span></div>'+
    '<div class="muted">'+esc(localStamp(m.at))+' · '+changed+(m.restored?' · 백업에서 복원':'')+'</div><p>'+esc(m.reason)+'</p>'+
    '<button data-file="original">원본 TXT</button><button data-file="copy">수정본 TXT</button><button data-file="backup">이 이력 백업</button>'+
    '<details><summary>원본 시점과 파일 검증값</summary><div class="muted">공개 DB 반영 '+esc(m.snapshot)+' KST<br>저장된 원본 SHA-256<br>'+esc(m.originalHash)+'<br>보관한 수정 파일 SHA-256<br>'+esc(m.copyHash)+'</div></details></div>'
