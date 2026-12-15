@@ -1,16 +1,16 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>해조류 서열 탐색기</title>
 <style>*{box-sizing:border-box}body{--blue:#065dc7;--line:#dfe4ea;margin:0;background:#f6f7fa;color:#191d24;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.018em}main,header>div{width:min(1080px,94%);margin:auto}header{background:#ffffffba;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}header>div,nav,aside,label,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{min-height:68px;justify-content:space-between;padding:10px 0}h1{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.045em;margin:0}svg,summary,a{color:var(--blue)}header details{position:relative;z-index:2}#sync{position:absolute;right:0;border-radius:16px;background:white;padding:20px;box-shadow:0 8px 42px #12244520;width:min(310px,92vw);display:grid;gap:8px;font-size:14px}
 main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-bottom:12px;font-size:14px}button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,select{border:0;border-radius:12px;padding:0 14px;min-height:44px;background:#e9eff9;color:var(--blue);font-weight:550;cursor:pointer;font-size:14px}button:hover:not(:disabled){filter:brightness(.95)}button:disabled,select:disabled{color:#677384;background:#edf0f4;cursor:default}:focus-visible{outline:3px solid #3785ee;outline-offset:2px}.search{position:relative;max-width:740px;margin:auto}.search svg{position:absolute;left:19px;color:#677384}#q{width:100%;border-radius:32px;border:1px solid #ced6e1;background:white;padding:0 22px 0 52px;height:56px;box-shadow:0 3px 12px #1429570a;font-size:17px}#q::placeholder{color:#626c79}
-.filters{margin:26px 0 8px}select{background:white;border:1px solid var(--line);color:#293446;padding-right:8px}summary,a,label,input[type=checkbox]{cursor:pointer}summary,a{min-height:44px;line-height:44px;font-size:14px}#criteria{margin:0 0 8px;color:#435166}#criteria summary{width:fit-content}section{background:white;box-shadow:0 2px 12px #162a4006;border:1px solid var(--line);border-radius:20px;padding:0 22px}aside{padding:16px 0}#total{margin-right:auto}aside button.primary:not(:disabled){background:var(--blue);color:white}label{min-height:44px;gap:5px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);margin:0}article{display:grid;align-items:center;grid-template-columns:44px minmax(205px,2fr) minmax(0,1fr) minmax(0,1fr) minmax(110px,.7fr) 9.5rem;gap:0 8px;border-top:1px solid var(--line);padding:14px 0 6px}article label{width:44px;justify-content:center}i{font-size:16px;font-weight:600}em{font-style:normal;color:#566579;font-size:13px}article details{grid-column:2/-1;overflow-wrap:anywhere;min-width:0}article>button{grid-column:6;grid-row:1}
+.filters{margin:26px 0 8px}select{background:white;border:1px solid var(--line);color:#293446;padding-right:8px}summary,a,label,input[type=checkbox]{cursor:pointer}summary,a{min-height:44px;line-height:44px;font-size:14px}section{background:white;box-shadow:0 2px 12px #162a4006;border:1px solid var(--line);border-radius:20px;padding:0 22px}aside{padding:16px 0}#total{margin-right:auto}aside button.primary:not(:disabled){background:var(--blue);color:white}label{min-height:44px;gap:5px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);margin:0}article{display:grid;align-items:center;grid-template-columns:44px minmax(205px,2fr) minmax(0,1fr) minmax(0,1fr) minmax(110px,.7fr) 9.5rem;gap:0 8px;border-top:1px solid var(--line);padding:14px 0 6px}article label{width:44px;justify-content:center}i{font-size:16px;font-weight:600}em{font-style:normal;color:#566579;font-size:13px}article details{grid-column:2/-1;overflow-wrap:anywhere;min-width:0}article>button{grid-column:6;grid-row:1}
  /* Reserve the same space for TXT and NCBI TXT in every result. */
  article>button[data-index]{justify-self:stretch;white-space:nowrap}
  article>a,article>span{min-width:0;overflow-wrap:anywhere}
  article>span:nth-of-type(2){word-break:keep-all}
  article>span:nth-of-type(3){white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:10px}#rows:only-child{padding:14px}
 @media(max-width:900px){article{grid-template-columns:44px minmax(0,1fr) 9rem}article>span:first-of-type{grid-column:2/-1}article a{grid-column:2}article>button{grid-column:3;grid-row:2}article>span:nth-of-type(2){grid-column:2}article details{grid-column:2/-1}.filters select{flex:1;min-width:0}aside #bulk{order:3;width:100%}aside{gap:6px}#sync{left:0;right:auto}header>div{display:block}header details{width:fit-content}main{padding-top:18px}section{padding:0 12px}#q{font-size:16px}.filters{margin:16px 0 0}article{gap:4px;font-size:14px}article button,#save{padding:0 9px}article a{font-size:13px}#total,aside label{font-size:13px}h1{font-size:19px}}
-@media(max-width:380px){article{grid-template-columns:36px minmax(0,1fr) 108px}article label{margin-left:-6px}article>button{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}#save{width:100%;order:4}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}#criteria{margin:0}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#brief{color:#485b70;font-size:14px}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#criteria{margin-bottom:0}#compare summary{font-weight:600}#criteria p{overflow-wrap:anywhere}#criteria summary{line-height:1.5;padding:12px 0}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}#brief{display:block;margin-top:6px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}#criteria>summary{font-weight:600}#scopeBadge{font-weight:400;margin-left:6px;color:#485b70}.overview{background:white;border:1px solid var(--line);padding:20px;border-radius:18px;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}.bigStats,#stats,.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,#stats>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#stats{grid-template-columns:repeat(4,1fr)}#stats b{font-size:20px;color:#152030}.overview .pilotLine{font-weight:550;margin:14px 0 0}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){.overview{padding:12px}#stats{grid-template-columns:1fr 1fr}.bigStats>div,#stats>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
+@media(max-width:380px){article{grid-template-columns:36px minmax(0,1fr) 108px}article label{margin-left:-6px}article>button{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}#save{width:100%;order:4}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#compare summary{font-weight:600}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}.bigStats,#stats,.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,#stats>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#stats{grid-template-columns:repeat(4,1fr)}#stats b{font-size:20px;color:#152030}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){#stats{grid-template-columns:1fr 1fr}.bigStats>div,#stats>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
 #choices{border:0;padding:0;margin:0;min-width:0}#choices label{margin:6px 0;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;background:#f5f7fa;border-radius:12px;padding:10px 12px;font-size:14px}#choices label:has(:checked){background:#edf5ff;box-shadow:inset 0 0 0 1px #86b5f6}#choices input{margin:0;width:18px;height:18px;accent-color:var(--blue)}#choices legend{font-weight:600}.fileNote,#fileMsg,#historyInfo,#historyMsg{font-size:13px;color:#485b70;margin:0 0 12px}#historyMsg:empty{display:none}#clearHistory{background:none;padding:0 5px;font-size:13px}#scope{white-space:pre-wrap}
-#chosenSize{color:#145ba9;font-size:14px;margin:6px 0}#summary,#availability{color:#405268;font-size:14px;margin:8px 0;overflow-wrap:anywhere}#summary{text-align:center}#rows{overflow-wrap:anywhere}article .remote{grid-column:6;grid-row:1;line-height:1.45;padding-block:12px}.anno{white-space:pre-wrap;max-height:240px;overflow:auto;background:#f5f7fa;padding:10px}.paging{justify-content:center;margin:8px auto}dialog{max-width:min(92vw,400px);border:1px solid var(--line);border-radius:20px;color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#16233469;backdrop-filter:blur(5px)}dialog h2{font-size:20px;margin:0}dialog nav{justify-content:flex-end}#go{background:var(--blue);color:white}@media(max-width:900px){article .remote{grid-column:3;grid-row:2}}@media(max-width:380px){article .remote{grid-column:2/-1;grid-row:4}}@media(max-width:620px){}#historyInfo{margin-top:10px}#partsPanel{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;overflow-wrap:anywhere;margin:12px 0}#partsPanel h2{margin:2px}#partsList,#planRows{overflow-y:auto;max-height:31vh;margin:4px 0;padding:0 4px;list-style:none}#partsList li,#planRows details{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:14px}#partsList span{display:block}#partsList button{margin:5px 6px 0 0}#splitInfo{font-size:14px;line-height:1.5}#planRows summary{display:block;white-space:normal;overflow-wrap:anywhere}#planRows summary::before{content:'▸ '}#planRows details[open] summary::before{content:'▾ '}#approve{max-height:90dvh;overflow:auto}#approve nav{position:sticky;bottom:0;background:white;padding-block:8px}#folderBox{display:block}#folderBox[hidden]{display:none}#folderSave{width:18px;height:18px;vertical-align:middle}#partsPanel[hidden],#splitInfo[hidden]{display:none}@media(max-width:480px){#approve{padding:12px}#partsPanel button,#approve button{min-height:44px}} #stats{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}#stats span{white-space:normal;overflow-wrap:anywhere} 
+#chosenSize{color:#145ba9;font-size:14px;margin:6px 0}#availability{color:#405268;font-size:14px;margin:8px 0;overflow-wrap:anywhere}#rows{overflow-wrap:anywhere}article .remote{grid-column:6;grid-row:1;line-height:1.45;padding-block:12px}.anno{white-space:pre-wrap;max-height:240px;overflow:auto;background:#f5f7fa;padding:10px}.paging{justify-content:center;margin:8px auto}dialog{max-width:min(92vw,400px);border:1px solid var(--line);border-radius:20px;color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#16233469;backdrop-filter:blur(5px)}dialog h2{font-size:20px;margin:0}dialog nav{justify-content:flex-end}#go{background:var(--blue);color:white}@media(max-width:900px){article .remote{grid-column:3;grid-row:2}}@media(max-width:380px){article .remote{grid-column:2/-1;grid-row:4}}#historyInfo{margin-top:10px}#partsPanel{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;overflow-wrap:anywhere;margin:12px 0}#partsPanel h2{margin:2px}#partsList,#planRows{overflow-y:auto;max-height:31vh;margin:4px 0;padding:0 4px;list-style:none}#partsList li,#planRows details{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:14px}#partsList span{display:block}#partsList button{margin:5px 6px 0 0}#splitInfo{font-size:14px;line-height:1.5}#planRows summary{display:block;white-space:normal;overflow-wrap:anywhere}#planRows summary::before{content:'▸ '}#planRows details[open] summary::before{content:'▾ '}#approve{max-height:90dvh;overflow:auto}#approve nav{position:sticky;bottom:0;background:white;padding-block:8px}#folderBox{display:block}#folderBox[hidden]{display:none}#folderSave{width:18px;height:18px;vertical-align:middle}#partsPanel[hidden],#splitInfo[hidden]{display:none}@media(max-width:480px){#approve{padding:12px}#partsPanel button,#approve button{min-height:44px}} #stats{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}#stats span{white-space:normal;overflow-wrap:anywhere}
 .fields{grid-template-columns: .8fr 1fr 1.35fr 1fr}
 #gNotice:empty{display:none}#gNotice{margin-top:10px;font-size:13px;color:#435166}
 #genePicker{width:min(94vw,454px);max-width:none;max-height:94dvh;padding:18px;box-shadow:0 20px 70px #10264b28}
@@ -35,7 +35,7 @@ main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-b
 .filterHead #filters,.filterHead #filters[open]{margin:0;min-height:44px}
 .filterHead #filters>summary,.filterHead #filters[open]>summary{width:fit-content;max-width:calc(100% - 74px);line-height:20px;padding:12px 0}
 #active:empty{display:none}#active:not(:empty){padding:6px 0;color:#145aa8}
-#criteria{margin:4px 0 10px}.fields{margin:6px 0}
+.fields{margin:6px 0}
 @media(max-width:380px){.filterHead #reset{padding:0 9px}.filterHead #filters>summary{font-size:12px}}
 .bigStats>div,#stats>div{position:relative;align-content:start;min-width:0;padding:12px 38px 12px 12px;word-break:keep-all}
 #stats{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -149,21 +149,12 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 #mbrisAlert p{color:#435166;margin:10px 0;font-size:15px}
 #mbrisAlert strong{color:#92430b;font-size:14px}
 #mbrisAlert button{margin-top:10px;background:var(--blue);color:white;width:100%}
-/* Scope belongs to the site, help to the query, filters to the current results. */
-header>div,.siteStatus,#scopeControl,.scopeHeading,.searchAid,#helpControl,.filterHead #reset,.filterHead #filters>summary{display:flex;align-items:center}
-header>div{gap:8px 16px;justify-content:space-between}
-.siteStatus{margin-left:auto;gap:16px}
-#brief{margin:0;font-size:13px;color:#516479}
-#scopeControl{gap:7px;background:white;border:1px solid #d5e0eb;color:#274561;font-size:14px;padding:0 12px}
-#scopeControl[aria-expanded=true],#scopeControl:hover{background:#edf5ff;color:#0959b6;border-color:#b7d4f9}
+/* Search controls */
+header>div,.searchAid,#helpControl,.filterHead #reset,.filterHead #filters>summary{display:flex;align-items:center}
+
 .chev{height:16px;width:16px;flex:none}
 [aria-expanded=true]>.chev,#filters[open]>summary>.chev{transform:rotate(180deg)}
-.scopeHeading{gap:6px 12px;flex-wrap:wrap;margin:0 0 14px}
-.scopeHeading h2{font-size:18px;margin:0;color:#1a2c42}
-#scopeClose{margin-left:auto;background:#f3f6fa}
-#scopeBadge{font-size:14px;margin:0}
-#criteria{margin:0 0 24px}
-#criteria .overview{box-shadow:0 6px 18px #173b6208}
+
 .searchAid{max-width:720px;margin:2px auto 12px;justify-content:space-between;gap:4px 14px}
 #guide{margin:0;line-height:1.55;text-align:left;word-break:keep-all}
 #helpControl{gap:5px;font-size:13px;padding:0 5px;background:transparent;flex:none}
@@ -186,10 +177,7 @@ header>div{gap:8px 16px;justify-content:space-between}
 #archiveNote{background:#fff7e8;color:#653d08;border:1px solid #ebd8b7;border-radius:15px;padding:14px 16px;margin:0 0 14px}
 #archiveNote a{line-height:1.6}
 @media(max-width:740px){
- header>div{align-items:flex-start;flex-direction:column;gap:4px}
- .siteStatus{width:100%;justify-content:space-between;gap:4px}
- #scopeControl{font-size:13px;padding:0 9px;gap:4px}
- #brief{font-size:12px}
+
  .searchAid{padding:0 4px;margin:6px 0 12px;gap:8px}
  #guide{font-size:12px}
  .filterHead{padding:5px 12px}
@@ -199,11 +187,7 @@ header>div{gap:8px 16px;justify-content:space-between}
 }
 @media(max-width:495px){
  #filters>summary span{display:none}
- #brief{max-width:160px;word-break:keep-all}
- .scopeHeading{display:grid;grid-template-columns:1fr auto;gap:2px}
- .scopeHeading h2{font-size:16px}
- #scopeClose{grid-area:1/2/3}
- #scopeBadge{font-size:13px}
+
 }
 #scopeTime{margin:16px 0;padding:0 16px;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
 #scopeTime .timeHeading,#scopeTime dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px}
@@ -225,7 +209,7 @@ header>div{gap:8px 16px;justify-content:space-between}
 .modes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}
 .modes button{font-size:clamp(14px,2.25vw,18px);white-space:nowrap;position:relative;min-height:48px;padding:0}
 #watchDot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e55238;top:8px;margin-left:3px}
-#sources #summary{text-align:left;font-weight:600;margin:12px 0 0}
+
 #basis>summary{line-height:1.5;padding:12px 0}
 #gModes{grid-template-columns:1fr 1fr}
 #extraGene{font-size:13px;color:#485970;line-height:1.5}
@@ -420,22 +404,142 @@ article .taxonLink .koName{color:#465a70}
 @media(min-width:901px){.fields{grid-template-columns:1fr 1fr 1.27fr .84fr}}
 #active{word-break:keep-all}
 .hub #taxaGroup{max-width:100%}
-</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><div class="siteStatus"><span id="brief"></span><button id="scopeControl" aria-expanded="false" aria-controls="criteria" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>수집 범위 현황<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></header><main>
-<div id="criteria" role="region" aria-labelledby="scopeTitle" hidden>
-<div class="overview">
-<div class="scopeHeading"><h2 id="scopeTitle">2026년판 수집 범위</h2><span id="scopeBadge"></span><button type="button" id="scopeClose" aria-label="수집 범위 현황 닫기">닫기</button></div>
+/* The DB tab owns the scope, verification and source cards. */
+#checkOverview .sheet{word-break:keep-all}
+#checkOverview .dbMetrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;margin:18px 0 15px}
+.dbMetrics>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.dbMetrics dt{font-size:14px;color:var(--sub);font-weight:500}
+.dbMetrics dd{font-size:22px;font-weight:600;line-height:1.45;margin:4px 0 0;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.dbMetrics #summary{font-size:26px;line-height:1.23;color:var(--blue);text-align:left}
+.dbMetrics time{white-space:nowrap}
+#checkOverview #integrity .auditLine{padding:10px 0;gap:3px 14px}
+#checkOverview #integrity .auditLine:last-child{padding-bottom:0}
+#checkOverview #integrity .auditLine>b{font-weight:550}
+#checkOverview #integrity .auditLine>span{text-align:right;margin-left:auto}
+#criteria .scopeHeading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px}
+#scopeBadge{font-size:14px;color:var(--sub)}
+#criteria .pilotLine{font-size:13px;color:var(--sub);line-height:1.6;margin:12px 0 0}
+#criteria .infoBtn{padding:0}
+#criteria #stats .statusList{min-height:44px}
+#checkOverview #mbrisInfo{margin:12px 0 0}
+#checkOverview #mbrisInfo a{display:inline}
+#checkOverview #sources{padding-block:0;line-height:1.7}
+#sources>summary{font-size:19px;font-weight:650;letter-spacing:-.025em;color:var(--ink);padding:18px 0}
+#sources>summary::marker{color:var(--blue);font-size:.74em}
+#sources[open]{padding-bottom:12px}
+#sources[open]>summary{border-bottom:1px solid var(--line)}
+#sources>p:last-child{margin-bottom:18px}
+#sources a{display:inline}
+#sources #basis{margin-top:4px}
+#sources #basis>summary{padding-bottom:4px}
+#updateStamp{display:flex;justify-content:center;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:13px;line-height:1.55;color:#55657c;margin:0 auto 12px}
+#updateStamp time{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;color:#384e69}
+@media(max-width:740px){
+ header>div{min-height:56px}
+ .dbMetrics dd{font-size:19px}
+ .dbMetrics #summary{font-size:23px}
+ #checkOverview .dbMetrics{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:12px}
+ .dbMetrics>div+div{padding-left:14px}
+}
+@media(max-width:600px){
+ #scopeBadge{font-size:13px}
+ #sources>summary{font-size:17px;padding:15px 0}
+ #checkOverview #integrity .auditLine{font-size:13px}
+ #updateStamp{margin-bottom:8px}
+}
+@media(max-width:500px){
+ #checkOverview .dbMetrics{grid-template-columns:1fr;margin:12px 0;gap:10px}
+ .dbMetrics>div+div{padding-left:0;border-left:0}
+ .dbMetrics dd{margin-top:0;font-size:17px}
+ .dbMetrics dt{font-size:13px}
+ #checkOverview #integrity .auditLine>span{text-align:left;margin-left:0}
+ #criteria .bigStats,#criteria #stats{gap:8px}
+ #criteria #stats>div,#criteria .bigStats>div{padding-right:32px}
+ #criteria .bigStats strong{font-size:22px}
+ #criteria #stats b{font-size:18px}
+ #criteria .infoBtn{width:35px}
+ #criteria .meter{font-size:13px}
+}
+/* Keep the three roster actions together, with a dedicated count column on phones. */
+@media(min-width:621px) and (max-width:850px){
+ #criteria #stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #criteria #stats>div{grid-column:span 2}
+ #criteria #stats>div:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:620px){
+ #criteria #stats{display:block;border-block:1px solid var(--line)}
+ #criteria #stats>div{
+  grid-template-columns:minmax(0,1fr) 46px 54px 36px;gap:4px;
+  align-items:center;padding:3px 0;background:transparent;border-radius:0;min-height:50px
+ }
+ #criteria #stats>div+div{border-top:1px solid #edf0f5}
+ #criteria #stats>div>span{padding-left:3px;font-size:14px;color:var(--ink);font-weight:500}
+ #criteria #stats b{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+ #criteria #stats button{position:static;grid-row:1}
+ #criteria #stats .statusList{grid-column:3;min-width:0;padding:0}
+ #criteria #stats .statusList span{padding:3px 10px}
+ #criteria #stats .infoBtn{grid-column:4;width:36px}
+}
+</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1></div></header><main>
+<nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">서열 수정</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">DB 현황</button></nav>
+<div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
+ <div class="switches"><button id="browseAll" aria-pressed="true">전체 종</button><button id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
+ <div class="sheet">
+  <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명·국명·이명으로 종 찾기" placeholder="학명·국명·이명으로 종 찾기" spellcheck="false">
+  <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option value="홍조류">홍조류</option><option value="녹조류">녹조류</option><option value="갈조류">갈조류</option><option value="연결 없음·미확인·검토">연결 없음·미확인·검토</option></select></div>
+  <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><div class="nameTools"><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span><button type="button" class="koSwitch" id="koList" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button></div></div>
+  <p class="muted" id="taxaNote"></p>
+  <div id="directory"></div><button hidden id="nextTaxa" class="moreBtn">더 보기</button>
+ </div>
+</div>
+<dialog class="hub" id="speciesSheet" aria-labelledby="speciesTitle">
+ <div class="sheetTop"><div><div id="speciesGroup" class="muted"></div><h2 id="speciesTitle"></h2></div><div class="linkTools"><button id="speciesPermalink" class="quiet">링크 복사</button><button id="closeSpecies" autofocus>닫기</button></div></div>
+ <div class="sheetBody">
+  <div class="spread"><div id="speciesActions"></div><div class="nameTools"><button type="button" class="koSwitch" id="koDetail" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button id="saveSpecies"></button></div></div>
+  <p class="muted" id="watchState" role="status"></p><div id="taxaFacts"></div>
+  <div id="speciesGenes"><h3>유전자별 서열 수</h3><div id="geneLinks"></div></div>
+  <div id="speciesChanges"><div class="spread"><h3>최근 변경 이력 <span id="eventCount" class="muted"></span></h3><button id="seen" hidden>신규 공개 확인 완료</button></div>
+  <div id="changesTable"></div></div>
+ </div>
+</dialog>
+<div id="checkPanel" class="hub" role="tabpanel" aria-labelledby="checkMode" hidden>
+ <div id="checkOverview">
+  <div class="sheet" role="region" aria-labelledby="dbTitle">
+   <h2 id="dbTitle">데이터베이스 현황</h2>
+   <dl class="dbMetrics">
+    <div><dt>다운로드 가능 서열</dt><dd id="summary">확인 중</dd></div>
+    <div><dt>최근 반영 시각 (KST)</dt><dd><time data-stamp="success"></time></dd></div>
+   </dl>
+   <div id="integrity" role="status"></div>
+  </div>
+  <div class="sheet" id="criteria" role="region" aria-labelledby="scopeTitle">
+   <div class="scopeHeading"><h2 id="scopeTitle">수집 범위</h2><span id="scopeBadge"></span></div>
 <div class="bigStats"><div>목록 대상<strong>950종</strong></div><div>분류 ID 확인<strong id="polled"></strong></div></div>
 <div class="meter"><progress id="meter" aria-label="전체 대상종 중 일치 비율" max="950"></progress><b id="percent"></b></div>
 <div id="stats"></div>
 <p class="pilotLine">공개 등록 기록 · 전 세계 채집 · 기관 유전체·부분 서열·주석이 없는 기록도 포함합니다.</p>
+  </div>
+  <div class="sheet" role="region" aria-labelledby="collectionTitle">
+   <div class="spread"><h2 id="collectionTitle">자동 수집 상태</h2><button class="quiet" id="checkAgain">다시 확인</button></div>
+   <div id="collectionJobs" aria-live="polite"></div>
+   <p class="muted">수집 작업이 성공해도 새 서열이 없을 수 있습니다. 실제 변경 내역은 업데이트 탭에서 확인하세요.</p>
 <div id="mbrisInfo" role="group" aria-labelledby="mbrisLabel">
 <div><strong id="mbrisLabel">MBRIS 해양생물종 API</strong><span id="mbrisProgress"></span></div>
 <p>활용기간 <time id="mbrisStart">2026-12-15</time> ~ <time id="mbrisEnd">2028-12-15</time> (한국시간)</p>
 <p id="mbrisNote" role="status">최근 학명 조회 결과를 확인하고 있습니다.</p>
 <p><a href="https://www.data.go.kr/data/15094770/openapi.do" target="_blank" rel="noopener noreferrer">국립해양생물자원관 종 정보</a>로 세 분류군의 학명을 한 종씩 대조합니다. 온라인 목록의 변동은 연간 목록과 구분합니다.</p>
 </div>
-<details id="sources"><summary>집계 기준 및 출처</summary>
-<p id="summary"></p>
+  </div>
+  <div class="sheet">
+   <h2>검토할 항목</h2>
+   <div id="reviewChoices"></div>
+   <div id="reviewPanel" hidden>
+    <div class="spread"><h3 id="reviewHeading" tabindex="-1"></h3><button id="closeReview" class="quiet">목록 닫기</button></div>
+    <p id="reviewDesc" class="muted"></p><input type="search" id="reviewQuery" aria-label="검토 목록 검색" placeholder="학명, 국명 또는 등록번호 검색">
+    <p id="reviewCount" class="muted" role="status"></p><div id="reviewList"></div><button id="nextReview" class="moreBtn" hidden>더 보기</button>
+   </div>
+  </div>
+<details id="sources" class="sheet"><summary>집계 기준 및 출처</summary>
 <details id="basis"><summary>등록 기록과 서열 수가 다른 이유</summary>
 <p>프로젝트 대표 기록 <b id="masterCount"></b>은 여러 서열을 묶은 목록입니다. 자체 염기서열이 없어 다운로드 수에서 제외합니다. 대표 등록번호를 검색하면 구성 서열을 확인할 수 있습니다.</p><p id="pilotStats"></p></details>
 <div id="scopeTime" role="group" aria-labelledby="scopeTimeHeading">
@@ -459,44 +563,7 @@ article .taxonLink .koName{color:#465a70}
 <p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
 <p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
 <p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 950종에 포함됩니다. 프로젝트는 정확한 대표 등록번호를 검색하면 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
-</details></div></div><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">서열 수정</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">검증 현황</button></nav>
-<div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
- <div class="switches"><button id="browseAll" aria-pressed="true">전체 종</button><button id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
- <div class="sheet">
-  <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명·국명·이명으로 종 찾기" placeholder="학명·국명·이명으로 종 찾기" spellcheck="false">
-  <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option value="홍조류">홍조류</option><option value="녹조류">녹조류</option><option value="갈조류">갈조류</option><option value="연결 없음·미확인·검토">연결 없음·미확인·검토</option></select></div>
-  <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><div class="nameTools"><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span><button type="button" class="koSwitch" id="koList" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button></div></div>
-  <p class="muted" id="taxaNote"></p>
-  <div id="directory"></div><button hidden id="nextTaxa" class="moreBtn">더 보기</button>
- </div>
-</div>
-<dialog class="hub" id="speciesSheet" aria-labelledby="speciesTitle">
- <div class="sheetTop"><div><div id="speciesGroup" class="muted"></div><h2 id="speciesTitle"></h2></div><div class="linkTools"><button id="speciesPermalink" class="quiet">링크 복사</button><button id="closeSpecies" autofocus>닫기</button></div></div>
- <div class="sheetBody">
-  <div class="spread"><div id="speciesActions"></div><div class="nameTools"><button type="button" class="koSwitch" id="koDetail" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button id="saveSpecies"></button></div></div>
-  <p class="muted" id="watchState" role="status"></p><div id="taxaFacts"></div>
-  <div id="speciesGenes"><h3>유전자별 서열 수</h3><div id="geneLinks"></div></div>
-  <div id="speciesChanges"><div class="spread"><h3>최근 변경 이력 <span id="eventCount" class="muted"></span></h3><button id="seen" hidden>신규 공개 확인 완료</button></div>
-  <div id="changesTable"></div></div>
- </div>
-</dialog>
-<div id="checkPanel" class="hub" role="tabpanel" aria-labelledby="checkMode" hidden>
- <div id="checkOverview">
-  <div class="sheet">
-   <div class="spread"><h2>수집 상태</h2><button class="quiet" id="checkAgain">다시 확인</button></div>
-   <div id="integrity" role="status"></div>
-   <div id="collectionJobs" aria-live="polite"></div>
-   <p class="muted">실행 결과는 수집 작업의 상태입니다. 반영된 기록은 업데이트에서 확인하세요.</p>
-  </div>
-  <div class="sheet">
-   <h2>검토할 항목</h2>
-   <div id="reviewChoices"></div>
-   <div id="reviewPanel" hidden>
-    <div class="spread"><h3 id="reviewHeading" tabindex="-1"></h3><button id="closeReview" class="quiet">목록 닫기</button></div>
-    <p id="reviewDesc" class="muted"></p><input type="search" id="reviewQuery" aria-label="검토 목록 검색" placeholder="학명, 국명 또는 등록번호 검색">
-    <p id="reviewCount" class="muted" role="status"></p><div id="reviewList"></div><button id="nextReview" class="moreBtn" hidden>더 보기</button>
-   </div>
-  </div>
+</details>
  </div>
 </div>
 <div id="localHistory" class="hub" role="tabpanel" aria-labelledby="editMode" hidden>
@@ -544,6 +611,7 @@ article .taxonLink .koName{color:#465a70}
 <div id="archiveNote" hidden role="status">2025년판의 <i>Hildenbrandia dawsonii</i> 기록은 2026년판 <i>Hildenbrandia ardreae</i>와의 관계를 검토 중입니다. 현재 검색·다운로드 집계에서 제외했습니다. <a href="https://www.ncbi.nlm.nih.gov/nuccore/AF534413.1" target="_blank" rel="noopener noreferrer">AF534413.1 원문 보기</a></div>
 <div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p>이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk" disabled>검색 결과 전체 다운로드</button><button id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p class="fileNote">서열은 FASTA 형식의 .txt 파일로 저장됩니다. 첫 번째 헤더에 검색 조건이 포함됩니다. 파일을 공유하면 검색어도 전달됩니다.</p><p id="historyMsg" role="status"></p>
 <p id="availability"></p><p id="chosenSize" hidden></p><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
+<p id="updateStamp">최근 반영 <time data-stamp="success" data-precision="minute"></time></p>
 <div class="upModes" role="group" aria-label="업데이트 보기">
 <button id="showNew" aria-pressed="true" aria-controls="recentPanel">서열 변경 내역</button><button id="showPast" aria-pressed="false" aria-controls="pastPanel">이전 파일 비교</button></div>
 <div id="recentPanel" class="compare-body">
@@ -1962,7 +2030,7 @@ function setupHelp(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current){e.preventDefault();hide()}})
  window.addEventListener('resize',place)
  document.addEventListener('scroll',place,true)
- el('criteria').addEventListener('toggle',()=>{if(el('criteria').hidden)hide()})
+ document.querySelector('.modes').addEventListener('focusin',hide)
 }
 
 function statusGroups(){
@@ -2026,9 +2094,8 @@ function setupStatusLists(lists){
 
 async function init(){
  el('bulk').disabled=el('save').disabled=el('all').disabled=true
- el('brief').textContent='최근 반영 '+db.success+' KST'
  const c=db.counts
- el('scopeBadge').textContent='950종 중 '+c.verified+'종 일치'
+ el('scopeBadge').textContent='2026년판 · 950종 중 '+c.verified+'종 일치'
  el('polled').textContent=(c.verified+db.noLinks)+'종'
  el('meter').value=c.verified;el('percent').textContent='일치 '+(100*c.verified/950).toFixed(2)+'%'
  const lists=statusGroups()
@@ -2037,17 +2104,19 @@ async function init(){
  setupHelp()
  if(lists)setupStatusLists(lists)
  else el('stats').after(document.createTextNode('현황과 목록의 기준이 달라 학명 목록 표시를 보류합니다.'))
- for(const node of el('scopeTime').querySelectorAll('time[data-stamp]')){
+ for(const node of document.querySelectorAll('time[data-stamp]')){
   const stamp=db[node.dataset.stamp]
   if(typeof stamp==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)){
    node.dateTime=stamp.replace(' ','T')+'+09:00'
-   node.textContent=stamp
+   node.textContent=node.dataset.precision==='minute'
+    ?stamp.slice(0,10).replaceAll('-','. ')+'. '+stamp.slice(11,16)
+    :stamp
   }else{
    node.replaceWith(document.createTextNode('확인 전'))
   }
  }
  el('pilotStats').textContent='등록 기록 '+fmt(c.records)+'건 중 하위 분류군 '+fmt(c.desc)+'건입니다. 유전자 주석 확인은 '+fmt(c.annotationsChecked)+'건입니다. 학명 옆 ⓘ에서 확인할 사항을 볼 수 있습니다.'
- el('summary').textContent='다운로드 가능한 공개 서열 '+fmt(c.local+c.linked)+'건'
+ el('summary').textContent=fmt(c.local+c.linked)+'건'
  el('masterCount').textContent=fmt(c.projects)+'건'
  try{
   for(let i=0;i<db.shards.length;i++){
@@ -2348,19 +2417,17 @@ function clearFilters(){
  cascade()
  render()
 }
-for(const [trigger,target] of [['scopeControl','criteria'],['helpControl','fieldHelp']]){
- const button=el(trigger),panel=el(target)
+{
+ const button=el('helpControl'),panel=el('fieldHelp')
  const toggle=open=>{
   panel.hidden=!open
   button.setAttribute('aria-expanded',String(open))
-  panel.dispatchEvent(new Event('toggle'))
  }
  const close=()=>{toggle(false);button.focus()}
  button.onclick=()=>toggle(panel.hidden)
  for(const node of [panel,button])node.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!panel.hidden&&!e.defaultPrevented){e.preventDefault();close()}
  })
- if(target==='criteria')el('scopeClose').onclick=close
 }
 el('reset').onclick=clearFilters
 el('filters').open=innerWidth>720
@@ -3291,7 +3358,7 @@ function showDirectory(reset=true){
  el('taxaCount').textContent=(favoritesOnly?'관심 종 ':'종 목록 ')+fmt(taxaRows.length)+'종'
  const unmatched=[...follows.keys()].filter(n=>!speciesBook.has(n))
  const notice=!feedIndex?'변경 이력을 불러오지 못해 알림을 확인할 수 없습니다.':favoritesOnly?'등록한 날부터 새로 확인된 NCBI 신규 공개를 표시합니다. 버전 변경과 이전 공개분은 별도입니다. 확인 기준일은 '+window.releaseFeed.end+'입니다.':''
- el('taxaNote').textContent=(speciesBook.size===950?'':'학명과 검증 현황이 일치하지 않아 일부 종을 보류했습니다. ')+
+ el('taxaNote').textContent=(speciesBook.size===950?'':'학명과 검증 결과가 일치하지 않아 일부 종을 보류했습니다. ')+
   (favoritesOnly?'이 브라우저에만 저장됩니다. '+(unmatched.length?'현재 목록에서 찾지 못한 관심 종 '+unmatched.join(', ')+'. ':''):'')+
   (g&&g!=='연결 없음·미확인·검토'?'분류가 연결된 종만 표시합니다. ':'')+notice
  drawDirectory()
@@ -3466,8 +3533,8 @@ function checkIndex(){
   if(!r[4])unknown.push(r)
  }
  const ok=!duplicates&&!invalid&&records.length===c.records&&sequenceRecords.length===c.local+c.linked&&records.length-sequenceRecords.length===c.projects
- el('integrity').innerHTML=auditLine('서열 색인',ok?fmt(sequenceRecords.length)+'건 · 등록번호 중복 없음':'중복 '+fmt(duplicates)+'건 · 형식 이상 '+fmt(invalid)+'건 · 집계 대조 필요',ok)+
-  auditLine('종목록 집계',lists?'950종 일치 · 서열 연결 '+c.verified+'종':'대상 학명 또는 집계 확인 필요',!!lists)+
+ el('integrity').innerHTML=auditLine('서열 색인',ok?'등록번호 중복 없음':'중복 '+fmt(duplicates)+'건 · 형식 이상 '+fmt(invalid)+'건 · 집계 대조 필요',ok)+
+  auditLine('종목록 집계',lists?'기준 학명 950종 일치':'대상 학명 또는 집계 확인 필요',!!lists)+
   auditLine('변경 이력',feedIndex?'서열 목록과 반영 시점 일치':'시점 또는 등록번호 대조 필요',!!feedIndex)
  reviews=[]
  for(const [name,rows] of lists||[])reviews.push({name,rows,desc:cardHelp.find(a=>a[0]===name)[1],taxa:true})
