@@ -480,7 +480,118 @@ article .taxonLink .koName{color:#465a70}
  #criteria #stats .statusList span{padding:3px 10px}
  #criteria #stats .infoBtn{grid-column:4;width:36px}
 }
-</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1></div></header><main>
+/* The walkthrough renders a non-interactive copy of one panel at a time. */
+#guideOpen{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;background:#edf4ff;color:#0758b8;font-size:14px;border-radius:24px;padding:0 15px}
+#guideOpen svg{color:inherit;flex:none}
+#guideOpen:hover{background:#e1eeff}
+@media(max-width:480px){
+ header>div{gap:4px;flex-wrap:nowrap}
+ header h1{font-size:clamp(15px,4.5vw,19px);gap:6px;white-space:nowrap}
+ header h1 svg{width:26px}
+ #guideOpen{padding:0 10px;gap:4px;font-size:13px;min-height:40px}
+}
+@media(max-width:355px){header h1 svg{width:21px}#guideOpen{padding:0 8px;font-size:12px}#guideOpen svg{width:16px}}
+html:has(#walk[open]),body:has(#walk[open]){overflow:hidden;overscroll-behavior:none}
+#walk{--tint:#0064d8;--subtle:#516177;--glass:rgba(253,254,255,.94);--pale:#e6f0ff;--edge:#18335e16;--motion:.19s;--pad:clamp(14px,3vw,24px);
+ position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;margin:0;
+ overflow:hidden;background:transparent;box-shadow:none;color:#152339;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;overscroll-behavior:none;isolation:isolate;user-select:none;-webkit-user-select:none}
+#walk::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#walk [hidden]{display:none!important}
+#walk button{font:inherit;font-weight:550;letter-spacing:inherit;min-height:42px;padding:0 14px;background:transparent;color:var(--tint);border-radius:999px;touch-action:manipulation;cursor:pointer}
+#walk button:focus-visible,#guideOpen:focus-visible{outline:3px solid #007aff;outline-offset:2px}
+#walk button:disabled{opacity:.38;cursor:default}
+#walk button:not(:disabled):hover{background:var(--pale)}
+#walk button:not(:disabled):active{opacity:.76}
+#walk button svg{color:inherit;flex:none}
+#walk .walkPage,#walk .veil,#walk .walkMenu{position:absolute;inset:0}
+#walk .walkPage{overflow:hidden;overscroll-behavior:none;background:#f6f7fa;pointer-events:none}
+#walk .veil{background:rgba(0,0,0,.45);opacity:0;transition:opacity var(--motion);pointer-events:none}
+#walk .veil.on{opacity:1}
+#walk .spot{position:absolute;left:0;top:0;opacity:0;box-shadow:0 0 0 220vmax rgba(0,0,0,.45);pointer-events:none;
+ transition:transform var(--motion) ease,width var(--motion),height var(--motion),border-radius var(--motion),opacity var(--motion)}
+#walk .spot.on{opacity:1}
+#walk .glass,#walk .walkExit{background:var(--glass);border:1px solid #ffffffb5;box-shadow:0 14px 52px #08152526,0 2px 9px #08152512;
+ -webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%)}
+#walk .walkExit{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:2147483647;
+ display:flex;align-items:center;gap:6px;color:inherit;font-size:14px;min-height:44px;padding:0 15px;box-shadow:0 4px 16px #10203b1e}
+#walk .walkExit:hover{background:#fff}
+#walk .walkMenu{display:flex;align-items:center;justify-content:center;pointer-events:none;padding:max(66px,calc(env(safe-area-inset-top) + 58px)) 14px max(14px,env(safe-area-inset-bottom))}
+#walk .glass{border-radius:18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;opacity:0;transform:translateY(6px);transition:transform var(--motion),opacity var(--motion)}
+#walk .glass.on{opacity:1;transform:translateY(0)}
+#walk .menuCard{width:min(516px,100%);max-height:100%;padding:var(--pad);pointer-events:auto}
+#walk h2,#walk h3,#walk p{margin:0;line-height:1.42}
+#walk .menuCard h2{font-size:clamp(21px,4.9vw,25px);font-weight:700;letter-spacing:-.036em}
+#walk .menuLead{font-size:14px;color:var(--subtle);margin:6px 0 18px;line-height:1.6}
+#walk .menuChoice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;padding:2px 10px;border-radius:12px;min-height:50px}
+#walk .menuChoice+.menuChoice{border-top:1px solid var(--edge);border-radius:0}
+#walk .menuChoice>svg{color:var(--tint)}
+#walk .menuChoice>svg:last-child{color:var(--subtle);opacity:.72}
+#walk .menuChoice .count{margin-left:auto;color:var(--subtle);font-size:12px;white-space:nowrap;font-weight:450}
+#walk .firstChoice{background:var(--pale);padding:15px 14px;border-radius:14px;gap:14px;margin-bottom:9px}
+#walk .firstChoice b{font-size:17px;display:block}
+#walk .firstChoice span span{display:block;color:var(--subtle);font-size:13px;margin-top:3px;font-weight:450}
+#walk .firstChoice>svg:first-child{border-radius:50%;background:var(--tint);color:white;width:36px;height:36px;padding:8px}
+#walk .firstChoice .count{font-weight:600;font-size:14px;color:var(--tint)}
+#walk .firstChoice+.menuChoice{border-top:0}
+#walk .tip{position:absolute;left:0;top:0;z-index:3;width:min(370px,calc(100% - 24px));padding:17px 19px 12px;
+ transition:transform var(--motion),opacity var(--motion),top var(--motion) ease,left var(--motion) ease}
+#walk .tipHead{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;color:var(--tint);font-weight:600}
+#walk .tipHead span:last-child{color:var(--subtle);font-variant-numeric:tabular-nums}
+#walk .track{background:var(--edge);border-radius:3px;overflow:hidden;height:3px;margin:10px 0 14px}
+#walk .track div{width:100%;height:100%;background:#007aff;transform-origin:left;transition:transform var(--motion)}
+#walk h3{font-size:18px;font-weight:650;letter-spacing:-.03em}
+#walk .tipText{font-size:15px;line-height:1.56;margin:6px 0 9px;color:#3b4c63;white-space:pre-line}
+#walk .walkControls{display:flex;align-items:center;gap:4px;justify-content:space-between;margin:0 -4px}
+#walk .walkControls button{font-size:14px;padding:0 11px;min-height:42px}
+#walk .walkControls [data-do=next]{background:var(--pale);display:flex;align-items:center;gap:3px;min-width:67px;justify-content:center}
+#walk .walkControls [data-do=menu]{color:var(--subtle)}
+#walk .tapHint{text-align:center;font-size:12px;margin-top:7px;color:var(--subtle)}
+#walk .done{text-align:center}
+#walk .done>svg{color:var(--tint);margin:8px auto 14px}
+#walk .done button{font-size:14px;background:var(--pale);margin:2px 4px}
+#walk .done button[data-do=menu]{background:none;color:var(--subtle)}
+@media(max-width:510px),(max-height:680px){
+ #walk .tip{padding:13px 15px 11px}
+ #walk .track{margin:7px 0 9px}
+ #walk .tipText{font-size:14px;line-height:1.5}
+ #walk .tapHint{margin-top:4px}
+ #walk h3{font-size:17px}
+ #walk .menuChoice{font-size:14px;min-height:46px;gap:8px;padding-inline:6px}
+ #walk .firstChoice{padding:12px 10px}
+ #walk .firstChoice b{font-size:15px}
+ #walk .menuLead{font-size:13px;margin-bottom:13px}
+}
+@media(max-width:359px){#walk .menuChoice .count{display:none}#walk .menuChoice>svg:last-child{margin-left:auto}#walk .walkControls button{padding:0 8px}}
+@media(max-height:470px){#walk .tip{width:min(344px,calc(100% - 24px))}#walk .tapHint{display:none}#walk .tipText{margin:3px 0 5px}}
+@media(prefers-reduced-motion:reduce){#walk{--motion:0s}#walk *{transition:none!important;scroll-behavior:auto!important}}
+#guideOpen[hidden]{display:none}
+#walk .walkPage>[inert]{display:block;padding:0 0 100vh;overflow-anchor:none}
+#walk .walkPage{overflow-anchor:none}
+#walk .glass:focus{outline:0}
+#walk .walkExit{-webkit-backdrop-filter:none;backdrop-filter:none}
+#walk .walkMenu .menuCard h2{color:inherit}
+body:has(#walk[open]) #guideOpen{visibility:hidden}
+#walk .tip:not(.on){pointer-events:none}
+@media(min-width:560px) and (max-height:500px){
+ #walk .tip{width:min(650px,calc(100% - 24px));padding:9px 14px}
+ #walk .tipHead{font-size:12px}
+ #walk .track{margin:4px 0 5px}
+ #walk h3{font-size:16px}
+ #walk .tipText{font-size:14px;line-height:1.4;margin:2px 0}
+ #walk .walkControls{justify-content:flex-end;gap:10px}
+ #walk .walkControls button{min-height:36px}
+}
+@media(min-width:550px) and (max-height:360px){
+ #walk .tip{padding:8px 14px 6px}
+ #walk .tipHead{float:right;margin-left:12px;gap:10px}
+ #walk .track{display:none}
+ #walk .tipText{font-size:13px}
+}
+@supports (transition-behavior:allow-discrete){
+ #walk .menuCard[hidden],#walk .tip[hidden]{opacity:0;pointer-events:none;transition:opacity .14s,transform .14s,display .14s allow-discrete}
+}
+</style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><button type="button" id="guideOpen" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.3 12 14M12 17v.1"/></svg>이용 가이드</button></div></header><main>
 <nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">서열 수정</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">DB 현황</button></nav>
 <div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
  <div class="switches"><button id="browseAll" aria-pressed="true">전체 종</button><button id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
@@ -3871,6 +3982,457 @@ async function loadMarkers(){
  try{markEdits(await journalOp('entries'))}catch{}
 }
 
+try{
+// Keep the tour map beside the views it describes. Each target is scoped to the example panel.
+// Step fields: scene, spotlight selector(s), heading, explanation.
+const chapters=[
+ ['빠른 시작','play',[
+  ['search','#searchMode','미역 서열을 찾아볼까요?','서열 검색에서 미역의 rbcL 서열을 찾아 파일로 받는 과정을 살펴봅니다.'],
+  ['rbcl','.search','검색어를 함께 입력하세요','‘미역 rbcL’을 입력하면 미역의 기록 중 rbcL이 포함된 서열을 찾습니다.'],
+  ['rbcl','#total','검색 결과를 확인하세요','검색 조건에 맞는 서열 수와 직접 선택한 수를 구분해 보여줍니다.'],
+  ['rbcl','#rows article:first-child','한 건씩 살펴보세요','학명, NCBI 등록번호, 유전자명과 서열 길이를 한 기록에서 확인할 수 있습니다.'],
+  ['rbcl','#rows article:first-child > button','서열 한 건을 받으려면','이 버튼으로 FASTA 형식의 TXT 파일을 받습니다. 가이드에서는 실제로 다운로드하지 않습니다.']
+ ]],
+ ['서열 검색하기','search',[
+  ['search','.search','아는 정보부터 입력하세요','학명, 국명, 등록번호, 유전자명 또는 확인된 이명으로 검색할 수 있습니다.'],
+  ['korean','.search','국명으로도 찾을 수 있어요','‘미역’으로 검색해 보세요. 국명 표시를 꺼도 국명으로 검색할 수 있습니다.'],
+  ['rbcl','.search','검색어를 조합해 보세요','‘미역 rbcL’과 ‘rbcL 미역’은 같은 결과를 찾습니다. 공백, 쉼표, 줄바꿈으로 단어를 나눌 수 있습니다.'],
+  ['accession','.search','등록번호로 바로 찾기','예를 들어 PX555716.1을 입력하면 그 버전의 기록을 찾습니다. 마침표 뒤의 숫자가 버전입니다.'],
+  ['fields','#fieldHelp code','검색 도움말에서 필드 검색식 보기','[Organism]은 종 이름, [Gene Name]은 유전자명을 지정합니다. AND로 연결하면 두 조건에 모두 맞는 기록을 찾습니다.']
+ ]],
+ ['검색 필터 활용하기','filter',[
+  ['filter','#filters > summary','필터를 열어 보세요','검색 필터를 펼치면 분류군, 속, 종, 유전자를 선택할 수 있습니다.'],
+  ['names','#koSearch','국명 표시 켜기','학명 옆에 확인된 국명이 표시됩니다. 이 설정은 현재 브라우저에 저장됩니다.'],
+  ['red','.fields label:has(#group)','분류군을 선택하세요','홍조류, 갈조류, 녹조류 중 홍조류를 선택했습니다. 해당 분류군의 속과 종이 표시됩니다.'],
+  ['species','.fields label:has(#genus),.fields label:has(#species)','돌김속에서 참김 찾기','속에서 Pyropia를 선택하면 돌김속의 종만 남습니다. 종에서 참김을 선택해 보세요.'],
+  ['gene','#gSearch,#gModes,#extraGene','유전자 찾기','유전자 이름만으로도 검색할 수 있습니다. 주석 유무는 ‘주석 상태’에서, 식별자와 ORF는 ‘고급 검색’에서 찾습니다.'],
+  ['species','#reset','조건을 처음으로','초기화를 누르면 검색어와 필터가 지워지고 전체 검색으로 돌아갑니다.']
+ ]],
+ ['검색 결과와 다운로드','download',[
+  ['rbcl','#rows article:first-child .taxonLink','학명을 누르면','종 상세에서 분류, 이명, 유전자별 서열 수와 최근 변경 이력을 볼 수 있습니다.'],
+  ['rbcl','#rows article:first-child > a,#rows article:first-child > span:nth-of-type(n+2)','등록번호, 유전자명, 길이','등록번호를 누르면 NCBI 원문이 열립니다. bp는 서열의 길이를 나타냅니다.'],
+  ['evidence','#rows article:first-child summary','학명과 주석의 근거','여기를 펼치면 학명 연결 근거, 분류 정보와 NCBI 원문을 확인할 수 있습니다.'],
+  ['downloads','#rows article:first-child > button,#rows article:nth-child(2) > button','두 다운로드 버튼의 차이','둘 다 FASTA 형식의 원본 TXT를 제공합니다. ‘NCBI TXT 다운로드’는 받을 때 NCBI에서 원본을 가져옵니다.'],
+  ['selected','#save','선택한 서열만 받기','결과 왼쪽에 체크하면 이 버튼으로 선택한 서열만 모아 받을 수 있습니다.'],
+  ['all','#bulk,#availability','검색 결과 전체 받기','현재 검색 조건에 맞는 전체 서열과 예상 용량을 확인하세요. 큰 파일은 받기 전에 분할 구성을 안내합니다.']
+ ]],
+ ['종 정보와 관심 종','star',[
+  ['directory','#taxaQuery','종 정보에서 찾기','학명, 국명 또는 이명으로 원하는 종을 찾아보세요. 종 이름을 누르면 상세 정보가 열립니다.'],
+  ['detail','#taxaFacts dt:nth-of-type(-n+4),#taxaFacts dd:nth-of-type(-n+4)','종 이름과 분류 확인하기','기준 학명, 속, NCBI 학명과 확인된 이명을 살펴볼 수 있습니다.'],
+  ['detail','#speciesGenes h3,#geneLinks > .links:first-of-type','유전자별 서열 수','유전자명을 누르면 이 종의 해당 유전자 서열이 검색됩니다.'],
+  ['detail','#speciesChanges h3,#changesTable > .item:first-of-type','최근 변경 이력','최신 기록부터 10건까지 보여줍니다. 아래 ‘더 보기’를 누르면 나머지 기록이 이어집니다.'],
+  ['follow','#directory .star','관심 종으로 등록하기','별표로 등록하면 ‘관심 종’에서 등록일 이후 새로 확인된 공개 서열을 볼 수 있습니다. 관심 종은 이 브라우저에 저장됩니다.']
+ ]],
+ ['새로운 서열 확인하기','refresh',[
+  ['updates','#updateStamp','DB에 언제 반영됐나요?','서열 데이터가 마지막으로 반영된 한국 시각입니다. 자동 수집 작업을 실행한 시각과 다를 수 있습니다.'],
+  ['updates','#showNew','서열 변경 내역','선택한 기간에 공개되거나 변경된 서열을 살펴볼 수 있습니다.'],
+  ['kinds','.demoOptions','변경 유형 구분하기','‘신규 공개’는 처음 공개된 서열, ‘버전 업데이트’는 기존 번호의 새 버전입니다. 두 유형을 함께 보거나, 과거 공개분 중 이번에 수집된 서열만 볼 수도 있습니다.'],
+  ['period','#periodBar','조회 기간 정하기','최근 7일, 최근 30일 또는 시작일 지정으로 오늘까지의 기록을 확인합니다.'],
+  ['updates','#feedQ,#recentPanel .upActions','변경된 서열 안에서 검색하기','종이나 유전자로 결과를 좁힌 뒤 선택한 서열만 받거나 검색 결과 전체를 받을 수 있습니다.']
+ ]],
+ ['이전 파일과 비교하기','compare',[
+  ['past','#showPast','이전 파일과 비교하기','업데이트에서 이전 파일 비교를 선택하면 예전에 받은 자료와 현재 DB를 비교할 수 있습니다.'],
+  ['past','#pickTxt','이 사이트에서 받은 TXT 선택','파일은 이 브라우저에서만 읽습니다. NCBI에서 직접 받은 파일에는 검색 조건이 없어 비교할 수 없습니다.'],
+  ['compare','#scope,#diff','저장된 검색 조건 확인하기','이전 TXT에 저장된 조건을 확인하고 같은 조건으로 현재 자료와 비교합니다. 이 화면은 예시입니다.'],
+  ['report','#report','필요한 변경분만 받기','새로 추가된 서열, 변경된 서열 또는 최신 전체를 선택합니다. ‘신규’는 이전 파일에 없던 기록을 뜻합니다.']
+ ]],
+ ['서열 수정 및 관리','edit',[
+  ['history','#localHistory .spread','서열 수정 이력','연구 중 수정한 서열과 수정 사유를 이 브라우저에서 관리합니다. 공개 DB의 원본은 유지됩니다.'],
+  ['history','#newRev','수정본 추가하기','이 버튼으로 시작하세요. 검색 결과의 상세 설명에서도 ‘이 서열의 수정본 추가’를 선택할 수 있습니다.'],
+  ['check','.accGroup','등록번호와 버전 대조하기','PX555716.9와 PX555716.1을 비교하는 예시입니다. 번호나 버전이 DB와 다르면 빨간색 안내가 표시됩니다.'],
+  ['file','label[for=editedFile],#editedFile,#fileResult','수정한 TXT 한 건 선택','첫 줄의 등록번호와 버전을 유지하세요. 파일을 먼저 선택하면 번호가 자동으로 입력됩니다.'],
+  ['reason','#newCopy textarea,#saveEdit','수정 이유를 남기세요','무엇을 왜 바꿨는지 입력하세요. 저장할 때 원본과 대조하고 수정본을 따로 보관합니다.'],
+  ['backup','#localHistory .backupHelp,#importOpen','다른 기기로 옮기려면','각 기록의 ‘이 이력 백업’으로 보관한 뒤 ‘백업 불러오기’를 사용하세요. 브라우저 데이터를 지우면 이력도 사라집니다.']
+ ]],
+ ['데이터베이스 현황 확인하기','database',[
+  ['status','.dbMetrics','DB 현황 살펴보기','내려받을 수 있는 서열 수와 마지막 반영 시각입니다. 시각은 한국 시간 기준입니다.'],
+  ['status','#criteria .bigStats,#criteria .meter','수집 범위 확인하기','국가 해양수산생물종 목록집을 기준으로 합니다. 대상 목록에 없는 종은 NCBI에 공개됐어도 검색되지 않을 수 있습니다.'],
+  ['status','#stats > div:nth-child(4)','상태별 의미와 학명 목록','ⓘ를 누르면 상태를 설명합니다. ‘목록’에서 해당 종을 확인하세요. 대응 미확인은 서열이 없다는 뜻이 아닙니다.'],
+  ['status','.sheet[aria-labelledby=collectionTitle] > .spread,#mbrisInfo > p:first-of-type','자동 수집 상태 확인하기','NCBI 수집과 MBRIS 학명 대조 결과, API 활용기간을 확인하세요. 실행 성공만으로 새 서열이 추가됐다고 판단할 수 없습니다.'],
+  ['review','#reviewChoices,#sources > summary','검토할 항목과 자료의 출처','검토할 항목은 추가 확인이 필요한 기록입니다. 오류로 확정된 것은 아닙니다. 집계 기준과 출처는 아래에서 확인하세요.']
+ ]]
+]
+
+// Capture only static controls, before data, files and personal history populate the page.
+// IDs in this inert shadow tree never collide with the working document.
+const panels=['lookup','taxaPanel','compare','localHistory','checkPanel']
+const samples=new Map([...panels,'genePicker','revisionSheet','speciesSheet'].map(id=>[id,el(id)?.cloneNode(true)]))
+const nav=document.querySelector('nav.modes').cloneNode(true)
+const brand=document.querySelector('header').cloneNode(true)
+brand.querySelector('#guideOpen')?.remove()
+const previewCSS=document.querySelector('style').textContent+
+ ':host{display:block;--blue:#065dc7;--line:#dfe4ea;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#191d24;letter-spacing:-.018em}' +
+ ':host *{animation:none!important;transition:none!important;pointer-events:none!important} .withKorean .koName{display:inline} '+
+ 'dialog[open],dialog.hub[open],#genePicker[open]{position:relative;inset:auto;margin:0 auto;max-height:none;overflow:visible;background:white}'+
+ '.sheetTop{position:static!important}.demoOptions{display:grid;gap:6px;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:white}'+
+ '.demoOptions div{padding:4px 12px}.demoOptions div:first-child{color:#065dc7;background:#edf5ff;border-radius:8px}'+
+ '#changesTable .item{justify-content:space-between}#report button{font-size:14px}#gList{height:auto;max-height:165px}'
+const sectionOf=scene=>({
+ directory:1,follow:1,detail:1,updates:2,kinds:2,period:2,past:2,compare:2,report:2,
+ history:3,backup:3,check:3,file:3,reason:3,status:4,review:4
+}[scene]??0)
+function renderSample(run,scene){
+ const section=sectionOf(scene)
+ const sheet=scene==='detail'?'speciesSheet':scene==='gene'?'genePicker':['check','file','reason'].includes(scene)?'revisionSheet':''
+ const panelID=panels[section],example=samples.get(sheet||panelID).cloneNode(true)
+ example.hidden=false
+ const frame=document.createElement('div')
+ const $=id=>frame.querySelector('#'+id)
+ const text=(id,value)=>{$(id).textContent=value}
+ const html=(id,value)=>{$(id).innerHTML=value}
+ const miyeok=speciesBook.get('Undaria pinnatifida')
+ if(sheet){
+  example.open=true;frame.append(example)
+ }else{
+  const bar=nav.cloneNode(true),main=document.createElement('main')
+  bar.querySelectorAll('[role=tab]').forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-selected',String(i===section))})
+  main.append(bar,example);frame.append(brand.cloneNode(true),main)
+ }
+ frame.querySelectorAll('[autofocus]').forEach(e=>e.removeAttribute('autofocus'))
+ const ko=['names','red','species','detail','directory','follow'].includes(scene)
+ frame.className=ko?'withKorean':''
+ frame.querySelectorAll('.koSwitch').forEach(b=>b.setAttribute('aria-checked',String(ko)))
+ const heading=(name,kor='')=>esc(name)+(kor?' <span class="koName">'+esc(kor)+'</span>':'')
+ if(sheet==='genePicker'){
+  $('gSearch').value='rbcL'
+  $('gModes').firstElementChild.setAttribute('aria-pressed','true')
+  text('gInfo','유전자명을 검색한 뒤 목록에서 선택합니다.')
+  html('gList','<button>rbcL</button>')
+ }else if(sheet==='speciesSheet'){
+  if(!miyeok)throw Error('Species not available')
+  const t=miyeok,d=t.primary
+  text('speciesGroup',groupLatin(d.group,t.name)+' · 갈조류 · 서열 '+fmt(t.size)+'건')
+  html('speciesTitle',heading(t.name,'미역'))
+  html('speciesActions','<button class="strong">서열 '+fmt(t.size)+'건 보기</button>')
+  html('saveSpecies',starIcon+'관심 종 등록')
+  html('taxaFacts','<dl class="facts"><dt>기준 학명</dt><dd><i>'+esc(t.name)+'</i></dd><dt>속</dt><dd>Undaria · 미역속</dd><dt>NCBI 학명</dt><dd>'+esc(d.base)+'</dd><dt>확인된 이명</dt><dd>'+esc(t.aliases.slice(0,2).join(', ')||'—')+'</dd><dt>분류</dt><dd>'+esc(d.tax.replaceAll('; ',' › '))+'</dd></dl>')
+  html('geneLinks',geneSummary(t))
+  text('eventCount',fmt(t.events.length)+'건')
+  html('changesTable',t.events.slice(0,10).map(e=>'<div class="item"><div><b>'+feedNames[e.k]+'</b><span class="meta">'+esc(e.d)+'</span></div>'+accLink(e.r[0])+'</div>').join('')+(t.events.length>10?'<button class="moreBtn">'+fmt(t.events.length-10)+'건 더 보기</button>':''))
+ }else if(sheet==='revisionSheet'){
+  // Both states are examples; never call the real form, local journal, or file chooser.
+  const verified=ok=>{
+   $('revAcc').value=ok?'PX555716.1':'PX555716.9'
+   $('revAcc').setAttribute('aria-invalid',String(!ok));$('revAcc').classList.toggle('validAcc',ok)
+   $('idResult').dataset.tone=ok?'ok':'bad'
+   text('idResult',ok?'DB 확인 완료 · PX555716.1 · Ulva australis · 985 bp':'이 버전은 현재 DB에 없습니다. 등록된 번호는 PX555716.1입니다.')
+  }
+  verified(scene!=='check')
+  if(scene==='check')run.confirmDemo=()=>verified(true)
+  text('fileResult','파일을 먼저 선택하면 등록번호를 자동으로 입력합니다.')
+  if(scene==='reason'){
+   $('why').value='예시 · 검토한 주석의 표기를 바로잡았습니다.'
+   $('saveEdit').disabled=false
+   text('fileResult','예시 TXT의 등록번호와 버전이 일치합니다.')
+  }
+ }else if(section===0){
+  const filtering=['filter','names','red','species'].includes(scene)
+  const specific=scene==='species',red=specific||scene==='red'
+  $('filters').open=filtering
+  const choices=red?['Rhodophyta · 홍조류',specific?'Pyropia · 돌김속':'전체 속',specific?'Pyropia tenera · 참김':'전체 종']:['전체 분류군','전체 속','전체 종']
+  ;['group','genus','species'].forEach((id,i)=>$(id).replaceChildren(new Option(choices[i])))
+  const field='Undaria pinnatifida[Organism] AND rbcL[Gene Name]'
+  const keyword=({korean:'미역',accession:'PX555716.1',fields:field,downloads:'Sphacelaria rigidula'})[scene]??(filtering||scene==='search'?'':'미역 rbcL')
+  $('q').value=keyword
+  if(scene==='fields'){$('fieldHelp').hidden=false;$('helpControl').setAttribute('aria-expanded','true')}
+  const opts={keyword,tab:'전체',species:specific?'Pyropia tenera':'',group:red?'홍조류':''}
+  const key=JSON.stringify(opts)
+  if(!run.results.has(key)){
+   const match=compile(opts),first=[]
+   let count=0,remote=null,bytes=0
+   for(const r of sequenceRecords){
+    if(!match(r))continue
+    if(keyword==='미역 rbcL')bytes+=recordBytes(r)+(count?1:0)
+    count++
+    if(first.length<4)first.push(r)
+    if(scene==='downloads'&&!remote&&!r[6])remote=r
+   }
+   if(remote&&first[0]!==remote)first[1]=remote
+   run.results.set(key,{first,count,bytes})
+  }
+  const {first,count,bytes}=run.results.get(key),selectedCount=scene==='selected'?Math.min(2,count):0
+  text('total','결과 '+fmt(count)+'건 · 선택 '+selectedCount+'건')
+  text('page',count?'1 / '+fmt(Math.ceil(count/SIZE)):'0 / 0')
+  html('rows',first.map((r,i)=>row(r,i)).join(''))
+  frame.querySelectorAll('#rows input').forEach((item,i)=>item.checked=i<selectedCount)
+  frame.querySelectorAll('[data-group-label]').forEach(item=>{
+   item.textContent=groupLatin(item.dataset.groupLabel,item.dataset.checklist)+(ko?' · '+item.dataset.groupLabel:'')
+  })
+  if(scene==='evidence'){
+   const desc=frame.querySelector('#rows details')
+   desc.open=true
+  }
+  $('bulk').disabled=$('all').disabled=!count
+  $('bulk').classList.toggle('primary',!selectedCount)
+  text('bulk','검색 결과 전체 다운로드 ('+fmt(count)+'건)')
+  $('save').disabled=!selectedCount;$('save').classList.toggle('primary',!!selectedCount)
+  text('save','선택 항목 다운로드 ('+selectedCount+'건)')
+  if(bytes){
+   text('availability','전체 TXT · '+sizeSummary(count,bytes))
+   if(selectedCount){
+    $('all').indeterminate=true;$('chosenSize').hidden=false
+    text('chosenSize','선택 TXT · '+sizeSummary(selectedCount,totalBytes(first.slice(0,selectedCount))))
+   }
+  }
+ }else if(section===1){
+  if(!miyeok)throw Error('Species not available')
+  $('taxaQuery').value='미역'
+  text('taxaCount','종 목록 1종')
+  html('directory','<div class="item"><button class="star" aria-pressed="'+(scene==='follow')+'">'+starIcon+'</button><button class="itemMain"><i>Undaria pinnatifida</i> 미역<span class="meta">Phaeophyceae · 갈조류 · 서열 '+fmt(miyeok.size)+'건</span></button></div>')
+  if(scene==='follow')text('starNum',' 1')
+ }else if(section===2){
+  const past=['past','compare','report'].includes(scene)
+  text('updateStamp',el('updateStamp').textContent)
+  $('showPast').setAttribute('aria-pressed',String(past));$('showNew').setAttribute('aria-pressed',String(!past))
+  $('recentPanel').hidden=past;$('pastPanel').hidden=!past
+  if(past&&scene!=='past'){
+   text('fileName','예시 · 미역_rbcL.txt')
+   text('scope','미역 rbcL · 이전에 받은 전체 결과 20건')
+   $('diff').disabled=false
+   if(scene==='report')html('report','<p>예시 · 신규 2건 · 변경 1건 · 동일 19건</p><nav><button>새로 추가된 서열만 받기 (2건)</button><button>변경된 서열 받기 (1건)</button><button>현재 조건의 최신 전체 받기 (22건)</button></nav>')
+  }else if(!past){
+   $('period').value='30'
+   const list=feedIndex?feedRows({keyword:'',tab:'전체',feed:'new',span:'30'}):[]
+   text('feedInfo','선택한 기간에 NCBI에서 처음 공개된 서열입니다.')
+   text('feedCount','검색 결과 '+fmt(list.length)+'건')
+   text('feedAll','전체 다운로드 ('+fmt(list.length)+'건)')
+   $('feedAll').disabled=!list.length;$('feedAll').classList.toggle('strong',!!list.length)
+   html('feedList',list.slice(0,3).map(({r,d})=>'<div><div class="eventDates"><small>신규 공개</small><time>'+esc(d)+'</time></div><label><input type="checkbox">'+esc(details(r).name)+'</label>'+accLink(r[0])+'</div>').join(''))
+   if(scene==='kinds')$('feedKind').parentElement.insertAdjacentHTML('afterend','<div class="demoOptions">'+Array.from($('feedKind').options,o=>'<div>'+esc(o.text)+'</div>').join('')+'</div>')
+  }
+ }else if(section===3){
+  frame.querySelector('.backupHelp').open=scene==='backup'
+  if(scene==='backup')html('historyList','<div class="editRow"><b>예시 · PX555716.1</b><div><button>원본 TXT</button><button>수정본 TXT</button><button>이 이력 백업</button></div></div>')
+ }else{
+  for(const id of ['criteria','mbrisInfo','summary','integrity']){
+   const fresh=el(id)
+   if(fresh)$(id).replaceWith(fresh.cloneNode(true))
+  }
+  text('dbTitle','데이터베이스 현황')
+  frame.querySelector('.dbMetrics time').textContent=db.success
+  if(!$('collectionJobs').childElementCount)html('collectionJobs',quietText('NCBI 서열 수집과 MBRIS 표본 대조의 최근 실행 결과가 표시됩니다.'))
+  const counts=statusGroups()||[]
+  html('reviewChoices',counts.map(([name,list])=>'<button class="auditBtn"><span>'+esc(name)+'</span><b>'+fmt(list.length)+'종</b>›</button>').join(''))
+ }
+ run.frame.style.paddingTop=sheet?'72px':'0'
+ run.frame.replaceChildren(frame)
+ if($('q'))$('q').style.height=Math.max(56,$('q').scrollHeight+2)+'px'
+}
+
+// All tutorial state, listeners and timers live for one opening of the dialog.
+const paths={
+ play:'M7 4l12 8-12 8z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',
+ filter:'M3 6h4m4 0h10M7 4h4v4H7zM3 17h10m4 0h4m-8-2h4v4h-4z',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ star:'M12 2l3 6.7 7 .7-5.2 5 1.4 7-6.2-3.7-6.2 3.7 1.4-7-5.2-5 7-.7z',
+ refresh:'M20 9a8.4 8.4 0 1 0-.5 7M20 4v5h-5',
+ compare:'M3 7h17l-4-4M21 17H4l4 4',edit:'M4 16 17 3l4 4-13 13-5 1 1-5zm10-10 4 4',
+ database:'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+ arrow:'M9 5l7 7-7 7',close:'M6 6l12 12M6 18 18 6',done:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6'
+}
+const icon=(name,size=21)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" stroke="currentColor" stroke-width="1.85" fill="'+(name==='play'?'currentColor':'none')+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+const choices=chapters.map(([name,key,steps],i)=>'<button class="menuChoice'+(i?'':' firstChoice')+'" data-chapter="'+i+'">'+icon(key)+
+ (i?'<span>'+name+'</span><span class="count">'+steps.length+'단계</span>':
+ '<span><b>처음 사용하시나요?</b><span>미역 검색부터 다운로드까지 · '+steps.length+'단계</span></span><span class="count">빠른 시작</span>')+icon('arrow',15)+'</button>').join('')
+const launch=el('guideOpen')
+launch.addEventListener('click',()=>{
+ if(el('walk'))return
+ const dialog=document.createElement('dialog'), events=new AbortController()
+ const saved=[scrollX,scrollY],reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let closed=false,observer,chapter=0,index=0,steps=[],stage='',busy=false,drag=false,origin,sceneName
+ let raf,timeout,exampleTimer,resizeTimer,shownStep=false
+ const stopMotion=()=>{
+  clearTimeout(timeout);clearTimeout(exampleTimer);clearTimeout(resizeTimer);cancelAnimationFrame(raf)
+ }
+ function end(){
+  if(closed)return
+  closed=true;stopMotion();events.abort();observer?.disconnect()
+  if(dialog.open)dialog.close()
+  dialog.remove()
+  if(!document.querySelector('dialog[open]'))launch.focus({preventScroll:true})
+  window.scrollTo({left:saved[0],top:saved[1],behavior:'instant'})
+ }
+ const protect=fn=>(...args)=>{if(!closed)try{fn(...args)}catch{end()}}
+ const on=(node,type,fn,capture=false)=>node?.addEventListener(type,protect(fn),{capture,signal:events.signal})
+ protect(()=>{
+  dialog.id='walk';dialog.setAttribute('aria-label','이용 가이드')
+  dialog.innerHTML='<div class="walkPage" hidden><div inert aria-hidden="true"></div></div><div class="veil"></div><div class="spot"></div>'+
+   '<div class="walkMenu"><div class="glass menuCard" role="group" aria-labelledby="walkHeading" tabindex="-1"></div></div>'+
+   '<div class="glass tip" tabindex="-1" role="group" aria-labelledby="walkTitle" aria-describedby="walkText" hidden>'+
+    '<div class="tipHead"><span></span><span></span></div><div class="track"><div></div></div>'+
+    '<h3 id="walkTitle"></h3><p class="tipText" id="walkText"></p>'+
+    '<div class="walkControls"><button data-do="prev">이전 단계</button><button data-do="menu">목차로</button><button data-do="next"></button></div>'+
+    '<p class="tapHint">화면 어디든 누르면 다음 단계로 이동합니다.</p></div>'+
+   '<button class="walkExit" data-do="exit">'+icon('close',16)+'가이드 닫기</button>'
+  const find=s=>dialog.querySelector(s)
+  const view=find('.walkPage'),host=view.firstElementChild,root=host.attachShadow({mode:'open'})
+  const style=document.createElement('style'),frame=document.createElement('div')
+  style.textContent=previewCSS;root.append(style,frame)
+  const run={frame,results:new Map()}
+  const menu=find('.menuCard'),tip=find('.tip'),spot=find('.spot'),veil=find('.veil'),exit=find('.walkExit')
+  const prev=find('[data-do=prev]'),next=find('[data-do=next]')
+  function showCard(mode){
+   stopMotion();stage=mode;busy=false;sceneName=null
+   view.hidden=tip.hidden=true;spot.classList.remove('on');tip.classList.remove('on')
+   veil.classList.add('on')
+   menu.hidden=false;menu.inert=false;menu.className='glass menuCard'
+   if(mode==='done'){
+    menu.classList.add('done')
+    menu.innerHTML=icon('done',44)+'<h2 id="walkHeading">'+chapters[chapter][0]+' 안내를 마쳤습니다</h2><p class="menuLead">다른 기능을 살펴보거나 원래 화면으로 돌아가세요.</p><button data-do="menu">목차로 돌아가기</button><button data-do="exit">가이드 마치기</button>'
+   }else{
+    menu.innerHTML='<h2 id="walkHeading">무엇이 궁금하신가요?</h2><p class="menuLead">예시 화면으로 안내합니다. 현재 검색과 선택은 그대로 유지됩니다.</p>'+choices
+    if(mode==='loading')menu.querySelector('p').textContent='예시를 준비하고 있습니다. 잠시만 기다려 주세요.'
+   }
+   menu.scrollTop=0;menu.focus({preventScroll:true})
+   void menu.offsetWidth;menu.classList.add('on')
+  }
+  function start(i){
+   chapter=i;steps=chapters[i][2];shownStep=false
+   stopMotion()
+   const limit=performance.now()+10000
+   if(!ready)showCard('loading')
+   function waitForData(){
+    if(ready)return move(0)
+    if(!loadingIndex||performance.now()>limit)return end()
+    timeout=setTimeout(protect(waitForData),120)
+   }
+   waitForData()
+  }
+  const rectFor=selector=>{
+   const boxes=Array.from(root.querySelectorAll(selector)).filter(n=>{
+    if(n.closest('[hidden],details:not([open]) > :not(summary)'))return false
+    if(n.checkVisibility)return n.checkVisibility({visibilityProperty:true,opacityProperty:true})
+    const css=getComputedStyle(n)
+    return css.visibility==='visible'&&Number(css.opacity)>0
+   })
+    .map(n=>n.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&Number.isFinite(r.left+r.top+r.width+r.height))
+   if(!boxes.length)return null
+   const left=Math.min(...boxes.map(r=>r.left)),top=Math.min(...boxes.map(r=>r.top))
+   return {left,top,width:Math.max(...boxes.map(r=>r.right))-left,height:Math.max(...boxes.map(r=>r.bottom))-top}
+  }
+  // Scroll the inert preview only. Reserve space for both the close button and the explanation.
+  function place(selector,resize){
+   const W=dialog.clientWidth,H=dialog.clientHeight,safe=exit.getBoundingClientRect().bottom+14
+   const room=H-safe-14,gap=16,pad=8
+   if(room<145||W<190)return false
+   host.style.paddingTop='0'
+   frame.style.zoom='1'
+   let r=rectFor(selector)
+   if(!r)return false
+   const maxTarget=Math.max(56,room-gap-18-Math.min(tip.offsetHeight,room*.78))
+   if(r.height>maxTarget){
+    frame.style.zoom=String(Math.max(.41,maxTarget/r.height))
+    r=rectFor(selector)
+    if(!r)return false
+   }
+   const inset=Math.max(0,Math.ceil(safe+pad-r.top-view.scrollTop))
+   if(inset){
+    host.style.paddingTop=inset+'px'
+    r=rectFor(selector)
+    if(!r)return false
+   }
+   const h=Math.ceil(r.height+2*pad)
+   if(room-h-gap<65)return false
+   tip.style.maxHeight=Math.floor(room-h-gap)+'px'
+   const th=tip.offsetHeight,absolute=r.top+view.scrollTop-pad
+   const above=r.top-pad-safe>=th+gap&&r.top-pad+h<=H-14
+   const below=r.top-pad>=safe-1&&r.top-pad+h+th+gap<=H-14
+   const y=above||below?r.top-pad:safe+Math.max(0,(room-h-gap-th)*.34)
+   const dest=Math.max(0,Math.round(absolute-y)),from=view.scrollTop
+   const elapsed=performance.now(),smooth=!resize&&!reduce.matches&&Math.abs(from-dest)>3
+   function reveal(){
+    view.scrollTop=dest
+    const b=rectFor(selector)
+    if(!b)return move(index+1)
+    const x=Math.max(4,b.left-pad),width=Math.min(W-4,b.left+b.width+pad)-x
+    const top=b.top-pad,bottom=top+h,under=bottom+gap+th<=H-10
+    if(width<8||top<safe-2||bottom>H-8||(!under&&top-th-gap<safe-2))return move(index+1)
+    Object.assign(spot.style,{width:width+'px',height:h+'px',borderRadius:Math.min(24,Math.round(h*.36))+'px',
+      transform:'translate3d('+x+'px,'+top+'px,0)'})
+    const tx=Math.max(12,Math.min(W-tip.offsetWidth-12,x+(width-tip.offsetWidth)/2))
+    tip.style.left=Math.round(tx)+'px';tip.style.top=Math.round(under?bottom+gap:top-gap-th)+'px'
+    if(!spot.classList.contains('on')){
+     spot.style.transition='none';tip.style.transition='none'
+     void spot.offsetWidth;void tip.offsetWidth
+     spot.style.transition='';tip.style.transition=''
+    }
+    veil.classList.remove('on');spot.classList.add('on');tip.classList.add('on')
+    if(!resize){tip.scrollTop=0;tip.focus({preventScroll:true})}
+    if(run.confirmDemo)exampleTimer=setTimeout(protect(run.confirmDemo),2100)
+    shownStep=true;busy=false
+   }
+   if(!smooth){reveal();return true}
+   spot.classList.remove('on');veil.classList.add('on')
+   view.scrollTo({top:dest,behavior:'smooth'})
+   function check(){
+    if(Math.abs(view.scrollTop-dest)<1||performance.now()-elapsed>550)return reveal()
+    raf=requestAnimationFrame(protect(check))
+   }
+   raf=requestAnimationFrame(protect(check))
+   return true
+  }
+  function move(i,dir=1,resize=false){
+   stopMotion()
+   if(i<0)return showCard('menu')
+   if(i>=steps.length)return shownStep?showCard('done'):end()
+   const [scene,selector,title,body]=steps[i]
+   stage='step';index=i;busy=true
+   menu.inert=true;menu.classList.remove('on');menu.hidden=true;tip.hidden=false;view.hidden=false
+   if(!resize)tip.classList.remove('on')
+   view.scrollTo({top:view.scrollTop,behavior:'instant'})
+   if(sceneName!==scene){
+    run.confirmDemo=null
+    try{
+     renderSample(run,scene);sceneName=scene
+    }catch{sceneName=null;return move(i+dir,dir)}
+   }
+   find('.tipHead span').textContent=chapters[chapter][0]+' · 예시'
+   find('.tipHead span:last-child').textContent=(i+1)+' / '+steps.length
+   find('.track div').style.transform='scaleX('+((i+1)/steps.length)+')'
+   find('h3').textContent=title;find('.tipText').textContent=body
+   prev.disabled=!i;next.innerHTML=(i===steps.length-1?'완료':'다음')+icon('arrow',14)
+   tip.style.maxHeight='none'
+   if(!place(selector,resize))return move(i+dir,dir)
+  }
+  function resize(){
+   if(stage!=='step')return
+   stopMotion()
+   resizeTimer=setTimeout(protect(()=>move(index,1,true)),45)
+  }
+  const navigate=dir=>{
+   if(stage==='step'&&(dir<0?index>0:!busy))move(index+dir,dir)
+  }
+  on(dialog,'pointerdown',e=>{origin=[e.clientX,e.clientY];drag=!e.isPrimary})
+  on(dialog,'pointermove',e=>{if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>9)drag=true})
+  on(dialog,'pointercancel',()=>{drag=true;origin=null})
+  on(dialog,'click',e=>{
+   e.preventDefault();e.stopPropagation();origin=null
+   const button=e.target.closest('button'),action=button?.dataset.do
+   if(action==='exit')return end()
+   if(drag&&e.detail)return
+   if(action==='prev')return navigate(-1)
+   if(action==='menu')return showCard('menu')
+   if(button?.hasAttribute('data-chapter'))return start(Number(button.dataset.chapter))
+   if((!button||action==='next')&&e.detail<2)navigate(1)
+  })
+  on(window,'keydown',e=>{
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return end()}
+   if(stage!=='step'||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'||(e.key==='Enter'&&!e.target.closest?.('button'))){
+    e.preventDefault();e.stopPropagation()
+    if(!e.repeat)navigate(e.key==='ArrowLeft'?-1:1)
+   }
+  },true)
+  on(dialog,'cancel',e=>{e.preventDefault();end()})
+  on(dialog,'close',end);on(window,'pagehide',end)
+  on(window,'resize',resize);on(window.visualViewport,'resize',resize);on(reduce,'change',resize)
+  document.body.append(dialog);dialog.showModal();void dialog.offsetWidth;showCard('menu')
+  observer=new MutationObserver(()=>{if(!dialog.open||!dialog.isConnected||document.querySelector('dialog[open]:not(#walk)'))end()})
+  observer.observe(document.body,{childList:true,subtree:true,attributeFilter:['open']})
+ })()
+})
+
+}catch{el('guideOpen').hidden=true}
 init()
 </script>
 <script>
