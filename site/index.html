@@ -633,7 +633,7 @@ body:has(#walk[open]) #guideOpen{visibility:hidden}
   <div class="sheet" role="region" aria-labelledby="collectionTitle">
    <div class="spread"><h2 id="collectionTitle">자동 수집 상태</h2><button class="quiet" id="checkAgain">다시 확인</button></div>
    <div id="collectionJobs" aria-live="polite"></div>
-   <p class="muted">수집 작업이 성공해도 새 서열이 없을 수 있습니다. 실제 변경 내역은 업데이트 탭에서 확인하세요.</p>
+   <p class="muted">매일 한국시간 04:23에 MBRIS 표본 대조, 04:38에 NCBI 서열 수집이 예정되어 있습니다. 실제 시작은 늦어질 수 있습니다. 새 서열은 업데이트 탭에서 확인하세요.</p>
 <div id="mbrisInfo" role="group" aria-labelledby="mbrisLabel">
 <div><strong id="mbrisLabel">MBRIS 해양생물종 API</strong><span id="mbrisProgress"></span></div>
 <p>활용기간 <time id="mbrisStart">2026-12-15</time> ~ <time id="mbrisEnd">2028-12-15</time> (한국시간)</p>
@@ -3618,7 +3618,7 @@ async function checkRuns(force=false){
     const failures=runs.filter(r=>['failure','timed_out','startup_failure','action_required'].includes(r.conclusion))
     const previous=failures.filter(r=>r.id!==last.id)
     const log=r=>publicLink(actionsRoot+'runs/'+r.id,localStamp(r.created_at))
-    const overdue=Date.now()-Date.parse(last.created_at)>(workflow==='update.yml'?6:48)*3600000
+    const overdue=Date.now()-Date.parse(last.created_at)>48*3600000
     return '<div class="auditLine"><div class="spread"><b>'+label+'</b><span class="'+(last.conclusion==='success'&&!overdue?'ok':'warn')+'">'+(last.event==='schedule'?'예약':'수동')+' 실행 '+(labels[last.conclusion||last.status]||'확인 필요')+(overdue?' · 최근 실행 확인 필요':'')+'</span></div><div class="meta">시작 '+log(last)+' · 최근 '+runs.length+'회 중 실패 '+failures.length+'회</div>'+
      (previous.length?'<details><summary>이전 실패 기록</summary>'+previous.map(r=>'<div>'+log(r)+'</div>').join('')+'</details>':'')+'</div>'
    }catch{return '<div class="auditLine spread"><b>'+label+'</b><span class="warn">조회 불가 · '+publicLink(actionsRoot+path,'실행 기록 확인')+'</span></div>'}
@@ -4048,7 +4048,7 @@ const chapters=[
   ['status','.dbMetrics','DB 현황 살펴보기','내려받을 수 있는 서열 수와 마지막 반영 시각입니다. 시각은 한국 시간 기준입니다.'],
   ['status','#criteria .bigStats,#criteria .meter','수집 범위 확인하기','국가 해양수산생물종 목록집을 기준으로 합니다. 대상 목록에 없는 종은 NCBI에 공개됐어도 검색되지 않을 수 있습니다.'],
   ['status','#stats > div:nth-child(4)','상태별 의미와 학명 목록','ⓘ를 누르면 상태를 설명합니다. ‘목록’에서 해당 종을 확인하세요. 대응 미확인은 서열이 없다는 뜻이 아닙니다.'],
-  ['status','.sheet[aria-labelledby=collectionTitle] > .spread,#mbrisInfo > p:first-of-type','자동 수집 상태 확인하기','NCBI 수집과 MBRIS 학명 대조 결과, API 활용기간을 확인하세요. 실행 성공만으로 새 서열이 추가됐다고 판단할 수 없습니다.'],
+  ['status','.sheet[aria-labelledby=collectionTitle] > .spread,#mbrisInfo > p:first-of-type','자동 수집 상태 확인하기','예약 시각과 실제 실행 결과, MBRIS API 활용기간을 확인하세요. 수집에 성공해도 새 서열이 없을 수 있습니다.'],
   ['review','#reviewChoices,#sources > summary','검토할 항목과 자료의 출처','검토할 항목은 추가 확인이 필요한 기록입니다. 오류로 확정된 것은 아닙니다. 집계 기준과 출처는 아래에서 확인하세요.']
  ]]
 ]
