@@ -129,6 +129,21 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 #periodBar input{box-sizing:border-box;max-width:100%}
 #feedKind{white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:640px){#feedList>div{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#feedList .eventDates{grid-area:1/1}#feedList a{max-width:47vw;overflow-wrap:anywhere}#compare #feedTitle{font-size:19px}}
+#mbrisInfo{margin:14px 0 4px;padding:14px 16px;background:#f5f7fa;border-radius:12px;font-size:14px;color:#35465d}
+#mbrisInfo>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+#mbrisInfo strong{color:#192d45;font-size:15px}
+#mbrisInfo p{margin:6px 0 0}
+#mbrisInfo a{line-height:1.4;min-height:0;color:var(--blue)}
+#mbrisProgress{font-size:13px;color:#175d55;font-weight:600}
+#mbrisInfo[data-due] #mbrisProgress{color:#964304}
+#mbrisInfo time{white-space:nowrap;font-variant-numeric:tabular-nums}
+#mbrisNote{color:#546479;font-size:13px}
+#mbrisAlert{width:min(92vw,420px);max-width:none;box-shadow:0 20px 76px #10264b33;word-break:keep-all}
+#mbrisAlert::backdrop{background:#182c4859}
+#mbrisAlert h2{font-size:21px;margin:8px 0;line-height:1.35}
+#mbrisAlert p{color:#435166;margin:10px 0;font-size:15px}
+#mbrisAlert strong{color:#92430b;font-size:14px}
+#mbrisAlert button{margin-top:10px;background:var(--blue);color:white;width:100%}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><span id="brief"></span></div></header><main><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button></nav><section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><p id="guide">공백·쉼표·줄바꿈으로 구분한 모든 단어를 순서와 관계없이 한 기록에서 찾습니다.</p><div id="searchIssue" role="alert"></div>
 <details id="fieldHelp"><summary>검색 방법 · 필드 검색식</summary>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
@@ -142,6 +157,12 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 <div class="meter"><progress id="meter" aria-label="전체 대상종 중 일치 비율" max="940"></progress><b id="percent"></b></div>
 <div id="stats"></div>
 <p class="pilotLine">공개 등록 기록 · 전 세계 채집 · 기관 유전체·부분 서열·주석이 없는 기록도 포함합니다.</p>
+<div id="mbrisInfo" role="group" aria-labelledby="mbrisLabel">
+<div><strong id="mbrisLabel">MBRIS 해양생물종 API</strong><span id="mbrisProgress"></span></div>
+<p>활용기간 <time id="mbrisStart">2026-12-15</time> ~ <time id="mbrisEnd">2028-12-15</time> (한국시간)</p>
+<p id="mbrisNote" role="status">최근 학명 조회 결과를 확인하고 있습니다.</p>
+<p><a href="https://www.data.go.kr/data/15094770/openapi.do" target="_blank" rel="noopener noreferrer">국립해양생물자원관 종 정보</a>로 세 분류군의 학명을 한 종씩 대조합니다. 수집 대상 940종은 그대로 유지합니다.</p>
+</div>
 <details id="sources"><summary>집계 기준 및 출처</summary>
 <p id="summary"></p><p id="pilotStats"></p><p id="scopeTime"></p>
 <p>2025 국가 해양수산생물 종목록집의 해양기록종 B열(소관리) 기준으로 홍조류 581종, 녹조류 149종, 갈조류 210종입니다. AC열 학명과 NCBI 학명·분류 ID를 대조합니다.</p>
@@ -180,6 +201,15 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 <div id="gModes" role="group" aria-label="유전자 표기 구분"><button data-kind="name">유전자명</button><button data-kind="code">식별자·ORF</button><button data-kind="status">주석 상태</button></div>
 <p id="gInfo"></p><div class="gHead"><button id="gAll">전체 유전자</button><span id="gCount" role="status"></span></div>
 <div id="gList" role="group" aria-label="선택할 유전자"></div></dialog><dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script><script src="recent.js"></script>
+<dialog id="mbrisAlert" aria-labelledby="mbrisHeading" aria-describedby="mbrisPeriod mbrisHelp">
+<form method="dialog">
+<strong>MBRIS 해양생물종 API</strong>
+<h2 id="mbrisHeading"></h2>
+<p id="mbrisPeriod"></p>
+<p id="mbrisHelp">운영자는 공공데이터포털에서 활용기간을 확인하고 연장해 주세요. 기존 서열은 계속 검색하고 내려받을 수 있습니다.</p>
+<button type="submit" autofocus>확인</button>
+</form>
+</dialog>
 <dialog id="statusDialog" aria-labelledby="statusHeading" aria-describedby="statusTally" closedby="closerequest">
 <div class="stBar"><div><h2 id="statusHeading"></h2><small id="statusTally" role="status"></small></div><button id="statusClose" type="button" autofocus>닫기</button></div>
 <input id="statusFilter" type="search" placeholder="목록 안에서 학명 검색" aria-label="목록 안에서 학명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
@@ -1510,4 +1540,70 @@ el('showNew').onclick=()=>sectionPast(false)
 el('showPast').onclick=()=>sectionPast(true)
 el('past').value=''
 init()
+</script>
+<script>
+// The public snapshot contains dates and a count only. Never call the keyed API from the browser.
+;(()=>{
+ const byId=id=>document.getElementById(id)
+ const dialog=byId('mbrisAlert'), cacheKey='seaweed.mbris.v1'
+ const day=86400000, url='https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/refs/heads/main/mbris.json'
+ const direct='https://api.github.com/repos/JackPerMinute/seaweed-dna/contents/mbris.json?ref=main'
+ let state={start:'2026-12-15',end:'2028-12-15',checked:'2026-12-15',matched:3}
+ let shown='', busy=false, lastDay='', lastCheck=0
+ const daysLeft=()=>Math.round((Date.parse(state.end)-Date.parse(koreaDay()))/day)
+ function accept(data){
+  if(!data||![data.start,data.end,data.checked].every(isoDay)||data.start>data.end||
+     data.start>data.checked||data.end<state.end||data.checked<state.checked||
+     !Number.isInteger(data.matched)||data.matched<1||data.matched>3)return false
+  state={start:data.start,end:data.end,checked:data.checked,matched:data.matched}
+  return true
+ }
+ try{accept(JSON.parse(localStorage.getItem(cacheKey)))}catch{}
+ function renderStatus(live){
+  const {start,end,checked,matched}=state, left=daysLeft(), due=left<=30
+  lastDay=koreaDay()
+  const age=(Date.parse(lastDay)-Date.parse(checked))/day
+  const label=left<0?'등록 기간 경과':left===0?'오늘 만료':'만료까지 '+left+'일'
+  byId('mbrisStart').textContent=start
+  byId('mbrisEnd').textContent=end
+  byId('mbrisInfo').toggleAttribute('data-due',due)
+  byId('mbrisProgress').textContent=label
+  byId('mbrisNote').textContent='최근 점검 '+checked+' · 표본 학명 3종 중 '+matched+'종 일치'+
+    (!live?' · 최신 정보를 받지 못해 저장된 값을 표시합니다.':age>1?' · 최근 점검이 지연되고 있습니다.':'')
+  if(!due){if(dialog.open)dialog.close();shown='';return}
+  const token=end+'/'+lastDay
+  byId('mbrisHeading').textContent=left<0?'등록된 활용기간이 지났습니다':left===0?'오늘 활용기간이 끝납니다':'활용기간이 '+left+'일 남았습니다'
+  byId('mbrisPeriod').textContent=(live?'활용기간 ':'마지막으로 확인한 활용기간 ')+start+' ~ '+end+' (한국시간)'
+  if(!dialog.open&&shown!==token&&typeof dialog.showModal==='function'){
+   dialog.showModal()
+   shown=token
+  }
+ }
+ async function readStatus(endpoint){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),4000)
+  try{
+   const res=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+     signal:controller.signal,headers:endpoint===direct?{Accept:'application/vnd.github.raw+json'}:{}})
+   return res.ok&&accept(await res.json())
+  }catch{return false}finally{clearTimeout(timer)}
+ }
+ async function refresh(){
+  if(busy)return
+  busy=true
+  try{
+   let live=await readStatus(url)
+   // Recheck against main before a warning, since the CDN can still hold the old period.
+   if(!live||daysLeft()<=30)live=(await readStatus(direct))||live
+   if(live)try{localStorage.setItem(cacheKey,JSON.stringify(state))}catch{}
+   renderStatus(live)
+  }finally{busy=false;lastCheck=Date.now()}
+ }
+ function revisit(){
+  if(!document.hidden&&(koreaDay()!==lastDay||Date.now()-lastCheck>=60000))refresh()
+ }
+ document.addEventListener('visibilitychange',revisit)
+ window.addEventListener('pageshow',e=>{if(e.persisted){shown='';refresh()}})
+ setInterval(()=>{if(dialog.open||lastDay!==koreaDay())revisit()},30000)
+ refresh()
+})()
 </script></html>
