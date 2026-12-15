@@ -371,6 +371,50 @@ article .taxonLink .koName{color:#465a70}
 .hub .auditBtn>svg{justify-self:end;color:var(--blue)}
 .hub .auditBtn:disabled>svg{visibility:hidden}
 .hub .auditBtn[aria-expanded=true]>svg{transform:rotate(90deg)}
+/* Make the copy workflow discoverable without adding a second navigation row. */
+.modes{grid-template-columns:repeat(5,minmax(0,1fr));max-width:880px}
+.modes button{min-width:0}
+#localHistory .toolRow{margin:16px 0}
+#localHistory .storageNote{margin:9px 0 5px;font-size:14px;color:#415570;line-height:1.65}
+#localHistory .backupHelp summary{width:fit-content;padding:6px 0;font-size:13px}
+#localHistory .backupHelp p{margin-top:0;max-width:48em}
+#localHistory .editRow .newTag{font-weight:600}
+#newCopy .accGroup{margin-top:12px}
+#newCopy .accGroup label{margin-top:0}
+#newCopy input,#newCopy textarea{color:#17283f;background:#fff;border-color:#c8d2de}
+#newCopy .idControls{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px}
+#newCopy .idControls input{width:100%;font-size:16px;font-weight:450}
+#newCopy .idControls button{white-space:nowrap}
+#newCopy .muted{font-size:13px;line-height:1.55}
+#newCopy :is(input,textarea):focus-visible{outline:3px solid #007aff2e;outline-offset:1px;border-color:var(--blue)}
+#newCopy input[aria-invalid=true]{border-color:#cb3026;box-shadow:0 0 0 1px #cb3026;outline-color:#cb302629}
+#newCopy input.validAcc{border-color:#21845a;box-shadow:0 0 0 1px #21845a}
+#newCopy .feedback{display:flex;gap:7px;align-items:baseline;color:#506078;font-size:13px;margin:8px 0 0;line-height:1.55}
+#newCopy .feedback:empty{display:none}
+#newCopy .feedback[data-tone=bad]{color:#b52b22;font-weight:550}
+#newCopy .feedback[data-tone=ok]{color:#096840}
+#newCopy .feedback[data-tone=bad]::before,#newCopy .feedback[data-tone=ok]::before{content:"!";display:inline-grid;place-content:center;
+ flex:none;font-weight:700;border:1.4px solid currentColor;border-radius:50%;width:14px;height:14px;font-size:11px}
+#newCopy .feedback[data-tone=ok]::before{content:"✓"}
+#newCopy #saveEdit:disabled{color:#66778b;background:#e7ecf3}
+#newCopy #saveEdit{min-height:46px}
+#newCopy #editStatus{scroll-margin-block:12px}
+#newCopy input[type=file]{padding:6px}
+#newCopy textarea{resize:vertical;min-height:74px}
+#newCopy .formIntro{margin:0 0 18px;line-height:1.55;color:#42556d;font-size:14px}
+#newCopy .fileHelp{margin-top:8px}
+#newCopy .fileHelp summary{padding:5px 0;font-size:13px}
+#newCopy .fileHelp p{margin:5px 0}
+@media(max-width:600px){
+ #newCopy #saveEdit{width:100%}
+ #newCopy .idControls{gap:8px}
+ .modes button{font-size:clamp(12px,3.65vw,15px);letter-spacing:-.035em}
+ #newCopy .formIntro{font-size:13px}
+ .modes #watchDot{width:6px;height:6px;top:5px;margin-left:0}
+}
+@media(min-width:901px){.fields{grid-template-columns:1fr 1fr 1.27fr .84fr}}
+#active{word-break:keep-all}
+.hub #taxaGroup{max-width:100%}
 </style><header><div><h1><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 13Q10 3 17 13T31 13M3 19Q10 9 17 19T31 19M3 25Q10 15 17 25T31 25"/></svg>국내 해조류 서열 탐색기</h1><div class="siteStatus"><span id="brief"></span><button id="scopeControl" aria-expanded="false" aria-controls="criteria" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>수집 범위 현황<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></header><main>
 <div id="criteria" role="region" aria-labelledby="scopeTitle" hidden>
 <div class="overview">
@@ -406,16 +450,16 @@ article .taxonLink .koName{color:#465a70}
  </details>
 </div>
 <p><a href="https://www.mbris.kr/species/stats/species-files" target="_blank" rel="noopener noreferrer">2026 국가 해양수산생물종 목록집</a>의 해양식물 편에서 홍조류 590종, 녹조류 150종, 갈조류 210종을 선정했습니다. 기준 학명과 검증된 이명을 NCBI 학명·분류 ID와 대조합니다. 서열과 FASTA 헤더는 NCBI 원문을 유지합니다.</p>
-<p>국명은 2026년판 해양식물 본문 885종과 같은 책의 국외반출승인대상종 목록 2종에서 확인했습니다. 기준 학명에 대응하는 국명만 표시하며, 나머지 63종은 학명만 표시합니다. 국명 표시 설정은 이 브라우저에 저장됩니다.</p>
+<p>국명은 2026년판 해양식물 본문 885종과 같은 책의 국외반출승인대상종 목록 2종에서 확인했습니다. 기준 학명에 대응하는 국명만 표시하며, 나머지 63종은 학명만 표시합니다. 속은 337개 중 271개의 국명을 확인했습니다. 표시 설정은 이 브라우저에 저장됩니다.</p>
 <p>공개 NCBI Nucleotide의 전체 등록 기록을 대상으로 합니다. 채집국, 길이, 유전자 제한이 없습니다. 분류 ID 또는 NCBI 계통상 소속 종이 확인되는 하위 분류군을 포함합니다. 이름이 모호한 자료는 자동으로 연결하지 않습니다.</p>
 <p>유전자 검색은 확인한 주석을 기준으로 하며, 원본의 일부만 자르지 않고 등록된 서열 전체를 받습니다. CDS의 구간과 방향은 세부 정보에서 확인할 수 있습니다. COI는 cox1 등 표기가 다른 주석도 검색합니다.</p>
 <p>‘연결 없음’은 종 ID로 NCBI ELink에서 연결을 찾지 못한 경우입니다. 이명은 NCBI Taxonomy, WoRMS 또는 AlgaeBase의 분류 근거로 연결합니다. 출처마다 인정명이 다를 때는 원문 표기를 보존합니다. ‘NCBI 대응 미확인’은 이름 근거가 있지만 NCBI 기록과 연결하지 못한 대상입니다. ‘개별 검토’에는 동명이명, 분류 계급 차이, 철자 차이 등이 포함됩니다. 두 항목은 0건으로 산정하지 않으며 목록 대상 950종에 포함됩니다. 프로젝트는 정확한 대표 등록번호를 검색하면 구성 서열로 연결합니다. ‘바로 받기’는 사이트에 준비된 원본입니다. 다른 서열은 NCBI에서 직접 받아 등록번호와 길이를 검사합니다. 1 GB가 넘으면 종별로 묶어 독립된 FASTA 파일로 나눕니다. 큰 기록은 NCBI 응답과 기기 메모리에 따라 다운로드가 제한될 수 있습니다. SRA 원시 데이터와 비공개 기록은 포함하지 않습니다.</p>
-</details></div></div><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">검증 현황</button></nav>
+</details></div></div><nav class="modes" aria-label="작업 선택" role="tablist"><button id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개"></span></button><button id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">서열 수정</button><button id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">검증 현황</button></nav>
 <div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
  <div class="switches"><button id="browseAll" aria-pressed="true">전체 종</button><button id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
  <div class="sheet">
-  <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명 또는 이명으로 종 찾기" placeholder="학명 또는 이명으로 종 찾기" spellcheck="false">
-  <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option>홍조류</option><option>녹조류</option><option>갈조류</option><option>연결 없음·미확인·검토</option></select></div>
+  <div class="toolRow"><input type="search" id="taxaQuery" aria-label="학명·국명·이명으로 종 찾기" placeholder="학명·국명·이명으로 종 찾기" spellcheck="false">
+  <select id="taxaGroup" aria-label="종 정보 분류군"><option value="">전체 분류군</option><option value="홍조류">홍조류</option><option value="녹조류">녹조류</option><option value="갈조류">갈조류</option><option value="연결 없음·미확인·검토">연결 없음·미확인·검토</option></select></div>
   <div class="spread"><h2 id="taxaCount" aria-live="polite"></h2><div class="nameTools"><span class="muted" id="starHint">별표를 눌러 관심 종에 추가하세요.</span><button type="button" class="koSwitch" id="koList" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button></div></div>
   <p class="muted" id="taxaNote"></p>
   <div id="directory"></div><button hidden id="nextTaxa" class="moreBtn">더 보기</button>
@@ -432,7 +476,6 @@ article .taxonLink .koName{color:#465a70}
  </div>
 </dialog>
 <div id="checkPanel" class="hub" role="tabpanel" aria-labelledby="checkMode" hidden>
- <div class="switches"><button id="overviewChoice" aria-pressed="true">데이터 검증</button><button id="historyChoice" aria-pressed="false">서열 수정 이력</button></div>
  <div id="checkOverview">
   <div class="sheet">
    <div class="spread"><h2>수집 상태</h2><button class="quiet" id="checkAgain">다시 확인</button></div>
@@ -445,38 +488,51 @@ article .taxonLink .koName{color:#465a70}
    <div id="reviewChoices"></div>
    <div id="reviewPanel" hidden>
     <div class="spread"><h3 id="reviewHeading" tabindex="-1"></h3><button id="closeReview" class="quiet">목록 닫기</button></div>
-    <p id="reviewDesc" class="muted"></p><input type="search" id="reviewQuery" aria-label="검토 목록 검색" placeholder="학명 또는 등록번호 검색">
+    <p id="reviewDesc" class="muted"></p><input type="search" id="reviewQuery" aria-label="검토 목록 검색" placeholder="학명, 국명 또는 등록번호 검색">
     <p id="reviewCount" class="muted" role="status"></p><div id="reviewList"></div><button id="nextReview" class="moreBtn" hidden>더 보기</button>
    </div>
   </div>
  </div>
- <div id="localHistory" hidden>
+</div>
+<div id="localHistory" class="hub" role="tabpanel" aria-labelledby="editMode" hidden>
   <div class="sheet">
-   <div class="spread"><h2>내 수정 이력</h2><button id="newRev" class="strong">수정본 추가</button></div>
-   <p class="muted">원본과 수정본, 수정 사유를 이 브라우저에만 보관합니다. 공용 기기에서는 사용에 주의하세요. 사이트 데이터 삭제 시 이력이 사라지므로 백업을 보관하세요.</p>
-   <div class="toolRow"><input type="search" id="editQuery" placeholder="학명 또는 등록번호 검색" aria-label="수정 이력 검색"><button id="importOpen">백업 불러오기</button><input hidden type="file" id="importFile" accept=".json"></div>
+   <div class="spread"><h2>서열 수정 이력</h2><button id="newRev" class="strong">수정본 추가</button></div>
+   <p class="storageNote">수정본은 이 기기의 현재 브라우저에만 저장됩니다. 공개 DB의 원본은 그대로 유지됩니다.</p>
+   <details class="backupHelp"><summary>다른 기기로 옮기거나 백업하려면</summary><p class="muted">저장한 항목에서 ‘이 이력 백업’을 누르면 원본·수정본·수정 사유가 한 파일로 저장됩니다. 다른 기기에서는 ‘백업 불러오기’로 옮기세요. 사이트 데이터를 지우면 이력이 사라집니다. 공용 기기에서는 같은 브라우저를 쓰는 다른 사람이 볼 수 있습니다.</p></details>
+   <div class="toolRow"><input type="search" id="editQuery" placeholder="학명, 국명 또는 등록번호 검색" aria-label="수정 이력 검색"><button id="importOpen">백업 불러오기</button><input hidden type="file" id="importFile" accept=".json"></div>
    <p id="historyNote" class="muted" role="status"></p><div id="historyList"></div>
   </div>
- </div>
 </div>
 <dialog id="revisionSheet" class="hub" aria-labelledby="revTitle">
  <div class="sheetTop"><h2 id="revTitle">수정본 추가</h2><button id="exitEdit">닫기</button></div>
  <form class="sheetBody" id="newCopy" autocomplete="off">
-  <p class="muted">공개 DB와 검색 결과는 NCBI 원본을 유지합니다. 수정본은 이 브라우저에만 저장되며 연구실 NAS와 공유되지 않습니다.</p>
-  <label>등록번호와 버전<input id="revAcc" type="text" spellcheck="false" placeholder="예) PX555716.1" required maxlength="60"></label>
-  <label>수정한 TXT 한 건<input id="editedFile" type="file" accept=".txt" required></label>
-  <p class="muted">첫 줄의 &gt;와 등록번호·버전을 유지한 단일 FASTA 파일을 선택하세요. 원본은 해당 등록번호로 확인합니다. 파일당 최대 64 MB입니다.</p>
+  <p class="formIntro">등록번호로 원본을 확인한 뒤 수정한 TXT와 사유를 함께 저장합니다. 공개 서열은 그대로 유지됩니다.</p>
+  <div class="accGroup">
+   <label for="revAcc">등록번호와 버전</label>
+   <div class="idControls">
+    <input id="revAcc" type="text" placeholder="예) PX555716.1" maxlength="60" spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="search" aria-describedby="idResult" required>
+    <button type="button" id="checkAcc">번호 확인</button>
+   </div>
+   <p id="idResult" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <label for="editedFile">수정한 TXT 파일</label>
+  <input id="editedFile" type="file" accept=".txt" aria-describedby="fileResult" required>
+  <p id="fileResult" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+  <details class="fileHelp"><summary>수정 파일 준비 방법</summary>
+   <p class="muted">서열 검색에서 한 건만 내려받아 복사본을 수정하세요. 첫 줄의 &gt;와 등록번호·버전을 유지하고, FASTA 한 건을 UTF-8 TXT로 저장하세요. 파일은 64 MB까지 지원합니다.</p>
+   <p class="muted">파일을 먼저 선택하면 첫 줄에서 등록번호를 읽습니다. 저장할 때 이 DB의 원본과 대조합니다.</p>
+  </details>
   <label>수정 사유<textarea id="why" rows="3" maxlength="1200" placeholder="어떤 부분을 왜 수정했나요?" required></textarea></label>
-  <div id="editStatus" role="status"></div><button class="strong" id="saveEdit">원본 대조 후 저장</button>
+  <div id="editStatus" role="status"></div><button class="strong" id="saveEdit" disabled>이 브라우저에 저장</button>
  </form>
 </dialog>
 <div id="starAlert" role="status"></div>
-<section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 등록번호 · 유전자 · 이명 검색" aria-label="학명 또는 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><div class="searchAid"><p id="guide">공백·쉼표·줄바꿈으로 나눈 단어가 모두 포함된 기록을 찾습니다.</p><button id="helpControl" aria-controls="fieldHelp" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>검색 도움말</button></div><div id="searchIssue" role="alert"></div>
+<section id="partsPanel" hidden aria-label="분할 파일 저장"><h2>분할 다운로드</h2><p id="partSummary"></p><p id="partStatus" role="status"></p><nav><button id="stopParts">중단</button><button id="takeRest">남은 파일 받기</button><button id="closeParts">목록 닫기</button></nav><ol id="partsList"></ol></section><div role="tabpanel" id="lookup" aria-labelledby="searchMode"><small>NCBI Nucleotide · 전체 유전자 · 분류 확인 기록</small><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><textarea rows="1" role="searchbox" spellcheck="false" id="q" placeholder="학명 · 국명 · 등록번호 · 유전자 · 이명" aria-label="학명, 국명, 등록번호, 유전자, 이명" aria-describedby="guide searchIssue"></textarea></label><div class="searchAid"><p id="guide">공백·쉼표·줄바꿈으로 나눈 단어가 모두 포함된 기록을 찾습니다.</p><button id="helpControl" aria-controls="fieldHelp" aria-expanded="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>검색 도움말</button></div><div id="searchIssue" role="alert"></div>
 <div id="fieldHelp" role="region" aria-labelledby="helpTitle" hidden><strong id="helpTitle">검색 방법과 필드 검색식</strong>
-<p>검색 필터 옆의 ‘국명 표시’를 켜면 학명과 함께 국명을 볼 수 있습니다. 검색과 파일 저장에는 기존 학명 기준을 사용합니다.</p>
+<p>‘국명 표시’를 꺼도 국명으로 검색할 수 있습니다. 미역, 돌김속, 미역 rbcL처럼 입력하세요. 목록에 있는 국명은 그 종이나 속만 찾고, 그 외의 한글은 이름의 일부로 검색합니다. 서열과 분류의 기준은 학명입니다.</p><p>녹조류 필터의 대표명은 Chlorophyta입니다. 2026년 목록집에 따라 초록방석말(<i>Palmophyllum crassum</i>)도 녹조류에 포함하며, 종 정보에는 해당 종의 분류인 Prasinodermatophyta를 표시합니다.</p>
 <p>일반 검색은 기준 학명, NCBI 종·기록 학명, 확인된 이명, 등록번호, 색인에 있는 유전자명과 식별자를 찾습니다. 대소문자를 구분하지 않으며, 버전을 포함한 등록번호는 전체가 일치해야 합니다.</p>
 <code>Undaria pinnatifida[Organism] AND rbcL[Gene Name]</code>
-<p>대괄호를 입력하면 필드 검색을 사용합니다. [Organism]은 학명 또는 확인된 이명 전체와, [Gene Name]은 색인에 있는 유전자명 또는 확인된 표기 전체와 일치해야 합니다. 유전자명 주석이 없는 서열은 유전자 조건과 일치하지 않습니다.</p>
+<p>대괄호를 입력하면 필드 검색을 사용합니다. [Organism]은 학명, 종의 국명 또는 확인된 이명 전체와, [Gene Name]은 색인에 있는 유전자명 또는 확인된 표기 전체와 일치해야 합니다. 유전자명 주석이 없는 서열은 유전자 조건과 일치하지 않습니다.</p>
 <p>한 조건만 사용하거나 AND로 연결합니다. 같은 기록에서 모든 조건과 선택한 필터를 함께 적용합니다. OR, NOT, 따옴표, 괄호, 와일드카드와 다른 필드 태그는 지원하지 않습니다. 대괄호가 없으면 AND도 일반 검색어로 찾습니다.</p>
 <p>이 사이트에서 내려받을 수 있는 공개 서열만 검색합니다. 표제·본문 검색, NCBI 실시간 조회 및 자동 용어 번역은 제공하지 않습니다.</p>
 </div><div class="filterHead"><button type="button" class="koSwitch" id="koSearch" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button title="검색어와 필터 초기화" id="reset" aria-label="검색어와 필터 초기화"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>초기화</button><details id="filters"><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>검색 필터<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>분류군 · 속 · 종 · 유전자</span></summary><div class="fields"><label><span>분류군</span><select id="group"></select></label><label><span>속</span><select id="genus"></select></label><label><span>종</span><select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
@@ -495,7 +551,7 @@ article .taxonLink .koName{color:#465a70}
 <p>신규 공개는 <a href="https://www.ncbi.nlm.nih.gov/books/NBK49540/table/Sequences_help_appe.T.fields_available_f/" target="_blank" rel="noopener">NCBI Entrez 공개일(PDAT)</a>과 생성일이 일치하는 첫 버전(.1)입니다. 시각이 제공되지 않아 공개일은 시차 변환 없이 표시합니다. 수정일과 사이트 수집일은 공개일로 사용하지 않습니다.</p>
 <p>버전 업데이트는 같은 등록번호의 버전이 올라간 경우입니다. 기존 서열 새로 수집은 직전 확인일보다 앞서 공개된 서열이 이전 목록에 없다가 추가된 경우입니다. 두 항목 모두 사이트에서 처음 변화를 확인한 날짜(KST) 기준입니다.</p>
 <small id="verifiedAt"></small></details>
-<input type="search" id="feedQ" maxlength="240" placeholder="학명, 유전자명, GenBank 등록번호" aria-label="업데이트 검색" spellcheck="false" autocapitalize="off" autocomplete="off">
+<input type="search" id="feedQ" maxlength="240" placeholder="학명, 국명, 유전자명, 등록번호" aria-label="업데이트 검색" spellcheck="false" autocapitalize="off" autocomplete="off">
 <div class="upLine"><b id="feedCount" role="status"></b><div class="upActions"><button id="feedSave" disabled>선택 항목 다운로드</button><button id="feedAll" disabled>전체 다운로드</button></div></div>
 <p id="recentMsg" role="status"></p><div id="feedList"></div><button id="moreFeed" hidden>다음 50건</button>
 </div>
@@ -524,9 +580,284 @@ article .taxonLink .koName{color:#465a70}
 </dialog>
 <dialog id="statusDialog" aria-labelledby="statusHeading" aria-describedby="statusTally" closedby="closerequest">
 <div class="stBar"><div><h2 id="statusHeading"></h2><small id="statusTally" role="status"></small></div><button id="statusClose" type="button" autofocus>닫기</button></div>
-<input id="statusFilter" type="search" placeholder="목록 안에서 학명 검색" aria-label="목록 안에서 학명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
+<input id="statusFilter" type="search" placeholder="목록 안에서 학명·국명 검색" aria-label="목록 안에서 학명·국명 검색" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off">
 <ul id="statusEntries" tabindex="0" aria-label="학명과 확인 상태"></ul>
 </dialog>
+<script type="application/json" id="koreanGenera2026">
+{
+ "Acanthophora": ["가시서실속", 34],
+ "Acinetospora": ["솜말속", 13],
+ "Acrochaetium": ["붉은솜속", 27],
+ "Acrosiphonia": ["가시털말속", 3],
+ "Acrosorium": ["분홍잎속", 31],
+ "Acrothamnion": ["비단깃풀속", 29],
+ "Acrothrix": ["끈말더부살이속", 14],
+ "Actinotrichia": ["방사털속", 51],
+ "Agardhiella": ["미끌바늘속", 47],
+ "Agarum": ["구멍쇠미역속", 20],
+ "Aglaothamnion": ["엇깃풀속", 28],
+ "Ahnfeltia": ["싹새기속", 28],
+ "Ahnfeltiopsis": ["부챗살속", 46],
+ "Alaria": ["나래미역속", 21],
+ "Alatocladia": ["화살깃산호말속", 40],
+ "Amphiroa": ["게발속", 41],
+ "Analipus": ["헛가지말속", 22],
+ "Anotrichium": ["민털이풀속", 38],
+ "Antithamnion": ["참깃풀속", 29],
+ "Antithamnionella": ["참깃풀사촌속", 29],
+ "Apoglossum": ["난장이혀속", 31],
+ "Ardissonula": ["다홍나래풀속", 34],
+ "Asparagopsis": ["여우꼬리말속", 28],
+ "Asterocladon": ["별솜털속", 12],
+ "Balliella": ["덤불분홍풀속", 38],
+ "Bangia": ["김파래속", 25],
+ "Benzaitenia": ["서실더부살이속", 34],
+ "Binghamia": ["분홍애기풀속", 54],
+ "Blidingia": ["애기파래속", 8],
+ "Bonnemaisonia": ["갈고리풀속", 28],
+ "Boodlea": ["대롱말속", 5],
+ "Bostrychia": ["바위털속", 34],
+ "Botrytella": ["바다오디속", 14],
+ "Bryopsis": ["깃털말속", 3],
+ "Callithamniella": ["외깃풀사촌속", 29],
+ "Callithamnion": ["외깃풀속", 28],
+ "Callophyllis": ["붉은잎속", 45],
+ "Campylaephora": ["석묵속", 29],
+ "Canistrocarpus": ["노루뿔그물바탕말속", 12],
+ "Capsosiphon": ["매생이속", 8],
+ "Carpomitra": ["의관말속", 23],
+ "Caulacanthus": ["가시덤불속", 43],
+ "Caulerpa": ["옥덩굴속", 4],
+ "Centroceras": ["가시풀속", 29],
+ "Ceramium": ["비단풀속", 29],
+ "Ceratodictyon": ["물잔디속", 54],
+ "Chaetomorpha": ["염주말속", 6],
+ "Champia": ["사슬풀속", 54],
+ "Chlorodesmis": ["분솔속", 5],
+ "Chondracanthus": ["돌가사리속", 45],
+ "Chondria": ["개서실속", 34],
+ "Chondrophycus": ["고들서실속", 35],
+ "Chondrus": ["진두발속", 45],
+ "Chorda": ["끈말속", 12],
+ "Chordaria": ["민가지말속", 14],
+ "Choreonema": ["새깃산호말혹속", 50],
+ "Chrysymenia": ["끈적이속", 55],
+ "Cladophora": ["대마디말속", 6],
+ "Cladosiphon": ["미끌큰실말속", 15],
+ "Coccophora": ["삼나무말속", 19],
+ "Codium": ["청각속", 4],
+ "Colaconema": ["홍다발솔속", 39],
+ "Collinsiella": ["초록혹속", 7],
+ "Colpomenia": ["불레기말속", 17],
+ "Compsonema": ["물수염란속", 15],
+ "Congregatocarpus": ["바다떡갈잎속", 31],
+ "Corallina": ["산호말속", 40],
+ "Corynophlaea": ["부스럼말속", 15],
+ "Costaria": ["쇠미역속", 21],
+ "Crouania": ["자루풀속", 28],
+ "Cryptonemia": ["바다선인장속", 48],
+ "Cryptopleura": ["민잎맥속", 31],
+ "Cumathamnion": ["보라잎사촌속", 31],
+ "Cutleria": ["채찍말속", 24],
+ "Dasya": ["다홍풀속", 31],
+ "Dasyclonium": ["빗꼴털속", 35],
+ "Dasysiphonia": ["분홍풀속", 31],
+ "Delisea": ["나도꿩꼬리속", 28],
+ "Derbesia": ["엉킨실속", 5],
+ "Dermonema": ["놀래기속", 51],
+ "Desmarestia": ["산말속", 12],
+ "Dichotomaria": ["두가닥바닷말속", 51],
+ "Dictyopteris": ["뼈대그물말속", 12],
+ "Dictyosphaeria": ["그물공말속", 7],
+ "Dictyota": ["그물바탕말속", 13],
+ "Digenea": ["해인초속", 35],
+ "Distromium": ["두켜부채속", 13],
+ "Dudresnaya": ["자주비로드속", 44],
+ "Dumontia": ["미끌풀속", 44],
+ "Ecklonia": ["감태속", 21],
+ "Ectocarpus": ["솜털속", 17],
+ "Elachista": ["모자반털속", 15],
+ "Ellisolandia": ["긴가지산호말속", 40],
+ "Endoplura": ["바위납작말속", 22],
+ "Erythrocladia": ["갯불꽃속", 26],
+ "Erythroglossum": ["붉은혀속", 32],
+ "Erythrotrichia": ["붉은털속", 26],
+ "Eudesme": ["부푼말사촌속", 15],
+ "Feldmannia": ["좀솜털속", 14],
+ "Fucus": ["말속", 19],
+ "Galaxaura": ["가위손말속", 51],
+ "Gayliella": ["명주비단풀속", 30],
+ "Gelidiophycus": ["애기우뭇가사리속", 42],
+ "Gelidium": ["우뭇가사리속", 42],
+ "Gloeophycus": ["염주마디풀속", 45],
+ "Gloiocladia": ["갈래잎주걱속", 54],
+ "Gloiopeltis": ["풀가사리속", 44],
+ "Gloiosiphonia": ["실풀속", 45],
+ "Goniotrichopsis": ["부채털속", 56],
+ "Gracilaria": ["꼬시래기속", 47],
+ "Gracilariopsis": ["개꼬시래기속", 48],
+ "Grateloupia": ["지누아리속", 48],
+ "Griffithsia": ["비단잘록이속", 38],
+ "Gymnothamnion": ["공작풀속", 28],
+ "Haematocelis": ["빨간얼룩이속", 52],
+ "Halarachnion": ["매끈곱단이속", 44],
+ "Halichrysis": ["바위버섯속", 55],
+ "Halopeltis": ["겹가지분홍치속", 55],
+ "Halopteris": ["바다깃꼴속", 23],
+ "Halothrix": ["반지털속", 15],
+ "Halymenia": ["도박속", 49],
+ "Haraldiophyllum": ["엷은잎사촌속", 32],
+ "Hecatonema": ["난쟁이말속", 15],
+ "Helminthocladia": ["가지국수나물속", 51],
+ "Herpochondria": ["잇바디가지속", 30],
+ "Herposiphonia": ["거미줄속", 35],
+ "Heteroralfsia": ["엇바위딱지속", 22],
+ "Heterosiphonia": ["엇가지풀속", 32],
+ "Hideophyllum": ["엷은잎자매속", 32],
+ "Hildenbrandia": ["분홍딱지속", 51],
+ "Hincksia": ["긴털실말속", 14],
+ "Hyalosiphonia": ["붉은유리관속", 44],
+ "Hydroclathrus": ["그물바구니속", 18],
+ "Hydrolithon": ["가시돌잎속", 41],
+ "Hypnea": ["가시우무속", 43],
+ "Hypoglossum": ["빗살잎속", 32],
+ "Ishige": ["패속", 20],
+ "Jania": ["애기산호말속", 41],
+ "Kallymenia": ["땀띠속", 46],
+ "Kintokiocolax": ["만축속", 49],
+ "Kjellmaniella": ["개다시마속", 21],
+ "Kornmannia": ["홑파래사촌속", 8],
+ "Kuckuckia": ["모솜털속", 17],
+ "Laurencia": ["서실속", 35],
+ "Leathesia": ["바위두둑속", 15],
+ "Leptofauchea": ["바위주걱속", 54],
+ "Leptonematella": ["홑가는털속", 15],
+ "Lesleigha": ["민자루미끌부채속", 56],
+ "Leveillea": ["반달타래속", 36],
+ "Liagora": ["분홍국수말속", 52],
+ "Lithophyllum": ["혹돌잎속", 42],
+ "Lomentaria": ["마디잘록이속", 55],
+ "Lophocladia": ["집게가지속", 36],
+ "Marionella": ["반맥비단속", 32],
+ "Martensia": ["비단망사속", 32],
+ "Mastocarpus": ["혹돌가사리속", 47],
+ "Mazzaella": ["은행초속", 45],
+ "Melanothamnus": ["새붉은실속", 36],
+ "Membranoptera": ["그물잎속", 32],
+ "Meristotheca": ["갈래곰보속", 47],
+ "Mesophyllum": ["돌나무쩍속", 50],
+ "Microdictyon": ["잎맥말속", 5],
+ "Microspongium": ["점말속", 16],
+ "Mikrosyphar": ["그물무늬말속", 16],
+ "Monosporus": ["외포자비단풀속", 39],
+ "Monostroma": ["홑파래속", 8],
+ "Mutimo": ["회초리말속", 24],
+ "Myagropsis": ["외톨개모자반속", 19],
+ "Myelophycus": ["바위수염속", 18],
+ "Myriactula": ["모자반사촌속", 16],
+ "Myriogramme": ["엷은잎속", 32],
+ "Myrionema": ["둥근반점말속", 16],
+ "Nemacystus": ["미끈가지속", 16],
+ "Nemalion": ["국수나물속", 52],
+ "Neodilsea": ["새손잎속", 44],
+ "Neoholmesia": ["갈래댕기잎속", 33],
+ "Neoleptonema": ["가는모자반털속", 16],
+ "Neomiuraea": ["분홍김속", 25],
+ "Neoralfsia": ["새바위딱지속", 22],
+ "Neorhodomela": ["새빨간검둥이속", 37],
+ "Nitophyllum": ["덮개엷은잎속", 33],
+ "Odonthalia": ["참빗풀속", 37],
+ "Pachymeniopsis": ["개도박속", 49],
+ "Padina": ["부챗말속", 13],
+ "Palisada": ["담서실속", 37],
+ "Palmaria": ["팔손이풀속", 53],
+ "Palmophyllum": ["초록방석말속", 11],
+ "Papenfussiella": ["연두털말속", 16],
+ "Pedobesia": ["엉킨실붙이속", 5],
+ "Petalonia": ["미역쇠속", 18],
+ "Petrospongium": ["바위주름속", 17],
+ "Peyssonnelia": ["바다표고속", 53],
+ "Phacelocarpus": ["꿩꼬리풀속", 46],
+ "Phaeophysema": ["바위두둑사촌속", 16],
+ "Phycodrys": ["바다참나무잎속", 33],
+ "Pikea": ["홍실싸리가지속", 44],
+ "Pleonosporium": ["오디풀속", 39],
+ "Plocamium": ["곱슬이속", 53],
+ "Plumariella": ["깃가지덮개속", 39],
+ "Pneophyllum": ["비늘말속", 41],
+ "Polyopes": ["까막살속", 49],
+ "Polysiphonia": ["붉은실속", 37],
+ "Porolithon": ["돌구멍쩍속", 42],
+ "Porphyra": ["김속", 25],
+ "Porphyrostromium": ["넓은붉은털속", 27],
+ "Portieria": ["잎송진내속", 47],
+ "Predaea": ["해파리말속", 52],
+ "Proselachista": ["파도초롱속", 16],
+ "Protectocarpus": ["가지반점말속", 16],
+ "Protomonostroma": ["얇은홑파래속", 8],
+ "Pseudocladophora": ["헛대마디말속", 7],
+ "Pseudopolyneura": ["다맥잎사촌속", 33],
+ "Pseudulvella": ["녹색반점말속", 10],
+ "Pterocladiella": ["개우무속", 43],
+ "Pterothamnion": ["날개깃말속", 30],
+ "Ptilonia": ["꿩나래속", 28],
+ "Ptilota": ["빗가지속", 39],
+ "Punctaria": ["넓은미역쇠속", 16],
+ "Pylaiella": ["열매실말속", 14],
+ "Pyropia": ["돌김속", 26],
+ "Ralfsia": ["바위딱지속", 22],
+ "Ramipedicella": ["겹딱지속", 22],
+ "Reinboldiella": ["얼룩이속", 30],
+ "Rhizoclonium": ["헛뿌리말속", 7],
+ "Rhodochorton": ["자리풀속", 27],
+ "Rhodonematella": ["숨긴붉은털속", 53],
+ "Rhodophysema": ["버짐더부살이속", 53],
+ "Rhodymenia": ["분홍치속", 55],
+ "Rugulopteryx": ["개그물바탕말속", 13],
+ "Saccharina": ["다시마속", 21],
+ "Sahlingia": ["갯불꽃사촌속", 27],
+ "Sargassum": ["모자반속", 19],
+ "Schimmelmannia": ["납작풀속", 27],
+ "Schizoseris": ["갈래줄잎속", 33],
+ "Schizymenia": ["갈래잎속", 52],
+ "Scinaia": ["흐늘풀속", 52],
+ "Scytosiphon": ["고리매속", 18],
+ "Sebdenia": ["미끌부채속", 56],
+ "Silvetia": ["뜸부기속", 19],
+ "Solieria": ["끈적살속", 47],
+ "Sonderophycus": ["아프리카바다표고속", 53],
+ "Sparlingia": ["구멍분홍치속", 55],
+ "Spatoglossum": ["가시그물바탕말속", 13],
+ "Sphacelaria": ["갯쇠털속", 23],
+ "Sphaerotrichia": ["잔가지말속", 17],
+ "Spongites": ["수세미말속", 41],
+ "Spongoclonium": ["돌림가지말속", 39],
+ "Sporochnus": ["털비말속", 23],
+ "Spyridia": ["비단사돈풀속", 38],
+ "Stenogramma": ["줄풀속", 47],
+ "Stephanocystis": ["헛모자반속", 20],
+ "Stragularia": ["개바위딱지속", 18],
+ "Stylonema": ["마디털속", 56],
+ "Symphyocladia": ["보라색우무속", 37],
+ "Symphyocolax": ["보라색우무털속", 38],
+ "Tichocarpus": ["마른나무속", 47],
+ "Tiffaniella": ["포자털속", 39],
+ "Tricleocarpa": ["가락말속", 51],
+ "Tsengia": ["가는잎속", 49],
+ "Turbinaria": ["왕관잎모자반속", 20],
+ "Ulothrix": ["초록실속", 8],
+ "Ulva": ["갈파래속", 9],
+ "Ulvaria": ["개홑파래속", 9],
+ "Ulvella": ["녹실딱지속", 10],
+ "Umbraulva": ["초록갈파래속", 9],
+ "Undaria": ["미역속", 21],
+ "Urospora": ["초록털말속", 8],
+ "Vimineoleathesia": ["공바위두둑속", 17],
+ "Wrangelia": ["깃복슬털속", 39],
+ "Yoshidaphycus": ["댕기잎속", 34],
+ "Zonaria": ["반주름말속", 13]
+}
+</script>
 <script type="application/json" id="koreanNames2026">
 {
  "Acanthophora muscoides": ["방망이가시서실",34],
@@ -1422,10 +1753,46 @@ article .taxonLink .koName{color:#465a70}
 <script>
 const el=id=>document.getElementById(id), db=window.marine, records=[], data=Object.values(db.names)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const fmt=n=>n.toLocaleString('ko-KR'),normalize=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+const fmt=n=>n.toLocaleString('ko-KR'),normalize=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase()
 // MBRIS 2026, marine plants. Keys are the annual checklist names, never inferred aliases.
 // A value is [Korean name, printed page]. Only the two names from the appendix use p. 75.
 const koreanSource=JSON.parse(el('koreanNames2026').textContent)
+// Group values stay stable in the saved search and in the annual checklist.
+const genusSource=JSON.parse(el('koreanGenera2026').textContent)
+// Chlorophyta is a short filter heading. Use the checklist phylum for each species.
+const divisions={'홍조류':'Rhodophyta','갈조류':'Phaeophyceae','녹조류':'Chlorophyta'}
+const knownLabels=new Set([...Object.values(koreanSource),...Object.values(genusSource)].map(row=>row[0]))
+const genusFor=n=>db.roster===2026&&Object.hasOwn(genusSource,n)?genusSource[n][0]:''
+function groupLatin(group,name=''){
+ if(group==='녹조류'&&name==='Palmophyllum crassum')return 'Prasinodermatophyta'
+ return Object.hasOwn(divisions,group)?divisions[group]:group
+}
+function groupLabel(group,name=''){
+ const latin=groupLatin(group,name)
+ return koVisible&&latin!==group?latin+' · '+group:latin
+}
+function groupTag(group,name){
+ return '<span class="groupLabel" data-group-label="'+esc(group)+'" data-checklist="'+esc(name)+'">'+esc(groupLabel(group,name))+'</span>'
+}
+function filterName(key,name){
+ if(key==='group'||key==='taxaGroup')return groupLabel(name)
+ if(key==='genus'){
+  const ko=koVisible&&genusFor(name)
+  return ko?name+' · '+ko:name
+ }
+ return speciesLabel(name)
+}
+function labelMatch(name,term,group=''){
+ if(!term)return true
+ if(group&&(term===group||term===groupLatin(group,name).toLowerCase()))return true
+ if(db.roster!==2026||!/[가-힣]/.test(term))return false
+ const species=koreanFor(name)?.[0]||'',genus=genusFor(name.split(' ')[0])
+ return knownLabels.has(term)?species===term||genus===term:species.includes(term)||genus.includes(term)
+}
+function nameSearch(name,q,source=name,group=''){
+ return normalize(source).includes(q)||labelMatch(name,q,group)
+}
+
 const koreanFor=name=>db.roster===2026&&Object.hasOwn(koreanSource,name)?koreanSource[name]:null
 function nameTag(name){
  const pair=koreanFor(name)
@@ -1445,7 +1812,7 @@ function speciesLabel(name){
  return pair?name+' · '+pair[0]:name
 }
 function updateFilterLabel(f){
- const label=labelQuery({...f,species:speciesLabel(f.species)})
+ const label=labelQuery({...f,group:groupLabel(f.group),genus:filterName('genus',f.genus),species:speciesLabel(f.species)})
  el('active').textContent=label==='전체'?'':label
 }
 function showKorean(on){
@@ -1453,8 +1820,11 @@ function showKorean(on){
  document.documentElement.classList.toggle('koOn',on)
  for(const button of document.querySelectorAll('button.koSwitch'))button.setAttribute('aria-checked',String(on))
  // Relabel existing options without replacing them, triggering input, or resetting selected rows.
- for(const option of el('species').options)if(option.value)option.text=speciesLabel(option.value)
- if(el('species').value)updateFilterLabel(filtersNow())
+ for(const key of ['group','taxaGroup','genus','species']){
+  for(const option of el(key).options)if(option.value)option.text=filterName(key,option.value)
+ }
+ for(const node of document.querySelectorAll('[data-group-label]'))node.textContent=groupLabel(node.dataset.groupLabel,node.dataset.checklist)
+ if(el('species').value||el('group').value||el('genus').value)updateFilterLabel(filtersNow())
 }
 try{showKorean(localStorage.getItem(koKey)==='1')}catch{showKorean(false)}
 for(const button of document.querySelectorAll('button.koSwitch'))button.onclick=()=>{
@@ -1614,7 +1984,7 @@ function setupStatusLists(lists){
  let current=null,opener=null
  function refresh(){
   const [status,names]=current,q=normalize(field.value)
-  const found=names.filter(name=>normalize(name).includes(q))
+  const found=names.filter(name=>nameSearch(name,q))
   el('statusTally').textContent=q?'검색 '+fmt(found.length)+'종 / 전체 '+fmt(names.length)+'종':'전체 '+fmt(names.length)+'종'
   rows.replaceChildren()
   for(const name of found){
@@ -1687,6 +2057,7 @@ async function init(){
  loadingIndex=false
  if(ready)startLibrary()
  if(!el('checkPanel').hidden)showChecks()
+ if(el('revisionSheet').open)checkNumber()
 }
 const fields={group:'분류군',genus:'속',species:'종',gene:'유전자'}
 const groups=['홍조류','갈조류','녹조류']
@@ -1736,7 +2107,7 @@ function cascade(restoreState=null){
   if(optionsCache.get(key)!==keyString){
    optionsCache.set(key,keyString)
    s.replaceChildren(new Option('전체 '+fields[key],''))
-   for(const v of choices)s.add(new Option(key==='species'?speciesLabel(v):v,v))
+   for(const v of choices)s.add(new Option(filterName(key,v),v))
   }
   s.value=old[key]&&(values.has(old[key])||restoreState)?old[key]:''
   if(old[key]&&!s.value)removed.push(fields[key])
@@ -1864,12 +2235,12 @@ function parseFields(input){
 }
 function compile(f,parsed=parseFields(f.keyword)){
  if(parsed?.error)return ()=>false
- const terms=parsed?[]:f.keyword.toLowerCase().split(/[\s,]+/).filter(Boolean)
+ const terms=parsed?[]:f.keyword.normalize('NFC').toLowerCase().split(/[\s,]+/).filter(Boolean)
  const taxa=new Map()
  for(const [tid,d] of Object.entries(db.names)){
   if(['group','species','genus'].some(k=>f[k]&&f[k]!==d[k]))continue
-  if(parsed&&!parsed.organism.every(v=>d.normal.includes(v)||d.alias.includes(v)))continue
-  taxa.set(+tid,terms.filter(t=>!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
+  if(parsed&&!parsed.organism.every(v=>d.normal.includes(v)||d.alias.includes(v)||koreanFor(d.query)?.[0]===v))continue
+  taxa.set(+tid,terms.filter(t=>!labelMatch(d.query,t,d.group)&&!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
  }
  const g=f.gene||parsed?.gene.length?new Set(geneSets.flatMap((a,i)=>{
   if(f.gene&&!a.includes(f.gene))return []
@@ -1939,7 +2310,7 @@ function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions='<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>'
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+esc(d.group+' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><button class="localRev" data-revise="'+esc(r[0])+'">수정 이력 보기 · 추가</button></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -2676,6 +3047,7 @@ function activate(i){
  if(i===0)resizeSearch()
  else if(modes[i]===el('taxaMode'))showDirectory()
  else if(modes[i]===el('checkMode'))showChecks()
+ else if(modes[i]===el('editMode'))listEdits()
  else if(!feedFilter||lastSeenDay!==koreaDay())showReleases()
 }
 modes.forEach((t,i)=>{
@@ -2907,7 +3279,7 @@ el('taxaQuery').oninput=el('taxaGroup').onchange=()=>showDirectory()
 function showDirectory(reset=true){
  if(reset)taxaLimit=30
  const g=el('taxaGroup').value,q=normalize(el('taxaQuery').value),all=[...speciesBook.values()]
- taxaRows=all.filter(t=>(!favoritesOnly||follows.has(t.name))&&(!g||g===(t.group||'연결 없음·미확인·검토'))&&t.lookup.includes(q))
+ taxaRows=all.filter(t=>(!favoritesOnly||follows.has(t.name))&&(!g||g===(t.group||'연결 없음·미확인·검토'))&&nameSearch(t.name,q,t.lookup,t.group))
  for(const t of taxaRows)t.unread=unread(t).length
  taxaRows.sort((a,b)=>b.unread-a.unread||a.name.localeCompare(b.name,'en'))
  el('starHint').textContent=favoritesOnly?'학명을 누르면 변경 이력을 볼 수 있습니다.':'별표를 눌러 관심 종에 추가하세요.'
@@ -2922,10 +3294,10 @@ function showDirectory(reset=true){
 function drawDirectory(){
  el('directory').innerHTML=taxaRows.slice(0,taxaLimit).map(t=>{
   const saved=follows.has(t.name)
-  const hint=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
+  const hint=t.status?esc(t.status):groupTag(t.group,t.name)+' · 서열 '+fmt(t.size)+'건'
   const alias=normalize(el('taxaQuery').value)
   const match=alias&&!normalize(t.name).includes(alias)&&t.aliases.find(a=>normalize(a).includes(alias))
-  return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+' 관심 종" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i>'+nameTag(t.name)+' <span class="meta">'+esc(hint)+(match?' · 이명 '+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">신규 '+fmt(t.unread)+'건</span>':'')+'<span aria-hidden="true">›</span></div>'
+  return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+' 관심 종" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i>'+nameTag(t.name)+' <span class="meta">'+hint+(match?' · 이명 '+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">신규 '+fmt(t.unread)+'건</span>':'')+'<span aria-hidden="true">›</span></div>'
  }).join('')||emptyBox(favoritesOnly&&!follows.size?'전체 종에서 학명 옆의 별표를 눌러 관심 종을 등록하세요.':'조건에 맞는 종이 없습니다.')
  el('nextTaxa').hidden=taxaRows.length<=taxaLimit
 }
@@ -2981,7 +3353,7 @@ function openSpecies(t){
  el('speciesTitle').textContent=t.name
  addKoreanName(el('speciesTitle'),t.name)
  el('koDetail').hidden=!koreanFor(t.name)
- el('speciesGroup').textContent=t.status||t.group+' · 서열 '+fmt(t.size)+'건'
+ el('speciesGroup').innerHTML=t.status?esc(t.status):groupTag(t.group,t.name)+' · 서열 '+fmt(t.size)+'건'
  const d=t.primary
  el('speciesActions').innerHTML=d?'<button class="strong" id="findSpecies">서열 '+fmt(t.size)+'건 보기</button>':''
  el('speciesGenes').hidden=el('speciesChanges').hidden=!d
@@ -2989,6 +3361,7 @@ function openSpecies(t){
   el('findSpecies').onclick=()=>goSearch(t)
   const fact=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
   el('taxaFacts').innerHTML='<dl class="facts">'+fact('기준 학명','<i>'+esc(t.name)+'</i>')+
+   fact('속',esc(t.name.split(' ')[0])+(genusFor(t.name.split(' ')[0])?'<span class="koName">'+esc(genusFor(t.name.split(' ')[0]))+'</span>':''))+
    fact('NCBI 학명',publicLink('https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+encodeURIComponent(d.parent),d.base))+
    fact('확인된 이명',esc(t.aliases.join(', ')||'표시할 이명이 없습니다.'))+
    (d.former?fact('이전 표기',esc(d.former)):'')+fact('분류',esc(d.tax.replaceAll('; ',' › ')))+'</dl>'
@@ -3017,7 +3390,7 @@ document.addEventListener('click',e=>{
  }
  else if(ds.pick)goSearch(currentSpecies,ds.pick)
  else if(ds.jump)goSearch(null,'',ds.jump)
- else if(ds.revise)openHistory(ds.revise)
+ else if(ds.revise){if(b.classList.contains('localRev'))beginRevision(ds.revise);else openHistory(ds.revise)}
 })
 // Only pull public run metadata on demand. Failures never turn into a clean bill of health.
 let reviews=null,choice=-1,reviewLimit=25,jobsAt=0,loadingIndex=true
@@ -3089,7 +3462,7 @@ function checkIndex(){
   quietText('항목을 누르면 근거와 대상 목록이 열립니다. 검토 대상으로 표시된 기록도 오류로 확정된 것은 아닙니다.')
 }
 function showChecks(){
- if(!el('localHistory').hidden){listEdits();return}
+
  checkRuns()
  if(!ready){
   el('integrity').innerHTML=auditLine('서열 색인',loadingIndex?'불러오는 중':'불러오기 실패 · 페이지를 새로고침하세요.',false)
@@ -3113,7 +3486,7 @@ el('reviewChoices').onclick=e=>{
 function showReview(reset=true){
  if(reset)reviewLimit=25
  const q=normalize(el('reviewQuery').value),{rows,taxa}=reviews[choice]
- const matches=rows.filter(r=>normalize(taxa?r:r[0]+' '+details(r).query+' '+details(r).name).includes(q))
+ const matches=rows.filter(r=>taxa?nameSearch(r,q):nameSearch(details(r).query,q,r[0]+' '+details(r).query+' '+details(r).name,details(r).group))
  el('reviewCount').textContent=fmt(matches.length)+(taxa?'종':'건')
  el('reviewList').innerHTML=matches.slice(0,reviewLimit).map(r=>taxa?
   '<div class="item"><button class="itemMain" data-species="'+esc(r)+'"><i>'+esc(r)+'</i>'+nameTag(r)+' ›</button></div>':
@@ -3126,12 +3499,6 @@ el('closeReview').onclick=()=>{
  const b=el('reviewChoices').querySelector('[aria-expanded=true]')
  b?.setAttribute('aria-expanded','false');choice=-1;el('reviewPanel').hidden=true;b?.focus()
 }
-function checkSection(historyOn){
- switchPair('overviewChoice','historyChoice',historyOn)
- el('localHistory').hidden=!historyOn;el('checkOverview').hidden=historyOn;showChecks()
-}
-el('overviewChoice').onclick=()=>checkSection(false)
-el('historyChoice').onclick=()=>{el('editQuery').value='';checkSection(true)}
 // Private copies never enter the public index, download queue or comparison history.
 // Keep large payloads separate so listing the journal only loads metadata.
 let journalPromise,editList=[],listTicket=0
@@ -3159,9 +3526,8 @@ async function journalOp(store,key,value){
 }
 function openHistory(acc){
  el('editQuery').value=acc
- el('localHistory').hidden=false;el('checkOverview').hidden=true
- switchPair('overviewChoice','historyChoice',true);activate(3)
- el('checkPanel').scrollIntoView({block:'start'})
+ activate(modes.indexOf(el('editMode')))
+ el('localHistory').scrollIntoView({block:'start'})
 }
 function strError(s){throw new Error(s)}
 const archiveLimit=64*1024*1024
@@ -3209,7 +3575,7 @@ async function listEdits(note=''){
  }catch{el('historyNote').textContent='브라우저 저장소를 열 수 없습니다. 이 기기의 사이트 데이터 권한을 확인하세요.'}
 }
 function drawEdits(){
- const q=normalize(el('editQuery').value),set=editList.filter(m=>normalize(m.acc+' '+m.name).includes(q))
+ const q=normalize(el('editQuery').value),set=editList.filter(m=>nameSearch(m.name,q,m.acc+' '+m.name))
  el('historyList').innerHTML=set.map(m=>{
   const changed=m.headerOnly?'헤더 수정':(m.originalSize===m.copySize?'서열 수정 · '+fmt(m.copySize)+' bp':fmt(m.originalSize)+' bp → '+fmt(m.copySize)+' bp')
   return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · <i>'+esc(m.name)+'</i>'+nameTag(m.name)+'</b><span class="newTag">연구실 수정본</span></div>'+
@@ -3219,25 +3585,129 @@ function drawEdits(){
  }).join('')||emptyBox(q?'해당 이력이 없습니다. 수정본 추가로 새 이력을 남길 수 있습니다.':'아직 저장한 수정본이 없습니다.')
 }
 el('editQuery').oninput=drawEdits
+// Match the current in-memory index only. No identifiers or file contents are sent by these checks.
+const revField=el('revAcc'),fileField=el('editedFile')
+let checkTimer,matchedRow=null,editLocked=false,fileScan=0,headerID='',fileIssue='',readingFile=false,autoID=''
+function feedback(node,text,tone=''){
+ if(node.textContent!==text)node.textContent=text
+ node.dataset.tone=tone
+}
+function fileFeedback(){
+ const file=fileField.files[0],field=el('fileResult')
+ let issue=fileIssue
+ if(headerID&&matchedRow&&headerID!==matchedRow[0])issue='파일의 번호는 '+headerID+'입니다. 확인한 '+matchedRow[0]+'과 일치하지 않습니다.'
+ fileField.setAttribute('aria-invalid',String(!!issue))
+ if(issue)feedback(field,issue,'bad')
+ else if(readingFile)feedback(field,'파일 첫 줄을 읽고 있습니다.')
+ else if(headerID&&matchedRow)feedback(field,'파일의 등록번호와 버전이 일치합니다.','ok')
+ else if(headerID)feedback(field,'파일의 등록번호와 버전은 '+headerID+'입니다.')
+ else feedback(field,'파일을 먼저 선택하면 등록번호를 자동으로 입력합니다.')
+ el('saveEdit').disabled=editLocked||!matchedRow||readingFile||!!issue||!file||!headerID||!el('why').value.trim()
+}
+function markNumber(text,tone='',row=null){
+ matchedRow=row
+ revField.setAttribute('aria-invalid',String(tone==='bad'))
+ revField.classList.toggle('validAcc',tone==='ok')
+ feedback(el('idResult'),text,tone)
+ fileFeedback()
+}
+function checkNumber(explicit=false){
+ clearTimeout(checkTimer)
+ const raw=revField.value.trim()
+ if(!raw)return markNumber(explicit?'등록번호와 버전을 입력하세요.':'마침표 뒤의 버전 번호까지 입력하세요.',explicit?'bad':'')
+ if(!ready)return markNumber(loadingIndex?'서열 목록을 불러오고 있습니다.':'서열 목록을 불러오지 못했습니다. 새로고침 후 다시 확인하세요.')
+ const pdb=/^[0-9][A-Za-z0-9]{3}_[a-zA-Z0-9]+$/.test(raw)
+ const acc=pdb?raw.slice(0,4).toUpperCase()+raw.slice(4):raw.toUpperCase()
+ if(projectIndex.has(acc))return markNumber('프로젝트 대표 번호입니다. 염기서열이 있는 개별 등록번호를 입력하세요.','bad')
+ const match=/^([A-Z][A-Z0-9_]*\d)(?:\.([1-9][0-9]*))?$/.exec(acc)
+ if(!match&&!pdb)return markNumber('등록번호와 버전 형식을 확인하세요. 예) PX555716.1','bad')
+ const prefix=match?match[1]+'.':''
+ let other=''
+ for(const row of sequenceRecords){
+  if(row[0]===acc){
+   if(row[2]>archiveLimit)return markNumber('DB에 있지만 64 MB를 초과해 이 브라우저에 저장할 수 없습니다.','bad')
+   const d=details(row)
+   return markNumber('DB 확인 완료 · '+acc+' · '+speciesLabel(d.query)+' · '+fmt(row[2])+' bp','ok',row)
+  }
+  if(prefix&&!other&&row[0].startsWith(prefix))other=row[0]
+ }
+ if(other){
+  const text=match[2]?'이 버전은 현재 DB에 없습니다.':'버전 번호가 빠졌습니다.'
+  return markNumber(text+' 등록된 번호는 '+other+'입니다. 파일의 버전과 대조하세요.','bad')
+ }
+ if(match&&!match[2])return markNumber('현재 DB에서 이 번호를 찾지 못했습니다. 버전까지 확인하세요. 예) PX555716.1','bad')
+ markNumber('현재 서열 DB에 없는 등록번호입니다. 번호와 버전을 다시 확인하세요.','bad')
+}
+function checkNow(){
+ if(editLocked)return
+ checkNumber(true)
+ if(matchedRow)revField.value=matchedRow[0]
+}
+revField.oninput=()=>{
+ autoID='';clearTimeout(checkTimer);el('editStatus').textContent=''
+ if(!revField.value.trim()){checkNumber();return}
+ markNumber('입력을 마치면 자동으로 확인합니다.')
+ checkTimer=setTimeout(()=>checkNumber(),420)
+}
+revField.onblur=()=>{if(!editLocked&&revField.value.trim())checkNow()}
+revField.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();checkNow()}}
+el('checkAcc').onclick=checkNow
+el('why').oninput=()=>{el('editStatus').textContent='';fileFeedback()}
+fileField.onchange=async()=>{
+ const ticket=++fileScan,file=fileField.files[0]
+ el('editStatus').textContent=''
+ if(autoID&&revField.value===autoID)revField.value=''
+ autoID=headerID=fileIssue='';readingFile=!!file
+ checkNumber()
+ if(!file)return
+ try{
+  if(!/\.txt$/i.test(file.name)||file.size>archiveLimit||!file.size){fileIssue='내용이 있는 64 MB 이하의 TXT 파일을 선택하세요.';return}
+  const text=await file.slice(0,65536).text()
+  if(ticket!==fileScan)return
+  const first=text.replace(/^\uFEFF/,'').split(/[\r\n]/,1)[0]
+  if(!first.startsWith('>')||!/^[a-zA-Z0-9_.|]+$/.test(first.slice(1).split(/\s/)[0])){fileIssue='첫 줄에서 FASTA 등록번호를 읽을 수 없습니다. >와 등록번호를 확인하세요.';return}
+  if(/[\r\n]>/.test(text)){fileIssue='여러 서열이 들어 있습니다. 한 건만 담은 TXT를 선택하세요.';return}
+  const id=remoteId(first)
+  if(!id||id.length>60){fileIssue='파일에 올바른 등록번호와 버전이 있는지 확인하세요.';return}
+  headerID=id
+  if(!revField.value.trim()){autoID=id;revField.value=id}
+ }catch{if(ticket===fileScan)fileIssue='선택한 파일을 읽을 수 없습니다.'}
+ finally{if(ticket===fileScan){readingFile=false;checkNumber()}}
+}
+function resetRevision(){
+ clearTimeout(checkTimer);fileScan++;editLocked=false
+ el('newCopy').reset();matchedRow=null;autoID=headerID=fileIssue='';readingFile=false
+ el('editStatus').textContent=''
+}
+function beginRevision(acc=''){
+ resetRevision();revField.value=acc
+ checkNumber();el('revisionSheet').showModal();el('revisionSheet').scrollTop=0
+ if(matchedRow)fileField.focus({preventScroll:true})
+ else revField.focus({preventScroll:true})
+}
 el('newRev').onclick=()=>{
  const q=el('editQuery').value.trim()
- el('newCopy').reset();el('revAcc').value=/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(q)?q:''
- el('editStatus').textContent='';el('revisionSheet').showModal()
+ beginRevision(/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(q)?q:'')
 }
-el('exitEdit').onclick=()=>el('revisionSheet').close()
-el('revisionSheet').onclose=()=>el('newCopy').reset()
-el('revisionSheet').oncancel=e=>{if(el('saveEdit').disabled)e.preventDefault()}
+el('exitEdit').onclick=()=>{if(!editLocked)el('revisionSheet').close()}
+el('revisionSheet').onclose=resetRevision
+el('revisionSheet').oncancel=e=>{if(editLocked)e.preventDefault()}
 el('newCopy').onsubmit=async e=>{
  e.preventDefault()
- const acc=el('revAcc').value.trim(),file=el('editedFile').files[0],reason=el('why').value.trim()
+ if(editLocked)return
+ checkNow()
+ if(!matchedRow||el('saveEdit').disabled)return
+ const r=matchedRow,acc=r[0],file=fileField.files[0],reason=el('why').value.trim()
  const out=el('editStatus')
  if(!ready){out.textContent='서열 색인이 준비된 뒤 시도하세요.';return}
  if(!file||!/\.txt$/i.test(file.name)||file.size>archiveLimit){out.textContent='64 MB 이하의 TXT 파일을 선택하세요.';return}
  if(!reason){out.textContent='수정 사유를 입력하세요.';return}
- const r=sequenceRecords.find(r=>r[0]===acc)
- if(!r){out.textContent='공개 DB에서 등록번호와 버전이 일치하는 서열을 찾지 못했습니다.';return}
- if(r[2]>archiveLimit){out.textContent='이 브라우저의 수정 이력은 파일당 64 MB까지 지원합니다.';return}
- const lock=on=>{for(const id of ['revAcc','editedFile','why','saveEdit','exitEdit'])el(id).disabled=on}
+ const lock=on=>{
+  editLocked=on
+  for(const id of ['revAcc','editedFile','why','saveEdit','exitEdit','checkAcc'])el(id).disabled=on
+  el('saveEdit').textContent=on?'원본 대조 중…':'이 브라우저에 저장'
+  if(!on&&el('revisionSheet').open)fileFeedback()
+ }
  lock(true)
  let message='수정한 TXT를 읽을 수 없습니다.'
  try{
@@ -3254,6 +3724,7 @@ el('newCopy').onsubmit=async e=>{
   message='저장 공간이나 브라우저 권한을 확인하세요. 이력을 추가하지 못했습니다.'
   await journalOp('entries',packet.meta.id,packet)
   el('revisionSheet').close();el('editQuery').value=acc
+  if(el('localHistory').hidden)activate(modes.indexOf(el('editMode')))
   await listEdits('원본과 수정본을 별도로 저장했습니다. 이력 백업에는 두 파일과 수정 사유가 포함됩니다.')
  }catch(e){out.textContent=e.name==='Error'&&/[가-힣]/.test(e.message)?e.message:message}
  finally{lock(false)}
