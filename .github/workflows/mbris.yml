@@ -1,0 +1,130 @@
+name: MBRIS
+on:
+  workflow_dispatch:
+    inputs:
+      valid_until:
+        description: '연장 승인 후 새 종료일만 입력 (YYYY-MM-DD). 비우면 조회만 합니다.'
+        required: false
+        type: string
+      valid_from:
+        description: '승인 시작일도 바뀐 경우에만 입력 (YYYY-MM-DD)'
+        required: false
+        type: string
+  schedule:
+    - cron: '23 19 * * *' # 04:23 KST
+permissions: {}
+concurrency:
+  group: mbris-check
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'JackPerMinute/seaweed-dna' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: mbris-check
+    timeout-minutes: 5
+    outputs:
+      hits: ${{ steps.check.outputs.hits }}
+    steps:
+      - name: Check scientific names against MBRIS
+        id: check
+        env:
+          SERVICE_KEY: ${{ secrets.MBRIS_SERVICE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, ssl, time, http.client, urllib.parse
+          from xml.etree import ElementTree as ET
+
+          def lookup(name):
+              query = urllib.parse.urlencode(dict(serviceKey=key, SpcScitfNm=name, pageNo=1, numOfRows=20))
+              conn = http.client.HTTPSConnection("apis.data.go.kr", timeout=18, context=ssl.create_default_context())
+              try:
+                  conn.request("GET", "/B553482/mbrisdataview3/taxonlist3?" + query)
+                  res = conn.getresponse()
+                  if res.status != 200:
+                      print("HTTP status", res.status)
+                      raise ValueError()
+                  raw = res.read(2_000_001)
+              finally:
+                  conn.close()
+              if len(raw) > 2_000_000 or b"<!DOCTYPE" in raw.upper():
+                  raise ValueError()
+              root = ET.fromstring(raw)
+              for tag in root.iter():
+                  tag.tag = tag.tag.split("}")[-1].lower()
+              code = root.findtext(".//resultcode", "").strip()
+              if code not in ("0", "00", "000", "0000", "NORMAL_SERVICE") or root.find("body") is None:
+                  print("Unexpected response code or body")
+                  raise ValueError()
+              for row in root.findall(".//item"):
+                  short = row.findtext("spcscitfnmshort", "").strip()
+                  full = row.findtext("spcscitfnm", "").strip()
+                  if (short == name or (not short and (full == name or full.startswith(name + " ")))) and row.findtext("spctxnid", "").strip().isdigit():
+                      return True
+              return False
+
+          key = os.environ.pop("SERVICE_KEY", "").strip()
+          hits = 0
+          if not key:
+              raise SystemExit("Missing API configuration")
+          for name in ("Chondrus ocellatus", "Codium fragile", "Undaria pinnatifida"):
+              for attempt in range(2):
+                  try:
+                      matched = lookup(name)
+                      print(name, "matched" if matched else "review")
+                      hits += matched
+                      break
+                  except Exception as err:
+                      print("Check failed:", type(err).__name__)
+                      if attempt:
+                          raise SystemExit("Keeping the last verified response.") from None
+                      time.sleep(5)
+              time.sleep(1)
+          if hits == 0:
+              raise SystemExit("No reference names matched. Check the service response.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("hits=" + str(hits), file=out)
+          PY
+
+  status:
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout@v6
+        with:
+          ref: main
+      - name: Record only the approved period and aggregate status
+        env:
+          HITS: ${{ needs.probe.outputs.hits }}
+          NEW_START: ${{ inputs.valid_from }}
+          NEW_END: ${{ inputs.valid_until }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib, re
+          from zoneinfo import ZoneInfo
+          def date(text):
+              if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
+                  raise SystemExit("Use YYYY-MM-DD")
+              return dt.date.fromisoformat(text)
+          path = pathlib.Path("mbris.json")
+          old = json.loads(path.read_text()) if path.exists() else {"start":"2026-12-15","end":"2028-12-15"}
+          start = date(os.environ["NEW_START"] or old["start"])
+          end = date(os.environ["NEW_END"] or old["end"])
+          today = dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
+          if start > today or start > end or end < date(old["end"]) or (os.environ["NEW_START"] and not os.environ["NEW_END"]):
+              raise SystemExit("Check the approved renewal period.")
+          if os.environ["HITS"] not in ("1", "2", "3"):
+              raise SystemExit("Invalid response count")
+          status = dict(start=str(start), end=str(end), checked=str(today), matched=int(os.environ["HITS"]))
+          path.write_text(json.dumps(status, indent=2) + "\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- mbris.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update MBRIS availability and approved dates'
+            git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+          fi
