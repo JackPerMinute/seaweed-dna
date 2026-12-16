@@ -1,0 +1,42 @@
+name: SILVA release check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 20 * * *' # 05:23 KST
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/silva.yml'
+      - 'silva_release.py'
+      - 'silva-index.json'
+      - 'silva-data/**'
+permissions:
+  contents: read
+concurrency:
+  group: public-silva-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check both stored rRNA subsets
+        run: python3 -B silva_release.py verify
+      - name: Compare public releases and validate changed subsets
+        if: github.event_name != 'push'
+        run: python3 -B silva_release.py refresh
+      - name: Publish only verified data from a newer release
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- silva-index.json; then exit 0; fi
+          python3 -B silva_release.py verify
+          git add -A -- silva-index.json silva-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update verified SILVA rRNA intervals"
+          git push origin HEAD:main
