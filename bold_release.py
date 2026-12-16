@@ -36,6 +36,13 @@ def validate(root,index):
     date = dt.date.fromisoformat(index['release'])
     if date > dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1):
         raise ValueError('Invalid release date')
+    if 'heldReasons' in index:
+        reasons = index['heldReasons']
+        keys = {'group','missing','rights','rank','accession','institution','provenance','other'}
+        if (not isinstance(reasons,dict) or not reasons.keys() <= keys
+                or any(type(n) is not int or n < 0 for n in reasons.values())
+                or sum(reasons.values()) != index['held']):
+            raise ValueError('Inconsistent exclusion counts')
     names = set(index['covered'])
     parts = index['parts']
     rows = index_rows(root,index)

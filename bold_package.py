@@ -3,6 +3,7 @@ Run from the repository root with a verified, licensed package stored outside th
 No credentials, photos, names of collectors, localities or whole release files are published.
 """
 import argparse
+from collections import Counter
 import datetime as dt
 import gzip
 import hashlib
@@ -67,9 +68,32 @@ def source_rows(source,names,temp):
         con.close()
 
 
+def exclusion_reason(r, names, active, targets, extra):
+    """Report only the first applicable reason for an already rejected candidate."""
+    if r['phylum'] not in ('Rhodophyta','Chlorophyta','Prasinodermatophyta') and r['class']!='Phaeophyceae':
+        return 'group'
+    if not r.get('nuc'):
+        return 'missing'
+    if r.get('restricted'):
+        return 'rights'
+    if r['species'] not in names:
+        sp=r['species']
+        sub=r.get('subspecies') or ''
+        candidates=[n for n in names if n.startswith(sp+' ') and sub in (n,sp+' '+n.split()[-1])]
+        if len(candidates)!=1:
+            return 'rank'
+    if r.get('insdc_acs') and not re.fullmatch(r'[A-Za-z]{1,6}_?\d{4,15}(?:\.\d+)?',r['insdc_acs']):
+        return 'accession'
+    if r.get('inst') and not select(r,targets,names,active) and select({**r,'inst':''},targets,names,active):
+        return 'institution'
+    if not extra:
+        return 'provenance'
+    return 'other'
+
+
 def export(records,names,active,release,output):
     accepted={}
-    rejected=0
+    reasons=Counter()
     matched=set()
     targets={' '.join(s.split()[:2]) for s in names}
     for r in records:
@@ -82,7 +106,7 @@ def export(records,names,active,release,output):
         extra=provenance(r)
         if (not row or not extra or r.get('restricted') or not re.fullmatch('[ACGTRYSWKMBDHVN-]+',norm)
                 or sum(norm.count(base) for base in 'ACGT')!=row[3] or len(seq)>20000000):
-            rejected+=1
+            reasons[exclusion_reason(r,names,active,targets,extra)]+=1
             continue
         # BOLD counts unambiguous bases. Display ungapped length separately.
         basecount=row[3]
@@ -131,8 +155,9 @@ def export(records,names,active,release,output):
         index.append(sha)
     save_index(rows)
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    rejected=sum(reasons.values())
     payload=dict(version=2,roster=ROSTER,checked=now,release=release,license='CC BY-SA 4.0',
-                 covered=names,matched=sorted(matched),indexParts=index,recordCount=len(rows),total=len(rows)+rejected,held=rejected,parts=parts)
+                 covered=names,matched=sorted(matched),indexParts=index,recordCount=len(rows),total=len(rows)+rejected,held=rejected,parts=parts,heldReasons=dict(sorted(reasons.items())))
     data=compact(payload)+b'\n'
     published=len(data)+sum((path/(s+'.json.gz')).stat().st_size for s in parts+index)
     if len(index)>128 or len(data)>40000000 or published>80000000:raise ValueError('Review storage budget')
