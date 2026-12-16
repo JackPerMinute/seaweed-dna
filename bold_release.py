@@ -14,7 +14,23 @@ def verify(root):
         if (root / 'bold-data').exists():
             raise ValueError('Missing manifest')
         return None
-    index = json.loads(manifest.read_bytes())
+    return validate(root,json.loads(manifest.read_bytes()))
+
+
+def read_block(root,sha):
+    if not re.fullmatch('[0-9a-f]{64}',sha):
+        raise ValueError('Invalid part identifier')
+    body=(root/'bold-data'/(sha+'.json.gz')).read_bytes()
+    if hashlib.sha256(body).hexdigest()!=sha:
+        raise ValueError('Checksum mismatch')
+    return json.loads(gzip.decompress(body))
+
+
+def index_rows(root,index):
+    return [row for key in index['indexParts'] for row in read_block(root,key)]
+
+
+def validate(root,index):
     if index.get('version') != 2 or index.get('license') != 'CC BY-SA 4.0':
         raise ValueError('Review BOLD source and license')
     date = dt.date.fromisoformat(index['release'])
@@ -22,7 +38,9 @@ def verify(root):
         raise ValueError('Invalid release date')
     names = set(index['covered'])
     parts = index['parts']
-    rows = index['rows']
+    rows = index_rows(root,index)
+    if index['recordCount']!=len(rows) or len(index['covered'])!=950:
+        raise ValueError('Index size mismatch')
     if (len(names) != 950 or not rows or not parts or len(set(parts)) != len(parts)
             or index['total'] != index['held'] + len(rows) or index['held'] < 0
             or hashlib.sha256(json.dumps(sorted(names),separators=(',',':')).encode()).hexdigest()
@@ -31,27 +49,29 @@ def verify(root):
     buckets = [{} for _ in parts]
     seen = set()
     for row in rows:
-        pid, marker, name, bp, group, _, _, _, _, part, digest, length = row
+        pid, marker, name, bp, group, sample, inst, ref, date_added, part, digest, length, extra, basecount = row
+        if (len(extra)!=5 or not all(isinstance(v,str) and not re.search(r'[\x00-\x1f<>@]|https?://',v,re.I) for v in [sample,inst,ref,date_added,*extra])
+                or not re.fullmatch(r'[A-Za-z0-9_-]{3,50}',pid)
+                or not re.fullmatch(r'[A-Za-z0-9_./()+-]{1,48}',marker)):
+            raise ValueError('Check provenance fields')
         key = 'BOLD:' + pid + '.' + marker
         if (key in seen or name not in names or group not in ('홍조류','녹조류','갈조류')
                 or not 0 <= part < len(parts) or not 0 < bp <= length <= 20000000):
             raise ValueError('Unverified or duplicate entry')
         seen.add(key)
-        buckets[part][key] = (bp, digest, length)
+        buckets[part][key] = (bp, digest, length, basecount)
     for shard, entries in zip(parts, buckets):
         if not entries or not re.fullmatch('[0-9a-f]{64}', shard):
             raise ValueError('Invalid part')
-        body = (root / 'bold-data' / (shard + '.json.gz')).read_bytes()
-        if hashlib.sha256(body).hexdigest() != shard:
-            raise ValueError('Checksum mismatch')
-        block = json.loads(gzip.decompress(body))
+        block = read_block(root, shard)
         if set(block) != set(entries):
             raise ValueError('Identifier mismatch')
         for key, seq in block.items():
-            bp, digest, length = entries[key]
-            if (not re.fullmatch('[ACGTURYSWKMBDHVN-]+', seq) or len(seq) != length
+            bp, digest, length, basecount = entries[key]
+            if (not re.fullmatch('[ACGTRYSWKMBDHVN-]+', seq.upper()) or len(seq) != length
                     or bp != len(seq.replace('-', ''))
-                    or hashlib.sha256(seq.encode()).hexdigest()[:32] != digest):
+                    or sum(seq.upper().count(base) for base in 'ACGT') != basecount or basecount<=0
+                    or hashlib.sha256(seq.upper().encode()).hexdigest()[:32] != digest):
                 raise ValueError('Sequence length or digest mismatch')
     print('Verified', len(rows), 'records from', date)
     return date
