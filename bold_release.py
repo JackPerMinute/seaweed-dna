@@ -1,44 +1,73 @@
-"""Check the BOLD public release notice, without credentials or sequence requests."""
+"""Verify the local BOLD subset, independently of the public portal and NCBI."""
 import datetime as dt
+import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
-import urllib.request
-
-URL = 'https://bench.boldsystems.org/index.php/datapackages/Latest'
 
 
-def release_date(page):
-    dates = re.findall(r'<h2>\s*BOLD DNA Barcode Reference Library (\d{1,2}-[A-Za-z]{3}-\d{4})\s*</h2>', page, re.I)
-    if (len(dates) != 1 or 'https://creativecommons.org/licenses/by-sa/4.0/' not in page
-            or 'doi.org/10.5883/DP-Latest' not in page):
-        raise ValueError('Check the package identifier and license before use')
-    date = dt.datetime.strptime(dates[0], '%d-%b-%Y').date()
+def verify(root):
+    manifest = root / 'bold-index.json'
+    if not manifest.exists():
+        if (root / 'bold-data').exists():
+            raise ValueError('Missing manifest')
+        return None
+    index = json.loads(manifest.read_bytes())
+    if index.get('version') != 2 or index.get('license') != 'CC BY-SA 4.0':
+        raise ValueError('Review BOLD source and license')
+    date = dt.date.fromisoformat(index['release'])
     if date > dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1):
         raise ValueError('Invalid release date')
+    names = set(index['covered'])
+    parts = index['parts']
+    rows = index['rows']
+    if (len(names) != 950 or not rows or not parts or len(set(parts)) != len(parts)
+            or index['total'] != index['held'] + len(rows) or index['held'] < 0
+            or hashlib.sha256(json.dumps(sorted(names),separators=(',',':')).encode()).hexdigest()
+            != '7cdebeca38de224d0f665751837dd22325a4e37b00bdb4c989248c89e761c6e5'):
+        raise ValueError('Unexpected checklist, record count or shard count')
+    buckets = [{} for _ in parts]
+    seen = set()
+    for row in rows:
+        pid, marker, name, bp, group, _, _, _, _, part, digest, length = row
+        key = 'BOLD:' + pid + '.' + marker
+        if (key in seen or name not in names or group not in ('홍조류','녹조류','갈조류')
+                or not 0 <= part < len(parts) or not 0 < bp <= length <= 20000000):
+            raise ValueError('Unverified or duplicate entry')
+        seen.add(key)
+        buckets[part][key] = (bp, digest, length)
+    for shard, entries in zip(parts, buckets):
+        if not entries or not re.fullmatch('[0-9a-f]{64}', shard):
+            raise ValueError('Invalid part')
+        body = (root / 'bold-data' / (shard + '.json.gz')).read_bytes()
+        if hashlib.sha256(body).hexdigest() != shard:
+            raise ValueError('Checksum mismatch')
+        block = json.loads(gzip.decompress(body))
+        if set(block) != set(entries):
+            raise ValueError('Identifier mismatch')
+        for key, seq in block.items():
+            bp, digest, length = entries[key]
+            if (not re.fullmatch('[ACGTURYSWKMBDHVN-]+', seq) or len(seq) != length
+                    or bp != len(seq.replace('-', ''))
+                    or hashlib.sha256(seq.encode()).hexdigest()[:32] != digest):
+                raise ValueError('Sequence length or digest mismatch')
+    print('Verified', len(rows), 'records from', date)
     return date
 
 
-def main():
-    with urllib.request.urlopen(URL, timeout=35) as response:
-        if response.status != 200 or response.geturl() != URL:
-            raise ValueError('Release page unavailable')
-        current = release_date(response.read(2000000).decode('utf-8'))
-    manifest = Path('bold-index.json')
-    index = json.loads(manifest.read_bytes()) if manifest.exists() else {}
-    installed = index.get('release')
-    if installed and dt.date.fromisoformat(installed) > current:
-        raise ValueError('Check unexpected rollback')
-    print('BOLD latest', current, 'stored', installed or 'pending')
-    if os.getenv('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-            print('release=' + current.isoformat(), file=out)
-        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-            print(f'[BOLD reference library]({URL}) · {current}', file=summary)
-            print('\nStored release matches.' if installed == current.isoformat()
-                  else '\nNew package pending review. No data was replaced.', file=summary)
-
-
 if __name__ == '__main__':
-    main()
+    stored = verify(Path.cwd())
+    if stored is None:
+        message = 'First BOLD package pending. No sequence storage verified.'
+    else:
+        message = f'Local BOLD package verified, release {stored}.'
+        if dt.datetime.now(dt.timezone.utc).date() >= stored + dt.timedelta(days=7):
+            message += ' Weekly review due.'
+    print(message)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+            print(message, file=summary)
+            print('\n[Check the official edition](https://bench.boldsystems.org/index.php/datapackages/Latest). '
+                  'This check does not query or import any external data.', file=summary)
