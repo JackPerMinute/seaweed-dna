@@ -26,10 +26,11 @@ def request(url, **params):
     raise RuntimeError('Source response unavailable: ' + str(code))
 
 
-def roster():
-    raw = request('https://jackperminute.github.io/seaweed-dna/data.js')
+def roster(site=None):
+    raw = (site / 'data.js').read_bytes() if site else request('https://jackperminute.github.io/seaweed-dna/data.js')
     db = json.loads(raw[14:])
-    html = Path('site/index.html').read_text()
+    html_path = (site / 'index.html') if site and (site / 'index.html').exists() else Path('site/index.html')
+    html = html_path.read_text(encoding='utf-8')
     status = json.loads(re.search('id="publicStatuses">(.*?)</script>', html)[1])
     active = {v['query']: v['group'] for v in db['names'].values()}
     names = sorted(set(active) | {s for s,_ in status})

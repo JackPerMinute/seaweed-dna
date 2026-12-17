@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import tempfile
+import time
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -39,10 +40,22 @@ def payload(obj):
 
 
 def read_url(url, limit=4_000_000):
-    with urllib.request.urlopen(url,timeout=70) as f:
-        data = f.read(limit+1)
-        check(len(data)<=limit and f.status==200,"Unexpected response")
-        return data
+    last_err = None
+    for attempt in range(3):
+        if attempt:
+            time.sleep(2 ** attempt)
+        try:
+            with urllib.request.urlopen(url,timeout=70) as f:
+                data = f.read(limit+1)
+                check(len(data)<=limit and f.status==200,"Unexpected response")
+                return data
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404 or exc.code < 500 and exc.code != 429:
+                raise
+            last_err = exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+    raise last_err
 
 
 def discover():
@@ -263,7 +276,9 @@ def build(args):
             (BLOCKS/(info["sha256"]+".json.gz")).write_bytes(zipped)
             index[unit]=info
     verify(index)
-    INDEX.write_bytes(payload(index)+b"\n")
+    pending = INDEX.with_suffix(".pending")
+    pending.write_bytes(payload(index)+b"\n")
+    pending.replace(INDEX)
     if old:
         for u in UNITS:
             if old[u]["sha256"]!=index[u]["sha256"]:

@@ -2445,7 +2445,9 @@ const geneType=v=>{
 }
 let pools=new Map(),scopeKey='',geneCounts=new Map(),kind='name'
 const picker=el('genePicker'),gInput=el('gSearch'),list=el('gList')
-const sequenceRecords=[],projectIndex=new Map()
+const sequenceRecords=[],projectIndex=new Map(),accIndex=new Map(),accStemIndex=new Map()
+// Runtime config hook for NAS / self-hosted deployments. Defaults to GitHub Pages when unset.
+const swdbCfg=window.SWDB_CONFIG&&typeof window.SWDB_CONFIG==='object'?window.SWDB_CONFIG:{}
 // BOLD is an independent list of public marker records. It never changes NCBI taxa, history or edits.
 let boldManifest=null,coverage=new Set(),originMode='all',boldStatus='loading',boldAt='',boldHeld=0,boldMatched=new Set()
 let boldRecords=[],boldPools=new Map(),boldBySpecies=new Map(),loadingBold=false
@@ -2458,7 +2460,7 @@ const baseSpecies=s=>s.split(' ').slice(0,2).join(' ')
 const isMined=b=>/Mined from GenBank/i.test(b.inst)
 const boldCollection=b=>isMined(b)?'GenBank 유래 · 보관기관 미확인':b.inst||'보관기관 미확인'
 const boldMissing=()=>boldStatus!=='ready'
-const bEndpoint='https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/main/bold-index.json'
+const bEndpoint=swdbCfg.boldEndpoint||'https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/main/bold-index.json'
 const bDigest='7cdebeca38de224d0f665751837dd22325a4e37b00bdb4c989248c89e761c6e5'
 const boldNotice=()=>boldStatus==='loading'?'BOLD 목록을 확인하고 있습니다.':'BOLD 목록을 불러오지 못했습니다. NCBI는 계속 이용할 수 있습니다.'
 function buildBoldIndex(payload){
@@ -2607,9 +2609,9 @@ async function loadBold(){
   if(!res.ok)throw Error()
   const payload=await res.json()
   if(payload.version!==2||!Array.isArray(payload.indexParts)||!payload.indexParts.length||payload.indexParts.length>128)throw Error()
+  const blocks=await Promise.all(payload.indexParts.map(key=>boldBlock(key)))
   const rows=[]
-  for(const key of payload.indexParts){
-   const records=await boldBlock(key)
+  for(const records of blocks){
    if(!Array.isArray(records))throw Error()
    for(const tuple of records)rows.push(tuple)
   }
@@ -2631,7 +2633,7 @@ async function loadBold(){
  }
 }
 // The SILVA reference is independent of GenBank versions and BOLD specimens.
-const svEndpoint=bEndpoint.replace('bold-index.json','silva-index.json')
+const svEndpoint=swdbCfg.silvaEndpoint||bEndpoint.replace('bold-index.json','silva-index.json')
 const svLicense='https://creativecommons.org/licenses/by/4.0/'
 const svUnits=['SSU','LSU']
 let svStatus='idle',svManifest=null,svRows=[],svPools=new Map(),svCounts=new Map()
@@ -2657,12 +2659,13 @@ function svFormatRow(r,mode){
 }
 function svFilter(f,parsed){
  const terms=parsed?[]:normalize(f.keyword).split(/[\s,]+/).filter(Boolean)
+ if(terms.some(t=>/^[a-z][a-z0-9_]*\d\.\d+$/.test(t)))return ()=>false
  return r=>{
   const b=r.sv,d=b.taxon
-  if(['group','genus','species'].some(k=>f[k]&&f[k]!==d[k]))return false
+  if((f.group&&f.group!==d.group)||(f.genus&&f.genus!==d.genus)||(f.species&&f.species!==d.species))return false
   if(f.gene&&f.gene!==b.unit)return false
   if(parsed)return parsed.gene.every(g=>g===normalize(b.unit))&&parsed.organism.every(n=>d.names.has(n)||koreanFor(d.query)?.[0]===n||normalize(b.name)===n)
-  return terms.every(t=>!/^[a-z][a-z0-9_]*\d\.\d+$/.test(t)&&(b.key.includes(t)||labelMatch(d.query,t,d.group)||[...d.names].some(n=>n.includes(t))))
+  return !terms.length||terms.every(t=>b.key.includes(t)||labelMatch(d.query,t,d.group)||d.namesArr.some(n=>n.includes(t)))
  }
 }
 async function svGet(url,hash){
@@ -2688,9 +2691,15 @@ async function loadSilva(){
   if(allowed.size!==950)throw Error()
   const taxa=new Map(),rows=[],counts=new Map(),ids=new Set()
   for(const unit of svUnits){
-   const info=m[unit],key=info.sha256
-   if(info.unit!==unit||!/^\d{2,3}(?:\.\d+)?$/.test(info.release)||!/^[a-f0-9]{64}$/.test(key))throw Error()
-   const packed=await svGet(svEndpoint.replace('silva-index.json','silva-data/'+key+'.json.gz'),key)
+   const info=m[unit],key=info?.sha256
+   if(!info||info.unit!==unit||!/^\d{2,3}(?:\.\d+)?$/.test(info.release)||!/^[a-f0-9]{64}$/.test(key))throw Error()
+  }
+  const unitBlocks=await Promise.all(svUnits.map(unit=>{
+   const key=m[unit].sha256
+   return svGet(svEndpoint.replace('silva-index.json','silva-data/'+key+'.json.gz'),key)
+  }))
+  for(let ui=0;ui<svUnits.length;ui++){
+   const unit=svUnits[ui],info=m[unit],packed=unitBlocks[ui]
    if(!Array.isArray(packed)||!packed.length||packed.length!==info.count)throw Error()
    const inUnit=new Set()
    for(const [tag,sp,group,name,organ,rnaHash,dnaHash,seq] of packed){
@@ -2706,7 +2715,7 @@ async function loadSilva(){
      const mapped=data.filter(d=>d.query===sp)
      if(mapped.some(d=>d.group!==group))throw Error()
      const names=new Set([normalize(sp),...mapped.flatMap(d=>[...d.alias,...d.normal])])
-     taxa.set(sp,{names,query:sp,group,species:sp,genus:sp.split(' ')[0]})
+     taxa.set(sp,{names,namesArr:[...names],query:sp,group,species:sp,genus:sp.split(' ')[0]})
     }
     const taxon=taxa.get(sp)
     if(taxon.group!==group)throw Error()
@@ -2806,23 +2815,27 @@ function fromSilva(batch){
 }
 
 function boldFilter(f,parsed){
- const terms=parsed?[]:normalize(f.keyword).split(/[\s,]+/).filter(Boolean)
+ const accRe=/^[a-z][a-z0-9_]*\d\.\d+$/
+ const terms=parsed?[]:normalize(f.keyword).split(/[\s,]+/).filter(Boolean).map(t=>({t,isAcc:accRe.test(t)}))
  const accepted=new Map()
  for(const d of boldPools.keys()){
-  if(['group','genus','species'].some(k=>f[k]&&f[k]!==d[k]))continue
+  if((f.group&&f.group!==d.group)||(f.genus&&f.genus!==d.genus)||(f.species&&f.species!==d.species))continue
   const name=normalize(d.query)
   if(parsed&&!parsed.organism.every(t=>name===t||koreanFor(d.query)?.[0]===t||d.alias.includes(t)))continue
-  accepted.set(d,terms.filter(t=>!name.includes(t)&&!d.alias.some(a=>a.includes(t))&&!labelMatch(d.query,t,d.group)))
+  accepted.set(d,terms.filter(({t})=>!name.includes(t)&&!d.alias.some(a=>a.includes(t))&&!labelMatch(d.query,t,d.group)))
  }
  return r=>{
   const b=r.bold,need=accepted.get(b.taxon)
-  return need&&(!f.gene||b.marker===f.gene)&&(!parsed||parsed.gene.every(t=>normalize(b.marker)===t))&&
-   need.every(t=>/^[a-z][a-z0-9_]*\d\.\d+$/.test(t)?b.ref.toLowerCase()===t:b.key.includes(t)||r[0].toLowerCase()===t)
+  if(!need)return false
+  if((f.gene&&b.marker!==f.gene)||(parsed&&!parsed.gene.every(t=>normalize(b.marker)===t)))return false
+  if(!need.length)return true
+  const rlc=r.lc||(r.lc=r[0].toLowerCase()),reflc=b.reflc??(b.reflc=b.ref.toLowerCase())
+  return need.every(({t,isAcc})=>isAcc?reflc===t:b.key.includes(t)||rlc===t)
  }
 }
 function renderSourceCountsOnly(){
  const f=filtersNow(),blocked=!!searchIssue||!el('projectGuide').hidden
- const nc=blocked?[]:sequenceRecords.filter(compile(f,fieldQuery))
+ const nc=blocked?[]:filterNCBI(f,fieldQuery)
  const bo=blocked?[]:boldRecords.filter(boldFilter(f,fieldQuery))
  sourceResults(f,nc,bo)
  if(originMode==='bold'&&boldMissing())render()
@@ -3037,7 +3050,7 @@ async function boldBlock(i,job){
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
   const packed=await new Response(stream).json()
   if(typeof i==='string')return packed
-  if(savedBold.size>=4)savedBold.delete(savedBold.keys().next().value)
+  if(savedBold.size>=8)savedBold.delete(savedBold.keys().next().value)
   savedBold.set(hash,packed)
   return packed
  }finally{clearTimeout(timer)}
@@ -3168,6 +3181,11 @@ function indexGenes(){
    }
    continue
   }
+  const lc=r[0].toLowerCase()
+  r.lc=lc
+  accIndex.set(lc,r)
+  const dot=lc.indexOf('.')
+  if(dot>0){const st=lc.slice(0,dot);if(!accStemIndex.has(st))accStemIndex.set(st,r)}
   sequenceRecords.push(r)
   const d=details(r)
   if(!pools.has(d))pools.set(d,new Map())
@@ -3323,12 +3341,13 @@ function parseFields(input){
 }
 function compile(f,parsed=parseFields(f.keyword)){
  if(parsed?.error)return ()=>false
- const terms=parsed?[]:f.keyword.normalize('NFC').toLowerCase().split(/[\s,]+/).filter(Boolean)
+ const accRe=/^[a-z][a-z0-9_]*\d\.\d+$/
+ const terms=parsed?[]:f.keyword.normalize('NFC').toLowerCase().split(/[\s,]+/).filter(Boolean).map(t=>({t,isAcc:accRe.test(t),isKnownGene:knownGeneTokens.has(t)}))
  const taxa=new Map()
  for(const [tid,d] of Object.entries(db.names)){
-  if(['group','species','genus'].some(k=>f[k]&&f[k]!==d[k]))continue
+  if((f.group&&f.group!==d.group)||(f.species&&f.species!==d.species)||(f.genus&&f.genus!==d.genus))continue
   if(parsed&&!parsed.organism.every(v=>d.normal.includes(v)||d.alias.includes(v)||koreanFor(d.query)?.[0]===v))continue
-  taxa.set(+tid,terms.filter(t=>!labelMatch(d.query,t,d.group)&&!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
+  taxa.set(+tid,terms.filter(({t})=>!labelMatch(d.query,t,d.group)&&!d.normal.some(s=>s.includes(t))&&!d.alias.some(s=>s.includes(t))))
  }
  const g=f.gene||parsed?.gene.length?new Set(geneSets.flatMap((a,i)=>{
   if(f.gene&&!a.includes(f.gene))return []
@@ -3338,8 +3357,19 @@ function compile(f,parsed=parseFields(f.keyword)){
  return r=>{
   if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(r[4]))return false
   const need=taxa.get(r[1]);if(!need)return false
-  return need.every(t=>/^[a-z][a-z0-9_]*\d\.\d+$/.test(t)?r[0].toLowerCase()===t||(knownGeneTokens.has(t)&&geneSets[r[4]].some(v=>v.toLowerCase()===t)):r[0].toLowerCase().includes(t)||genes[r[4]].includes(t))
+  if(!need.length)return true
+  const lc=r.lc||(r.lc=r[0].toLowerCase())
+  return need.every(({t,isAcc,isKnownGene})=>isAcc?lc===t||(isKnownGene&&geneSets[r[4]].some(v=>v.toLowerCase()===t)):lc.includes(t)||genes[r[4]].includes(t))
  }
+}
+function filterNCBI(f,parsed){
+ if(parsed?.error)return []
+ const raw=f.keyword.normalize('NFC').trim().toLowerCase()
+ if(!parsed&&raw&&!/[\s,]/.test(raw)&&/^[a-z][a-z0-9_]*\d\.\d+$/.test(raw)&&!knownGeneTokens.has(raw)){
+  const hit=accIndex.get(raw)
+  return hit&&compile(f,parsed)(hit)?[hit]:[]
+ }
+ return sequenceRecords.filter(compile(f,parsed))
 }
 function evidence(r){
  const d=details(r),out=[]
@@ -3390,7 +3420,7 @@ function render(){
  el('searchIssue').textContent=searchIssue
  el('q').setAttribute('aria-invalid',String(!!searchIssue))
  const blocked=project||searchIssue
- const nc=blocked?[]:sequenceRecords.filter(compile(f,fieldQuery))
+ const nc=blocked?[]:filterNCBI(f,fieldQuery)
  const bo=blocked?[]:boldRecords.filter(boldFilter(f,fieldQuery))
  shown=sourceResults(f,nc,bo)
  available=shown.reduce((n,r)=>n+Number(dna(r)),0)
@@ -3441,8 +3471,14 @@ function draw(){
  el('page').textContent=searchIssue?'':(shown.length?page+1:0)+' / '+fmt(Math.ceil(shown.length/SIZE))
  el('prev').disabled=!page;el('next').disabled=offset+SIZE>=shown.length
 }
-el('prev').onclick=()=>{page--;draw()}
-el('next').onclick=()=>{page++;draw()}
+function pageTop(){if(el('total').getBoundingClientRect().top<0)el('total').scrollIntoView({behavior:'auto',block:'start'})}
+el('prev').onclick=()=>{page--;draw();pageTop()}
+el('next').onclick=()=>{page++;draw();pageTop()}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||el('lookup').hidden)return
+ if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return
+ e.preventDefault();el('q').focus();el('q').select()
+})
 el('rows').onchange=e=>{const r=shown[+e.target.value];if(e.target.checked)selected.add(r);else selected.delete(r);count()}
 el('all').onchange=()=>{selected=el('all').checked?new Set(shown.filter(dna)):new Set();draw();count()}
 el('q').oninput=render
@@ -3636,7 +3672,8 @@ function remoteId(header){
 }
 async function fromNCBI(batch,job){
  const acc=new Map(batch.map(r=>[r[0],r]))
- const url='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&tool=krseaweeddb&id='+encodeURIComponent([...acc.keys()].join(','))
+ const efetchBase=swdbCfg.ncbiEfetchBase||'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
+ const url=efetchBase+'?db=nuccore&rettype=fasta&retmode=text&tool=krseaweeddb&id='+encodeURIComponent([...acc.keys()].join(','))
  for(let attempt=0;attempt<4;attempt++){
   await new Promise(ok=>setTimeout(ok,Math.max(0,nextRequest-Date.now())))
   nextRequest=Date.now()+750
@@ -3739,7 +3776,7 @@ async function assemble(rows,token,notice,job){
 }
 const PART_TARGET=128000000
 let transfer=null
-const recordOrder=(a,b)=>(a.sv?3e6:a.bold?2e6:a[6]?a[5]:1e6)-(b.sv?3e6:b.bold?2e6:b[6]?b[5]:1e6)
+const recordOrder=(a,b)=>(a.sv?3e6:a.bold?2e6+a.bold.part:a[6]?a[5]:1e6)-(b.sv?3e6:b.bold?2e6+b.bold.part:b[6]?b[5]:1e6)
 const recordBytes=r=>(r[6]||r[11]||0)+7+(r.linked?enc.encode(linkedCredit(r.linked)).length:0)
 const seqNum=(i,n)=>String(i).padStart(Math.max(3,String(n).length),'0')
 function splitPlan(rows,name,scope,f,snapshot,limit=BYTE_LIMIT,target=PART_TARGET){
@@ -4223,7 +4260,7 @@ function feedData(){
   if(!Array.isArray(x[k])||x[k].some(e=>!Array.isArray(e)||!isoDay(e[1])))return null
   for(const [a] of x[k])map.set(a,null)
  }
- for(const r of records)if(dna(r)&&map.has(r[0]))map.set(r[0],r)
+ for(const a of map.keys()){const r=accIndex.get(a.toLowerCase());if(r)map.set(a,r)}
  if([...map.values()].some(r=>!r))return null
  const groups={}
  for(const k of ['new','version','late']){
@@ -4575,7 +4612,8 @@ document.addEventListener('click',e=>{
 })
 // Only pull public run metadata on demand. Failures never turn into a clean bill of health.
 let reviews=null,choice=-1,reviewLimit=25,jobsAt=0,loadingIndex=true
-const actionsRoot='https://github.com/JackPerMinute/seaweed-dna/actions/'
+const actionsRoot=swdbCfg.actionsWebBase||'https://github.com/JackPerMinute/seaweed-dna/actions/'
+const actionsApiBase=swdbCfg.actionsApiBase==='none'?null:(swdbCfg.actionsApiBase||'https://api.github.com/repos/JackPerMinute/seaweed-dna/actions/')
 const localStamp=iso=>new Date(Date.parse(iso)+32400000).toISOString().slice(0,16).replace('T',' ')+' KST'
 const auditLine=(title,value,ok=true)=>'<div class="auditLine spread"><b>'+esc(title)+'</b><span class="'+(ok?'ok':'warn')+'">'+esc(value)+'</span></div>'
 let jobRefresh
@@ -4588,11 +4626,15 @@ async function checkRuns(force=false){
  el('checkAgain').disabled=true
  const out=el('collectionJobs')
  out.innerHTML=quietText('최근 수집 작업을 확인하고 있습니다.')
+ if(!actionsApiBase){
+  out.innerHTML=auditLine('로컬 서버 운영','자동 수집 상태는 서버 일정 로그에서 확인합니다.',true)
+  jobsAt=Date.now();el('checkAgain').disabled=false;return
+ }
  try{
   const rows=await Promise.all([['update.yml','NCBI 서열 수집'],['mbris.yml','MBRIS 표본 대조'],['bold.yml','BOLD 저장본 점검'],['silva.yml','SILVA 배포본 확인']].map(async([workflow,label])=>{
    const path='workflows/'+workflow,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500)
    try{
-    const res=await fetch('https://api.github.com/repos/JackPerMinute/seaweed-dna/actions/'+path+'/runs?branch=main&per_page=10',{signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+    const res=await fetch(actionsApiBase+path+'/runs?branch=main&per_page=10',{signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
     if(!res.ok)throw Error()
     const stamp=r=>r.run_started_at||r.created_at
     const runs=(await res.json()).workflow_runs.filter(r=>Number.isSafeInteger(r.id)&&r.head_branch==='main')
@@ -4820,16 +4862,13 @@ function checkNumber(explicit=false){
  if(projectIndex.has(acc))return markNumber('프로젝트 대표 번호입니다. 염기서열이 있는 개별 등록번호를 입력하세요.','bad')
  const match=/^([A-Z][A-Z0-9_]*\d)(?:\.([1-9][0-9]*))?$/.exec(acc)
  if(!match&&!pdb)return markNumber('등록번호와 버전 형식을 확인하세요. 예) PX555716.1','bad')
- const prefix=match?match[1]+'.':''
- let other=''
- for(const row of sequenceRecords){
-  if(row[0]===acc){
-   if(row[2]>archiveLimit)return markNumber('DB에 있지만 64 MB를 초과해 이 브라우저에 저장할 수 없습니다.','bad')
-   const d=details(row)
-   return markNumber('DB 확인 완료 · '+acc+' · '+speciesLabel(d.query)+' · '+fmt(row[2])+' bp','ok',row)
-  }
-  if(prefix&&!other&&row[0].startsWith(prefix))other=row[0]
+ const exact=accIndex.get(acc.toLowerCase())
+ if(exact){
+  if(exact[2]>archiveLimit)return markNumber('DB에 있지만 64 MB를 초과해 이 브라우저에 저장할 수 없습니다.','bad')
+  const d=details(exact)
+  return markNumber('DB 확인 완료 · '+acc+' · '+speciesLabel(d.query)+' · '+fmt(exact[2])+' bp','ok',exact)
  }
+ const other=match?accStemIndex.get(match[1].toLowerCase())?.[0]||'':''
  if(other){
   const text=match[2]?'이 버전은 현재 DB에 없습니다.':'버전 번호가 빠졌습니다.'
   return markNumber(text+' 등록된 번호는 '+other+'입니다. 파일의 버전과 대조하세요.','bad')
@@ -5472,8 +5511,9 @@ loadBold();loadSilva();init()
 ;(()=>{
  const byId=id=>document.getElementById(id)
  const dialog=byId('mbrisAlert'), cacheKey='seaweed.mbris.v1'
- const day=86400000, url='https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/refs/heads/main/mbris.json'
- const direct='https://api.github.com/repos/JackPerMinute/seaweed-dna/contents/mbris.json?ref=main'
+ const cfg=window.SWDB_CONFIG&&typeof window.SWDB_CONFIG==='object'?window.SWDB_CONFIG:{}
+ const day=86400000, url=cfg.mbrisEndpoint||'https://raw.githubusercontent.com/JackPerMinute/seaweed-dna/refs/heads/main/mbris.json'
+ const direct=cfg.mbrisFallbackEndpoint!==undefined?cfg.mbrisFallbackEndpoint:'https://api.github.com/repos/JackPerMinute/seaweed-dna/contents/mbris.json?ref=main'
  let state={start:'2026-12-15',end:'2028-12-15',checked:'2026-12-15',matched:3}
  let shown='', busy=false, lastDay='', lastCheck=0
  const daysLeft=()=>Math.round((Date.parse(state.end)-Date.parse(koreaDay()))/day)
@@ -5519,7 +5559,7 @@ loadBold();loadSilva();init()
   try{
    let live=await readStatus(url)
    // Recheck against main before a warning, since the CDN can still hold the old period.
-   if(!live||daysLeft()<=30)live=(await readStatus(direct))||live
+   if(direct&&(!live||daysLeft()<=30))live=(await readStatus(direct))||live
    if(live)try{localStorage.setItem(cacheKey,JSON.stringify(state))}catch{}
    renderStatus(live)
   }finally{busy=false;lastCheck=Date.now()}

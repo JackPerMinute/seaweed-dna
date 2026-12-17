@@ -180,13 +180,14 @@ def main():
     parser.add_argument('source',type=Path,help='Local official Parquet file outside this repository')
     parser.add_argument('--release',required=True,type=dt.date.fromisoformat)
     parser.add_argument('--license-confirmed',action='store_true',help='Source is licensed CC BY-SA 4.0')
+    parser.add_argument('--site',type=Path,help='Optional local site directory (reads data.js offline for NAS/server runs)')
     args=parser.parse_args()
     if not args.license_confirmed or args.source.resolve().is_relative_to(Path.cwd().resolve()):
         raise ValueError('Check package license and move input outside checkout.')
     day=args.release.strftime('%d-%b-%Y')
     if day.lower() not in args.source.name.lower() or args.release>dt.datetime.now(dt.timezone.utc).date():
         raise ValueError('Source date mismatch')
-    names,active=roster()
+    names,active=roster(args.site)
     targets={' '.join(n.split()[:2]) for n in names}
     with tempfile.TemporaryDirectory() as tmp:
         export(source_rows(args.source,targets,tmp),names,active,args.release.isoformat(),Path.cwd())
