@@ -631,7 +631,7 @@ body:has(#walk[open]) #guideOpen{visibility:hidden}
  #boldInfo #boldStats>div>span{font-size:13px;padding-left:0}
 }
 .sourceTag{font-size:11px;letter-spacing:.02em;display:inline-flex;justify-content:center;padding:3px 7px;line-height:1.35;font-weight:650;color:#0a55aa;border-radius:7px;background:#e6f0ff;margin:4px 7px 0 0;vertical-align:baseline}
-.sourceTag.bo{background:#e0f4ef;color:#07604f}
+.sourceTag.bo{background:#e3f5ec;color:#0b6641}
 article>a small{margin:0;text-decoration:none;font-size:12px;line-height:1.3;text-align:left;color:#50647d}
 article>a:has(small){line-height:1.5;align-self:center}
 article>button[data-index]{padding:0 6px}
@@ -640,7 +640,8 @@ article>button[data-index]{padding:0 6px}
 #selectedTools{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 #sourceChoice,#citeFallback{width:min(94vw,450px);max-width:94vw;max-height:93dvh;background:#fcfdff;border:1px solid #fff8;border-radius:20px;box-shadow:0 14px 70px #12294735;padding:20px 23px;color:#1d3046;overflow:auto;margin:auto}
 #sourceChoice::backdrop,#citeFallback::backdrop{background:#0b1b364d}
-#citeFallback{width:min(94vw,620px)}\n#citeFallback textarea{width:100%;height:min(54dvh,480px);font:inherit;font-size:15px;line-height:1.6;overflow-wrap:anywhere;color:inherit;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px}
+#citeFallback{width:min(94vw,620px)}
+#citeFallback textarea{width:100%;height:min(54dvh,480px);font:inherit;font-size:15px;line-height:1.6;overflow-wrap:anywhere;color:inherit;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px}
 #sourceChoice h2{font-size:22px;letter-spacing:-.04em;margin:2px 0 5px}
 #sourceChoice p{font-size:14px;margin:6px 0 16px;line-height:1.6;color:#485b74;word-break:keep-all}
 #sourceChoice .originHead{display:flex;justify-content:space-between;align-items:center;color:var(--blue);font-weight:600;font-size:14px}
@@ -690,7 +691,7 @@ article>button[data-index]{padding:0 6px}
 #svInfo a{display:inline;min-height:0}
 #svInfo details{padding-top:8px;font-size:14px}
 .svRegion{display:block;color:var(--sub);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.sourceTag.sv{color:#115f71;background:#e5f5f6}
+.sourceTag.sv{color:#6b21a8;background:#f2e8ff}
 #svInfo strong,#svPercent{color:var(--blue)}
 #svStatus button{margin-left:8px}
 #svFormat[hidden],#svOverview[hidden],#originOptions[hidden],#svFormatNote[hidden],#whichOrigin[hidden]{display:none}
@@ -737,7 +738,7 @@ article>button[data-index]{padding:0 6px}
 <div class="bigStats"><div>목록 대상<strong>950종</strong></div><div>분류 ID 확인<strong id="polled"></strong></div></div>
 <div class="meter"><progress id="meter" aria-label="전체 대상종 중 일치 비율" max="950"></progress><b id="percent"></b></div>
 <div id="stats"></div>
-<p class="pilotLine">공개 등록 기록 · 전 세계 채집 · 기관 유전체·부분 서열·주석이 없는 기록도 포함합니다.</p>
+<p class="pilotLine">공개 등록 기록 · 전 세계 채집 · 세포소기관 유전체·부분 서열·주석이 없는 기록도 포함합니다.</p>
   </div>
   <div class="sheet" id="boldInfo" role="region" aria-labelledby="boldTitle">
    <div class="scopeHeading"><h2 id="boldTitle">BOLD 수집 범위</h2><span id="boldBadge"></span></div>
@@ -777,7 +778,7 @@ article>button[data-index]{padding:0 6px}
    </div>
    <details><summary>SSU·LSU와 TXT 이용 방법</summary>
     <p>리보솜의 작은 소단위(SSU, 16S·18S 등)와 큰 소단위(LSU, 23S·28S 등)의 RNA 구간입니다. 엽록체와 미토콘드리아 기록도 포함될 수 있습니다.</p>
-    <p>정렬되지 않은 염기가 제외된 SILVA Parc 자료입니다. 등록번호 뒤 숫자 두 개는 시작과 끝 좌표입니다. 원등록 기록 전체와 길이가 다를 수 있습니다.</p>
+    <p>rRNA 정렬 구간 밖의 염기를 잘라낸 SILVA Parc(truncated) 자료입니다. 등록번호 뒤 숫자 두 개는 시작과 끝 좌표입니다. 원등록 기록 전체와 길이가 다를 수 있습니다.</p>
     <p>기준 학명과 분류를 확인하고 이명과 세포소기관 표기는 NCBI 등록번호까지 대조합니다. 미수록은 해당 생물에 서열이 없다는 뜻이 아닙니다.</p>
     <p id="svHeld" hidden></p>
     <p>RNA TXT는 배포본의 염기를 유지합니다. DNA TXT는 U를 T로 바꿉니다. 공유 시 출처, 판, 라이선스와 변경 내용을 표시하세요.</p>
@@ -2123,6 +2124,7 @@ article>button[data-index]{padding:0 6px}
 <script>
 const el=id=>document.getElementById(id), db=window.marine, records=[], data=Object.values(db.names)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const sciName=s=>'<i>'+esc(s).replace(/ (var\.|subsp\.|f\.|cf\.|aff\.|sp\.) /g,'</i> $1 <i>')+'</i>'
 const fmt=n=>n.toLocaleString('ko-KR'),normalize=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase()
 // MBRIS 2026, marine plants. Keys are the annual checklist names, never inferred aliases.
 // A value is [Korean name, printed page]. Only the two names from the appendix use p. 75.
@@ -2643,7 +2645,7 @@ const originOf=r=>r.sv?'silva':r.bold?'bold':'ncbi'
 const svNotice=()=>svStatus==='error'?'SILVA 자료를 확인할 수 없습니다. 다른 출처는 계속 이용할 수 있습니다.':'SILVA 수록 자료를 확인하고 있습니다.'
 const svUrl=b=>'https://www.arb-silva.de/browser/'+b.unit.toLowerCase()+'/'+encodeURIComponent(b.acc)
 const svText=b=>b.unit+' '+b.release+' · '+b.start+'–'+b.end
-const svOrgan=b=>b.organ==='chloroplast'?'엽록체':b.organ==='mitochondria'?'미토콘드리아':'진핵생물'
+const svOrgan=b=>b.organ==='chloroplast'?'엽록체':b.organ==='mitochondria'?'미토콘드리아':'핵 (진핵)'
 const svDoi=b=>['SSU:144','LSU:138.2'].includes(b.unit+':'+b.release)?'https://doi.org/10.82364/'+b.release+'/'+b.unit+'/Parc/FASTA/unaligned/truncated':'https://www.arb-silva.de/arb-files'
 const svHeader=(r,mode='dna')=>{
  const b=r.sv
@@ -2798,9 +2800,9 @@ function resultDownload(r,i){
 function svRow(r,i){
  const b=r.sv
  return '<article class="boldRow svRow"><label><input type="checkbox" aria-label="'+esc(b.unit+' '+b.acc)+' 선택" value="'+i+'" '+(selected.has(r)?'checked':'')+'></label>'+
- '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
+ '<span><button class="taxonLink" data-species="'+esc(b.sp)+'">'+sciName(b.sp)+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
  resultLink('INSDC',b.acc,svUrl(b))+'<span>'+b.unit+' rRNA<small class="svRegion">'+b.start+'–'+b.end+'</small></span><span>'+fmt(r[2])+' nt</span>'+
- '<details><summary>수록 구간 · 원문 보기</summary><p>등록번호 · '+esc(b.acc)+' (버전 미표기)<br>수록 구간 · '+svText(b)+' · '+svOrgan(b)+'<br>원자료 학명 · <i>'+esc(b.name)+'</i><br>정렬되지 않은 염기를 제외한 SILVA Parc 자료입니다. 원등록 기록의 전체 길이와 다를 수 있습니다.</p><p>'+publicLink(svUrl(b),'SILVA 원문 보기')+' · '+publicLink(ncbi(b.acc),'NCBI 등록 기록')+'</p>'+citeAction(i)+'</details>'+
+ '<details><summary>수록 구간 · 원문 보기</summary><p>등록번호 · '+esc(b.acc)+' (버전 미표기)<br>수록 구간 · '+svText(b)+' · '+svOrgan(b)+'<br>원자료 학명 · '+sciName(b.name)+'<br>rRNA 정렬 구간 밖의 염기를 잘라낸 SILVA Parc(truncated) 자료입니다. 원등록 기록의 전체 길이와 다를 수 있습니다.</p><p>'+publicLink(svUrl(b),'SILVA 원문 보기')+' · '+publicLink(ncbi(b.acc),'NCBI 등록 기록')+'</p>'+citeAction(i)+'</details>'+
  resultDownload(r,i)+'</article>'
 }
 function fromSilva(batch){
@@ -2888,9 +2890,9 @@ function boldRow(r,i){
  const ref=b.ref==='!'?'연결 보류':b.ref?esc(b.ref)+(b.ref.includes('.')?'':' (버전 미표기)'):'미확인'
  const note=isMined(b)?'GenBank에서 가져온 자료입니다. 출처별 길이가 다를 수 있습니다.':'같은 표본에서 마커가 다른 경우 각각 표시합니다.'
  return '<article class="boldRow"><label><input type="checkbox" aria-label="'+esc(b.pid+' '+b.marker)+' 선택" value="'+i+'" '+(selected.has(r)?'checked':'')+'></label>'+
-  '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
+  '<span><button class="taxonLink" data-species="'+esc(b.sp)+'">'+sciName(b.sp)+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
   resultLink('Process ID',b.pid,link)+'<span>'+esc(b.marker)+'</span><span>'+fmt(r[2])+' bp</span>'+
-  '<details><summary>표본 정보 · 원문 보기</summary><p>기준 학명 · <i>'+esc(b.sp)+'</i><br>Process ID · '+esc(b.pid)+'<br>Sample ID · '+esc(b.sample||'미확인')+'<br>표본 보관기관 · '+esc(boldCollection(b))+'<br>GenBank / INSDC 등록번호 · '+ref+(b.basecount!==r[2]||b.length!==r[2]?'<br>정렬용 기호(-)를 뺀 서열 길이 · '+fmt(r[2])+' bp<br>BOLD의 A·C·G·T 수 · '+fmt(b.basecount)+'개<br>원본에는 모호한 염기 기호 또는 정렬용 기호가 포함됩니다.':'')+(b.extra[0]?'<br>표본 소유기관 · '+esc(b.extra[0]):'')+(b.extra[3]?'<br>자료 묶음 · '+esc(b.extra[3]):'')+'<br>'+esc(note)+'<br>'+publicLink(link,'BOLD 원문 보기')+'</p>'+citeAction(i)+'</details>'+
+  '<details><summary>표본 정보 · 원문 보기</summary><p>기준 학명 · '+sciName(b.sp)+'<br>Process ID · '+esc(b.pid)+'<br>Sample ID · '+esc(b.sample||'미확인')+'<br>표본 보관기관 · '+esc(boldCollection(b))+'<br>GenBank / INSDC 등록번호 · '+ref+(b.basecount!==r[2]||b.length!==r[2]?'<br>정렬용 기호(-)를 뺀 서열 길이 · '+fmt(r[2])+' bp<br>BOLD의 A·C·G·T 수 · '+fmt(b.basecount)+'개<br>원본에는 모호한 염기 기호 또는 정렬용 기호가 포함됩니다.':'')+(b.extra[0]?'<br>표본 소유기관 · '+esc(b.extra[0]):'')+(b.extra[3]?'<br>자료 묶음 · '+esc(b.extra[3]):'')+'<br>'+esc(note)+'<br>'+publicLink(link,'BOLD 원문 보기')+'</p>'+citeAction(i)+'</details>'+
   resultDownload(r,i)+'</article>'
 }
 const citeAction=i=>'<button class="citation" data-cite="'+i+'">인용 정보 복사</button>'
@@ -3398,7 +3400,7 @@ function count(){
  el('chosenSize').hidden=!n
  el('citeSelected').hidden=!n;el('citeSelected').textContent='선택 인용 정보 복사'
  if(svMissing()&&originMode==='silva'){el('total').textContent=svStatus==='error'?'SILVA 확인 중단':'SILVA 확인 중';bulk.textContent='검색 결과 전체 다운로드'}
- if(boldMissing()&&originMode==='bold'){el('total').textContent='BOLD 확인 중단';bulk.textContent='검색 결과 전체 다운로드'}
+ if(boldMissing()&&originMode==='bold'){el('total').textContent=boldStatus==='error'?'BOLD 확인 중단':'BOLD 확인 중';bulk.textContent='검색 결과 전체 다운로드'}
  el('chosenSize').textContent=n?'선택 TXT · '+sizeSummary(n,estimateSize(checked(),'selected')):''
  el('availability').textContent=svMissing()&&originMode==='silva'||boldMissing()&&originMode==='bold'?'':(n?'전체 TXT · ':'')+resultSize
 }
@@ -3436,7 +3438,7 @@ function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions=resultDownload(r,i)
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+(!r[6]&&!project?' · 다운로드 시 수신':'')+'</em></span>'+resultLink('등록번호',r[0],url)+'<span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거와 주석 · 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'<br>'+publicLink(url,'NCBI 원문 보기')+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보">'+sciName(d.former?d.query:d.name)+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+(!r[6]&&!project?' · 다운로드 시 수신':'')+'</em></span>'+resultLink('등록번호',r[0],url)+'<span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거와 주석 · 원문 보기</summary><p>기준 학명 · '+sciName(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+sciName(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+sciName(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+sciName(d.base)+'<br>NCBI 기록 학명 · '+sciName(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'<br>'+publicLink(url,'NCBI 원문 보기')+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -4219,7 +4221,7 @@ el('diff').onclick=async()=>{
    for(const r of list.slice(start,start+50)){
     const li=add('div','',d)
     if(list===missing)li.textContent=caption(r)
-    else{const a=add('a',r[0]+' · '+details(r).name,li);addKoreanName(a,details(r).query);a.href=r.sv?svUrl(r.sv):r.bold?boldLink(r.bold):ncbi(r[0]);a.target='_blank';a.rel='noopener';if(notes.has(r))li.append(' · '+notes.get(r))}
+    else{const a=add('a','',li);a.innerHTML=esc(r[0])+' · '+sciName(details(r).name);addKoreanName(a,details(r).query);a.href=r.sv?svUrl(r.sv):r.bold?boldLink(r.bold):ncbi(r[0]);a.target='_blank';a.rel='noopener';if(notes.has(r))li.append(' · '+notes.get(r))}
    }
    start+=50;if(start<list.length)d.append(more)
   }
@@ -4332,7 +4334,7 @@ function moreReleases(){
   c.onchange=()=>{if(c.checked)feedPicked.add(r);else feedPicked.delete(r);feedButtons()}
   const gs=geneSets[r[4]]
   note.textContent=gs.slice(0,6).join(', ')+(gs.length>6?' 외 '+fmt(gs.length-6)+'개':'')+' · '+fmt(r[2])+' bp' +events.map(({k,detail})=>k==='version'?' · 이전 버전 '+detail:k==='late'?' · 공개일 '+detail:'').join('')
-  wrap.append(details(r).name);addKoreanName(wrap,details(r).query);wrap.append(note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
+  wrap.innerHTML=sciName(details(r).name);addKoreanName(wrap,details(r).query);wrap.append(note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
  }
  feedCursor+=50;el('moreFeed').hidden=feedCursor>=feedView.length
 }
@@ -4578,8 +4580,8 @@ function openSpecies(t){
  if(d){
   el('findSpecies').onclick=()=>goSearch(t)
   const fact=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
-  el('taxaFacts').innerHTML='<dl class="facts">'+fact('기준 학명','<i>'+esc(t.name)+'</i>')+
-   fact('속',esc(t.name.split(' ')[0])+(genusFor(t.name.split(' ')[0])?'<span class="koName">'+esc(genusFor(t.name.split(' ')[0]))+'</span>':''))+
+  el('taxaFacts').innerHTML='<dl class="facts">'+fact('기준 학명',sciName(t.name))+
+   fact('속','<i>'+esc(t.name.split(' ')[0])+'</i>'+(genusFor(t.name.split(' ')[0])?'<span class="koName">'+esc(genusFor(t.name.split(' ')[0]))+'</span>':''))+
    fact('NCBI 학명',publicLink('https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+encodeURIComponent(d.parent),d.base))+
    fact('확인된 이명',esc(t.aliases.join(', ')||'표시할 이명이 없습니다.'))+
    (d.former?fact('이전 표기',esc(d.former)):'')+fact('분류',esc(d.tax.replaceAll('; ',' › ')))+'</dl>'
