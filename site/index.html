@@ -640,7 +640,7 @@ article>button[data-index]{padding:0 6px}
 #selectedTools{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 #sourceChoice,#citeFallback{width:min(94vw,450px);max-width:94vw;max-height:93dvh;background:#fcfdff;border:1px solid #fff8;border-radius:20px;box-shadow:0 14px 70px #12294735;padding:20px 23px;color:#1d3046;overflow:auto;margin:auto}
 #sourceChoice::backdrop,#citeFallback::backdrop{background:#0b1b364d}
-#citeFallback textarea{width:100%;font:inherit;color:inherit;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px}
+#citeFallback{width:min(94vw,620px)}\n#citeFallback textarea{width:100%;height:min(54dvh,480px);font:inherit;font-size:15px;line-height:1.6;overflow-wrap:anywhere;color:inherit;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px}
 #sourceChoice h2{font-size:22px;letter-spacing:-.04em;margin:2px 0 5px}
 #sourceChoice p{font-size:14px;margin:6px 0 16px;line-height:1.6;color:#485b74;word-break:keep-all}
 #sourceChoice .originHead{display:flex;justify-content:space-between;align-items:center;color:var(--blue);font-weight:600;font-size:14px}
@@ -875,7 +875,7 @@ article>button[data-index]{padding:0 6px}
 </div><div class="filterHead"><button type="button" class="koSwitch" id="koSearch" role="switch" aria-checked="false">국명 표시<span class="koRail" aria-hidden="true"></span></button><button title="검색어와 필터 초기화" id="reset" aria-label="검색어와 필터 초기화"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>초기화</button><details id="filters"><summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>검색 필터<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span>분류군 · 속 · 종 · 유전자</span></summary><div class="fields"><label><span>분류군</span><select id="group"></select></label><label><span>속</span><select id="genus"></select></label><label><span>종</span><select id="species"></select></label><div class="geneField"><span id="gLabel">유전자</span><select hidden id="gene"><option value="">전체 유전자</option></select><button type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div></div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
 <div id="archiveNote" hidden role="status">2025년판의 <i>Hildenbrandia dawsonii</i> 기록은 2026년판 <i>Hildenbrandia ardreae</i>와의 관계를 검토 중입니다. 현재 검색·다운로드 집계에서 제외했습니다. <a href="https://www.ncbi.nlm.nih.gov/nuccore/AF534413.1" target="_blank" rel="noopener noreferrer">AF534413.1 원문 보기</a></div>
 <div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p>이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button id="bulk" disabled>검색 결과 전체 다운로드</button><button id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p class="fileNote"><span id="sourceInfo">NCBI · BOLD · SILVA</span> 서열을 FASTA 형식의 TXT로 받습니다. 각 헤더 끝에 출처가, 첫 헤더에 검색 조건이 표시됩니다. 공유 시 검색어도 전달됩니다. <span id="originNote">BOLD는 공개 배포본을 확인한 뒤 제공합니다.</span></p><p id="historyMsg" role="status"></p>
-<p id="availability"></p><div id="selectedTools"><p id="chosenSize" hidden></p><button id="citeSelected" hidden>선택 인용 정보 복사</button></div><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
+<p id="availability"></p><div id="selectedTools"><p id="chosenSize" hidden></p><button id="citeSelected" aria-live="polite" hidden>선택 인용 정보 복사</button></div><nav class="paging"><button id="prev">이전</button><span id="page" role="status"></span><button id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
 <p id="updateStamp">NCBI 최근 반영 <time data-stamp="success" data-precision="minute"></time></p>
 <div class="upModes" role="group" aria-label="업데이트 보기">
 <button id="showNew" aria-pressed="true" aria-controls="recentPanel">서열 변경 내역</button><button id="showPast" aria-pressed="false" aria-controls="pastPanel">이전 파일 비교</button></div>
@@ -933,7 +933,7 @@ article>button[data-index]{padding:0 6px}
  <div id="choiceSummary" role="status"></div>
  <nav><button value="cancel">취소</button><button id="confirmOrigin" value="ok">다운로드</button></nav>
 </form></dialog>
-<dialog id="citeFallback" aria-label="인용 정보"><form method="dialog"><p>아래 인용 정보를 복사하세요.</p><textarea readonly id="citeText" rows="6" aria-label="인용 정보"></textarea><button>닫기</button></form></dialog>
+<dialog id="citeFallback" aria-label="인용 정보"><form method="dialog"><p>아래 인용 정보를 선택해 복사하세요.</p><textarea readonly id="citeText" rows="6" aria-label="인용 정보"></textarea><button>닫기</button></form></dialog>
 <dialog id="approve" aria-labelledby="approveTitle" aria-describedby="approvalSize"><form method="dialog"><h2 id="approveTitle">정말 받으시겠습니까?</h2><p id="approvalSize"></p><div id="splitInfo" hidden><b id="partCount"></b><p><span id="softLimit"></span> 단일 기록은 자르지 않습니다. 여러 파일 다운로드 권한과 저장 공간을 확인해 주세요. 원격 기록은 실제 용량이 다를 수 있습니다.</p><label id="folderBox"><input type="checkbox" id="folderSave"> 폴더를 선택해 순서대로 저장하고 용량 확인</label><div id="planRows"></div></div><nav><button id="cancel" value="cancel" autofocus>취소</button><button value="ok" id="go">다운로드</button></nav></form></dialog></main><script src="data.js"></script><script src="recent.js"></script>
 <dialog id="mbrisAlert" aria-labelledby="mbrisHeading" aria-describedby="mbrisPeriod mbrisHelp">
 <form method="dialog">
@@ -2451,7 +2451,7 @@ let boldManifest=null,coverage=new Set(),originMode='all',boldStatus='loading',b
 let boldRecords=[],boldPools=new Map(),boldBySpecies=new Map(),loadingBold=false
 const sourceLabel={all:'전체',ncbi:'NCBI',bold:'BOLD',silva:'SILVA'}
 const sourceControls=[...document.querySelectorAll('#sourceBar button')]
-const sourceBadge=b=>'<span class="sourceTag'+(b?' bo':'')+'">'+(b?'BOLD':'NCBI')+'</span>'
+const sourceBadge=r=>'<span class="sourceTag'+(r.sv?' sv':r.bold?' bo':'')+'">'+sourceLabel[originOf(r)]+'</span>'
 const boldLink=b=>'https://portal.boldsystems.org/record/'+encodeURIComponent(b.pid)
 const markerKey=b=>'BOLD:'+b.pid+'.'+b.marker
 const baseSpecies=s=>s.split(' ').slice(0,2).join(' ')
@@ -2780,13 +2780,19 @@ function svCoverage(){
  const union=new Set([...base,...boldBySpecies.keys(),...svCounts.keys()])
  el('svUnion').textContent='NCBI와 공통 '+fmt(shared)+'종'+(boldMissing()?'':' · 세 출처 통합 '+fmt(union.size)+'종')+'. 같은 등록번호여도 구간이 다르면 각각 셉니다.'
 }
+function resultLink(label,id,href){
+ return '<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'"><small>'+label+'</small>'+esc(id)+'</a>'
+}
+function resultDownload(r,i){
+ return '<button data-index="'+i+'">'+sourceLabel[originOf(r)]+' TXT 다운로드</button>'
+}
 function svRow(r,i){
  const b=r.sv
  return '<article class="boldRow svRow"><label><input type="checkbox" aria-label="'+esc(b.unit+' '+b.acc)+' 선택" value="'+i+'" '+(selected.has(r)?'checked':'')+'></label>'+
- '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em><span class="sourceTag sv">SILVA</span>'+groupTag(b.taxon.group,b.sp)+'</em></span>'+
- '<a target="_blank" rel="noopener noreferrer" href="'+esc(svUrl(b))+'"><small>INSDC</small>'+esc(b.acc)+'</a><span>'+b.unit+' rRNA<small class="svRegion">'+b.start+'–'+b.end+'</small></span><span>'+fmt(r[2])+' nt</span>'+
- '<details><summary>수록 구간과 출처 보기</summary><p>등록번호 · '+esc(b.acc)+' (버전 미표기)<br>수록 구간 · '+svText(b)+' · '+svOrgan(b)+'<br>원자료 학명 · <i>'+esc(b.name)+'</i><br>정렬되지 않은 염기를 제외한 SILVA Parc 자료입니다. 원등록 기록의 전체 길이와 다를 수 있습니다.</p><p>'+publicLink(svUrl(b),'SILVA에서 조회')+' · '+publicLink(ncbi(b.acc),'NCBI 등록 기록')+'</p>'+citeAction(i)+'</details>'+
- '<button data-index="'+i+'">SILVA TXT 다운로드</button></article>'
+ '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
+ resultLink('INSDC',b.acc,svUrl(b))+'<span>'+b.unit+' rRNA<small class="svRegion">'+b.start+'–'+b.end+'</small></span><span>'+fmt(r[2])+' nt</span>'+
+ '<details><summary>수록 구간 · 원문 보기</summary><p>등록번호 · '+esc(b.acc)+' (버전 미표기)<br>수록 구간 · '+svText(b)+' · '+svOrgan(b)+'<br>원자료 학명 · <i>'+esc(b.name)+'</i><br>정렬되지 않은 염기를 제외한 SILVA Parc 자료입니다. 원등록 기록의 전체 길이와 다를 수 있습니다.</p><p>'+publicLink(svUrl(b),'SILVA 원문 보기')+' · '+publicLink(ncbi(b.acc),'NCBI 등록 기록')+'</p>'+citeAction(i)+'</details>'+
+ resultDownload(r,i)+'</article>'
 }
 function fromSilva(batch){
  const pack=Object.create(null)
@@ -2869,27 +2875,116 @@ function boldRow(r,i){
  const ref=b.ref==='!'?'연결 보류':b.ref?esc(b.ref)+(b.ref.includes('.')?'':' (버전 미표기)'):'미확인'
  const note=isMined(b)?'GenBank에서 가져온 자료입니다. 출처별 길이가 다를 수 있습니다.':'같은 표본에서 마커가 다른 경우 각각 표시합니다.'
  return '<article class="boldRow"><label><input type="checkbox" aria-label="'+esc(b.pid+' '+b.marker)+' 선택" value="'+i+'" '+(selected.has(r)?'checked':'')+'></label>'+
-  '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(true)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
-  '<a target="_blank" rel="noopener noreferrer" href="'+link+'"><small>Process ID</small>'+esc(b.pid)+'</a><span>'+esc(b.marker)+'</span><span>'+fmt(r[2])+' bp</span>'+
-  '<details><summary>표본 정보와 원문 보기</summary><p>기준 학명 · <i>'+esc(b.sp)+'</i><br>Process ID · '+esc(b.pid)+'<br>Sample ID · '+esc(b.sample||'미확인')+'<br>표본 보관기관 · '+esc(boldCollection(b))+'<br>GenBank / INSDC 등록번호 · '+ref+(b.basecount!==r[2]||b.length!==r[2]?'<br>정렬용 기호(-)를 뺀 서열 길이 · '+fmt(r[2])+' bp<br>BOLD의 A·C·G·T 수 · '+fmt(b.basecount)+'개<br>원본에는 모호한 염기 기호 또는 정렬용 기호가 포함됩니다.':'')+(b.extra[0]?'<br>표본 소유기관 · '+esc(b.extra[0]):'')+(b.extra[3]?'<br>자료 묶음 · '+esc(b.extra[3]):'')+'<br>'+esc(note)+'<br>'+publicLink(link,'BOLD 원문 보기')+'</p>'+citeAction(i)+'</details>'+
-  '<button data-index="'+i+'">BOLD TXT 다운로드</button></article>'
+  '<span><button class="taxonLink" data-species="'+esc(b.sp)+'"><i>'+esc(b.sp)+'</i>'+nameTag(b.sp)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button><br><em>'+sourceBadge(r)+groupTag(b.taxon.group,b.sp)+'</em></span>'+
+  resultLink('Process ID',b.pid,link)+'<span>'+esc(b.marker)+'</span><span>'+fmt(r[2])+' bp</span>'+
+  '<details><summary>표본 정보 · 원문 보기</summary><p>기준 학명 · <i>'+esc(b.sp)+'</i><br>Process ID · '+esc(b.pid)+'<br>Sample ID · '+esc(b.sample||'미확인')+'<br>표본 보관기관 · '+esc(boldCollection(b))+'<br>GenBank / INSDC 등록번호 · '+ref+(b.basecount!==r[2]||b.length!==r[2]?'<br>정렬용 기호(-)를 뺀 서열 길이 · '+fmt(r[2])+' bp<br>BOLD의 A·C·G·T 수 · '+fmt(b.basecount)+'개<br>원본에는 모호한 염기 기호 또는 정렬용 기호가 포함됩니다.':'')+(b.extra[0]?'<br>표본 소유기관 · '+esc(b.extra[0]):'')+(b.extra[3]?'<br>자료 묶음 · '+esc(b.extra[3]):'')+'<br>'+esc(note)+'<br>'+publicLink(link,'BOLD 원문 보기')+'</p>'+citeAction(i)+'</details>'+
+  resultDownload(r,i)+'</article>'
 }
 const citeAction=i=>'<button class="citation" data-cite="'+i+'">인용 정보 복사</button>'
-function referenceLine(r){
- const b=r.bold,date=koreaDay()
- if(r.sv){
-  const v=r.sv
-  return 'SILVA Team, DSMZ. SILVA Parc '+v.unit+' '+v.release+'. '+v.sp+' ('+v.name+'), '+r[0]+'. '+svDoi(v)+' '+svUrl(v)+' (Accessed '+date+'). CC BY 4.0 '+svLicense+' Selected rRNA interval, FASTA export. DNA option converts U to T.'
+const sourceOrder=sourceControls.map(b=>b.dataset.source).filter(key=>key!=='all')
+const citationField=(label,value)=>label+' · '+value
+function referenceEntry(r,number){
+ const b=r.bold,v=r.sv,source=sourceLabel[originOf(r)]
+ const sp=b?b.sp:v?v.sp:details(r).name
+ const lines=[(number?number+'. ':'')+source+'  |  '+sp]
+ const field=(label,value)=>{if(value)lines.push(citationField(label,value))}
+ if(b){
+  field('Process ID',b.pid);field('Sample ID',b.sample)
+  field('마커',b.marker);field('INSDC 등록번호',b.ref==='!'?'연결 보류':b.ref)
+  // Keep each role, but print a shared institution only once.
+  const roles=new Map()
+  const addRole=(label,value)=>{
+   if(!value?.trim())return
+   const name=value.trim()
+   if(!roles.has(name))roles.set(name,[])
+   roles.get(name).push(label)
+  }
+  if(isMined(b))field('원자료',b.inst)
+  addRole('표본 보관',isMined(b)||!b.inst?'미확인':b.inst)
+  addRole('소유',b.extra[0]);addRole('서열 분석',b.extra[4])
+  for(const [org,labels] of roles)field(labels.join('·')+' 기관',org)
+  field('소장처 코드',b.extra[1]);field('표본 번호',b.extra[2])
+  field('자료 묶음',b.extra[3].replace(/,\s*/g,', '))
+ }else if(v){
+  field('구간 ID',r[0])
+  field('수록 구간',v.unit+' rRNA · '+v.start+'–'+v.end+' · '+v.release+'판')
+  if(v.name!==sp)field('원자료 학명',v.name)
+  if(v.organ)field('세포소기관',svOrgan(v))
+ }else{
+  field('등록번호',r[0])
+  if(details(r).query!==sp)field('목록 학명',details(r).query)
  }
- if(!b)return 'NCBI GenBank. '+details(r).name+'. '+r[0]+'. '+ncbi(r[0])+' (Accessed '+date+').'
- return b.sp+' · '+b.marker+'. BOLD Process ID '+b.pid+(b.sample?', Sample ID '+b.sample:'')+(b.ref&&b.ref!=='!'?', INSDC '+b.ref:'')+boldSource(b)+'. '+(isMined(b)?'Mined from GenBank, NCBI. ':b.inst?b.inst+'. ':'[표본 보관기관 확인 필요] ')+
-    '(Accessed on '+date+') via BOLD Systems. '+boldLink(b)+(boldManifest?.release?' · BOLD DNA Barcode Reference Library '+boldManifest.release+' · https://doi.org/10.5883/DP-Latest · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · 해조류 선별 및 FASTA 변환':'')
+ field('서열 길이',fmt(r[2])+(v?' nt':' bp'))
+ field('원문',b?boldLink(b):v?svUrl(v):ncbi(r[0]))
+ return lines.join('\n')
+}
+function referenceText(rows){
+ const blocks=[citationField('열람일',koreaDay())],releases=new Map()
+ let number=0,hasBold=false
+ for(const source of sourceOrder){
+  for(const row of rows){
+   if(originOf(row)!==source)continue
+   blocks.push(referenceEntry(row,rows.length>1?++number:0))
+   if(row.bold)hasBold=true
+   if(row.sv)releases.set(row.sv.unit,row.sv)
+  }
+ }
+ if(hasBold){
+  blocks.push([
+   'BOLD  |  출처 및 이용 조건',
+   'BOLD Systems · DNA Barcode Reference Library'+(boldManifest?.release?' · '+boldManifest.release:''),
+   'https://doi.org/10.5883/DP-Latest',
+   '해조류 선별 및 FASTA 변환 · CC BY-SA 4.0',
+   'https://creativecommons.org/licenses/by-sa/4.0/'
+  ].join('\n'))
+ }
+ if(releases.size){
+  const lines=['SILVA  |  출처 및 이용 조건','SILVA Team, DSMZ · SILVA Parc']
+  for(const unit of svUnits){
+   const v=releases.get(unit)
+   if(v)lines.push(unit+' '+v.release+' · '+svDoi(v))
+  }
+  lines.push('rRNA 구간 선별 및 FASTA 변환 · CC BY 4.0','DNA 표기는 U를 T로 변환하고 RNA 표기는 원문을 유지합니다.',svLicense)
+  blocks.push(lines.join('\n'))
+ }
+ if(hasBold)blocks.push('BOLD  |  참고 문헌\nRatnasingham S et al. (2024). BOLD v4: A Centralized Bioinformatics Platform for DNA-Based Biodiversity Data. In DNA Barcoding: Methods and Protocols, pp. 403–441. Springer.')
+ return blocks.join('\n\n')
+}
+// Produce a rich version from the same text. Only our own fixed URL fields become links.
+function referenceHTML(text){
+ const lineHTML=line=>{
+  const cut=line.indexOf(' · ')
+  const label=cut>0&&cut<26?line.slice(0,cut):''
+  const value=label?line.slice(cut+3):line
+  const link=/^https:\/\/(?:www\.ncbi\.nlm\.nih\.gov|portal\.boldsystems\.org|www\.arb-silva\.de|doi\.org|creativecommons\.org)\/[^\s<>"]+$/.test(value)
+  const content=link?'<a href="'+esc(value)+'">'+esc(value)+'</a>':esc(value)
+  return label?'<span style="color:#50647d">'+esc(label)+' · </span>'+content:content
+ }
+ return text.split('\n\n').map((block,i)=>{
+  const [heading,...lines]=block.split('\n')
+  const title=i?'<strong>'+esc(heading)+'</strong>':lineHTML(heading)
+  return '<p style="margin:0 0 12pt;line-height:1.5">'+[title,...lines.map(lineHTML)].join('<br>')+'</p>'
+ }).join('\n')
+}
+async function writeReferences(text){
+ const clipboard=navigator.clipboard
+ // Keep the complete plain text for large selections without doubling the clipboard payload.
+ if(text.length<=500000&&clipboard?.write&&typeof ClipboardItem==='function'){
+  try{
+   await clipboard.write([new ClipboardItem({
+    'text/plain':new Blob([text],{type:'text/plain'}),
+    'text/html':new Blob([referenceHTML(text)],{type:'text/html'})
+   })])
+   return
+  }catch{ /* Some browsers allow plain text only. */ }
+ }
+ await clipboard.writeText(text)
 }
 async function copyReferences(rows,button){
  if(!rows.length)return
- const text=rows.map(referenceLine).join('\n')+(rows.some(r=>r.bold)?'\n\nRatnasingham S et al. (2024). BOLD v4: A Centralized Bioinformatics Platform for DNA-Based Biodiversity Data. In DNA Barcoding: Methods and Protocols, pp. 403–441. Springer.':'' )
+ const text=referenceText(rows)
  try{
-  await navigator.clipboard.writeText(text)
+  await writeReferences(text)
   button.textContent=fmt(rows.length)+'건 복사 완료'
   setTimeout(()=>{if(button.isConnected)button.textContent=button===el('citeSelected')?'선택 인용 정보 복사':'인용 정보 복사'},1800)
  }catch{
@@ -3309,9 +3404,9 @@ function row(r,i){
  if(r.sv)return svRow(r,i)
  if(r.bold)return boldRow(r,i)
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
- const actions='<button data-index="'+i+'">'+(r[6]?'TXT 다운로드':'NCBI TXT 다운로드')+'</button>'
+ const actions=resultDownload(r,i)
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(false)+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+'</em></span><a target="_blank" rel="noopener" href="'+url+'">'+esc(r[0])+'</a><span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거 · 주석과 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보"><i>'+esc(d.former?d.query:d.name)+'</i>'+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+(!r[6]&&!project?' · 다운로드 시 수신':'')+'</em></span>'+resultLink('등록번호',r[0],url)+'<span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거와 주석 · 원문 보기</summary><p>기준 학명 · '+esc(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+esc(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+esc(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+esc(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+esc(d.base)+'<br>NCBI 기록 학명 · '+esc(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'<br>'+publicLink(url,'NCBI 원문 보기')+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -4912,10 +5007,10 @@ const chapters=[
  ]],
  ['검색 결과와 다운로드','download',[
   ['rbcl','#rows article:first-child .taxonLink','학명을 누르면','종 상세에서 분류, 이명, 유전자별 서열 수와 최근 변경 이력을 볼 수 있습니다.'],
-  ['rbcl','#rows article:first-child > a,#rows article:first-child > span:nth-of-type(n+2)','등록번호, 유전자명, 길이','등록번호를 누르면 NCBI 원문이 열립니다. bp는 서열의 길이를 나타냅니다.'],
-  ['evidence','#rows article:first-child .citation','인용 정보를 복사하세요','기록을 펼치면 출처, 식별자와 열람일을 복사할 수 있습니다. 여러 건은 선택한 다음 선택 인용 정보 복사를 사용하세요.'],
+  ['rbcl','#rows article:first-child > a,#rows article:first-child > span:nth-of-type(n+2)','등록번호, 유전자명, 길이','번호를 누르면 해당 출처의 기록이 열립니다. BOLD에는 Process ID, SILVA에는 INSDC 등록번호가 보입니다.'],
+  ['evidence','#rows article:first-child .citation','인용 정보를 복사하세요','한 건은 ‘인용 정보 복사’를 누르세요. 여러 건은 ‘선택 인용 정보 복사’를 누르면 NCBI, BOLD, SILVA 순으로 번호가 붙고 공통 출처는 뒤에 한 번만 나옵니다.'],
   ['evidence','#rows article:first-child summary','학명과 주석의 근거','여기를 펼치면 학명 연결 근거, 분류 정보와 NCBI 원문을 확인할 수 있습니다.'],
-  ['downloads','#rows article:first-child > button,#rows article:nth-child(2) > button','두 다운로드 버튼의 차이','둘 다 FASTA 형식의 원본 TXT를 제공합니다. ‘NCBI TXT 다운로드’는 받을 때 NCBI에서 원본을 가져옵니다.'],
+  ['downloads','#rows article:first-child > button,#rows article:nth-child(2) > button','출처별 TXT 다운로드','버튼에 NCBI, BOLD, SILVA가 표시됩니다. ‘다운로드 시 수신’은 버튼을 누를 때 NCBI에서 가져오는 서열입니다.'],
   ['selected','#save','선택한 서열만 받기','결과 왼쪽에 체크하면 이 버튼으로 선택한 서열만 모아 받을 수 있습니다.'],
   ['all','#bulk,#availability','검색 결과 전체 받기','출처가 전체이면 다운로드할 출처를 다시 선택합니다. SILVA에서는 DNA 또는 RNA 표기를 선택합니다.'],
   ['origin','#originOptions','받을 출처를 선택하세요','선택한 기록이나 검색 결과 안에서 전체·NCBI·BOLD·SILVA를 고릅니다. 각 서열의 첫 줄 끝에 출처가 남습니다.'],
@@ -5085,6 +5180,7 @@ function renderSample(run,scene){
    b.querySelector('b').textContent=(boldMissing()&&[0,2].includes(i)||svMissing()&&[0,3].includes(i))?'—':fmt([count+bn+sn,count,bn,sn][i])
   })
   text('sourceInfo',mix?'NCBI · BOLD · SILVA':'NCBI Nucleotide')
+  text('originNote',mix?'출처별 기록과 구간을 각각 셉니다. 합계는 고유 표본 수와 다를 수 있습니다.':'')
   $('citeSelected').hidden=!selectedCount
   text('total','결과 '+fmt(count+(mix?bn+sn:0))+'건 · 선택 '+selectedCount+'건')
   text('page',count?'1 / '+fmt(Math.ceil(count/SIZE)):'0 / 0')
