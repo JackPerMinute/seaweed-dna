@@ -1,6 +1,15 @@
 name: Marine data
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full (전체 NCBI 수집+배포) 또는 ui_only (NCBI 조회 없이 화면만 즉시 배포)'
+        required: false
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - ui_only
   schedule:
     - cron: '38 19 * * *' # 04:38 KST, 15 minutes after the MBRIS schedule
 permissions: {}
@@ -14,7 +23,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
-    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
+    if: always() && (needs.owner-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'ui_only' && needs.owner-review.result == 'skipped')) && github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment:
@@ -45,6 +54,8 @@ jobs:
         id: update
         env:
           DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          MODE: ${{ inputs.mode || 'full' }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         working-directory: rollout
         run: |
           python3 - <<'PY'
@@ -53,6 +64,14 @@ jobs:
           from pathlib import Path
           import datetime as dt, os, re, json
           from xml.etree import ElementTree as ET
+
+          _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
+          if _ncbi_key:
+              _orig_api = s.api
+              def _keyed_api(*args, **kwargs):
+                  kwargs.setdefault('api_key', _ncbi_key)
+                  return _orig_api(*args, **kwargs)
+              s.api = _keyed_api
 
           def query(term,keys):
               found=set()
@@ -152,7 +171,19 @@ jobs:
 
           if __name__=='__main__':
               try:
-                  publish=refresh(Path('site'),Path('changes.json'),os.environ.get('DEPLOY')=='1')
+                  if os.environ.get('MODE')=='ui_only':
+                      folder, checkpoint = Path('site'), Path('changes.json')
+                      state = s.get(checkpoint)
+                      assert state.get('roster') == 2026
+                      assert not roster.prepare(folder, checkpoint, state)
+                      s.apply(folder, state['updates'], state['stamp'])
+                      recent = state['recent']
+                      assert recent['snapshot'] == state['stamp']
+                      s.atomic(folder/'recent.js', b'window.releaseFeed='+json.dumps(recent, separators=(',',':')).encode())
+                      publish = True
+                      print('UI-only offline replay ready (no NCBI calls)')
+                  else:
+                      publish=refresh(Path('site'),Path('changes.json'),os.environ.get('DEPLOY')=='1')
                   with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('publish='+str(publish).lower(),file=f)
               except Exception as e:
                   raise SystemExit('Incomplete refresh. Retaining last successful release. '+type(e).__name__) from None
@@ -202,6 +233,7 @@ jobs:
         if: steps.update.outputs.publish == 'true'
         id: publish
       - name: Advance successful checkpoint
+        if: inputs.mode != 'ui_only'
         run: |
           set -euo pipefail
           cp rollout/changes.pending changes.json
@@ -213,7 +245,7 @@ jobs:
             git push origin HEAD:main
           fi
   owner-review:
-    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
+    if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false && inputs.mode != 'ui_only'
     permissions: {}
     runs-on: ubuntu-latest
     environment: marine-owner-review
@@ -231,13 +263,22 @@ jobs:
       - name: Check unresolved names without exporting data
         env:
           PENDING_TARGETS_V1: ${{ secrets.PENDING_TARGETS_V1 }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: |
           set +x
           ulimit -c 0
           python3 -B - <<'PY'
           # Keep the original signed-off input and its decoder isolated. Apply the
           # public checklist delta only in memory. Never export IDs or responses.
-          import ownercheck as review
+          import os, sync as s, ownercheck as review
+          _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
+          if _ncbi_key:
+              _orig_api = s.api
+              def _keyed_api(*args, **kwargs):
+                  kwargs.setdefault('api_key', _ncbi_key)
+                  return _orig_api(*args, **kwargs)
+              s.api = _keyed_api
+              review.api = _keyed_api
           original = review.decode
           def current(value):
               ids, names = original(value)
