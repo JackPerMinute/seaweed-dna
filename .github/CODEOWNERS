@@ -1,0 +1,4 @@
+# 연구실 수정본 승인 책임자 지정 (GitHub Branch Protection과 함께 사용)
+/curations/ @JackPerMinute
+/curations-index.json @JackPerMinute
+/gold_species.json @JackPerMinute

@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "roster": 2026,
+  "purpose": "연구실이 AlgaeBase와 직접 수동 대조해 유지하는 대표 대조군 16종 정답지(이명·속 변경·특수 문·변종 포함). manual_algaebase_checked는 직접 확인 후 true로 바꾼다.",
+  "species": [
+    {
+      "canonical": "Undaria pinnatifida",
+      "group": "갈조류",
+      "korean": "미역",
+      "expected_status": "active",
+      "former": "",
+      "note": "대표 갈조류 기준종 · MBRIS 표본 3종 중 1종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Saccharina japonica",
+      "group": "갈조류",
+      "korean": "다시마",
+      "expected_status": "active",
+      "former": "",
+      "note": "Laminaria japonica 이명 확인 대상",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Sargassum horneri",
+      "group": "갈조류",
+      "korean": "괭생이모자반",
+      "expected_status": "active",
+      "former": "",
+      "note": "모자반속 주요 종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Eudesme crassa",
+      "group": "갈조류",
+      "korean": "부푼말",
+      "expected_status": "active",
+      "former": "Tinocladia crassa",
+      "note": "2026년판 속 변경(Tinocladia -> Eudesme) 대조",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Ecklonia cava",
+      "group": "갈조류",
+      "korean": "감태",
+      "expected_status": "active",
+      "former": "",
+      "note": "감태속 대표종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Neopyropia yezoensis",
+      "group": "홍조류",
+      "korean": "방사무늬돌김",
+      "expected_status": "active",
+      "former": "Pyropia yezoensis",
+      "note": "2026년판 속 변경(Pyropia -> Neopyropia) 대조",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Neopyropia moriensis",
+      "group": "홍조류",
+      "korean": null,
+      "expected_status": "active",
+      "former": "Pyropia moriensis",
+      "note": "국명 미수록 + 속 변경(Pyropia -> Neopyropia) 대조",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Pyropia tenera",
+      "group": "홍조류",
+      "korean": "참김",
+      "expected_status": "active",
+      "former": "",
+      "note": "돌김속 기준종(Neopyropia 전환 여부 AlgaeBase 대조)",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Chondrus ocellatus",
+      "group": "홍조류",
+      "korean": "진두발",
+      "expected_status": "active",
+      "former": "",
+      "note": "대표 홍조류 · MBRIS 표본 3종 중 1종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Gelidium elegans",
+      "group": "홍조류",
+      "korean": "우뭇가사리",
+      "expected_status": "active",
+      "former": "",
+      "note": "우뭇가사리속 대표종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Prionitis imbricata",
+      "group": "홍조류",
+      "korean": "꽃지누아리",
+      "expected_status": "active",
+      "former": "Grateloupia imbricata",
+      "note": "2026년판 속 변경(Grateloupia -> Prionitis) 대조",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Acrochaetium secundatum",
+      "group": "홍조류",
+      "korean": "얼레기붉은솜",
+      "expected_status": "active",
+      "former": "",
+      "note": "SILVA SSU 대표 대조종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Ulva australis",
+      "group": "녹조류",
+      "korean": "구멍갈파래",
+      "expected_status": "active",
+      "former": "",
+      "note": "갈파래속 대표종(Ulva pertusa 이명 확인 대상)",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Codium fragile",
+      "group": "녹조류",
+      "korean": "청각",
+      "expected_status": "active",
+      "former": "",
+      "note": "대표 녹조류 · MBRIS 표본 3종 중 1종",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Palmophyllum crassum",
+      "group": "녹조류",
+      "korean": "초록방석말",
+      "expected_status": "active",
+      "former": "",
+      "note": "Prasinodermatophyta 특수 문 분류 보존 대조",
+      "manual_algaebase_checked": false
+    },
+    {
+      "canonical": "Cladophora wrightiana var. minor",
+      "group": "녹조류",
+      "korean": "갈색대마디말",
+      "expected_status": "NCBI 대응 미확인",
+      "former": "",
+      "note": "변종(var.) 표기 + NCBI 대응 미확인 상태 대조",
+      "manual_algaebase_checked": false
+    }
+  ]
+}

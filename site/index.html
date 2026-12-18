@@ -692,6 +692,8 @@ article>button[data-index]{padding:0 6px}
 #svInfo details{padding-top:8px;font-size:14px}
 .svRegion{display:block;color:var(--sub);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .sourceTag.sv{color:#6b21a8;background:#f2e8ff}
+.curatedTag{font-size:11px;letter-spacing:.01em;display:inline-flex;align-items:center;padding:3px 7px;line-height:1.35;font-weight:650;color:#9a3412;background:#ffedd5;border-radius:7px;margin:4px 7px 0 0;vertical-align:baseline}
+.curatedBox{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:13px;line-height:1.55}
 #svInfo strong,#svPercent{color:var(--blue)}
 #svStatus button{margin-left:8px}
 #svFormat[hidden],#svOverview[hidden],#originOptions[hidden],#svFormatNote[hidden],#whichOrigin[hidden]{display:none}
@@ -2634,6 +2636,34 @@ async function loadBold(){
 
  }
 }
+// Lab curations overlay (SWDB-LAB-1 compiled by curations_build.py). Raw sync never overwrites curations/.
+const curEndpoint=swdbCfg.curationsEndpoint||bEndpoint.replace('bold-index.json','curations-index.json')
+let labCurations=new Map(),curationsStatus='idle'
+const activeCuration=r=>(!r.sv&&!r.bold)?labCurations.get(r[0])||null:null
+const curatedHeader=cur=>cur.header+' [LAB_CURATED id='+cur.id.slice(0,12)+']'
+const curatedBytes=cur=>enc.encode(curatedHeader(cur)).length+8+cur.seq.length+Math.ceil(cur.seq.length/70)
+async function loadCurations(){
+ if(curationsStatus==='loading'||curationsStatus==='ready')return
+ curationsStatus='loading'
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000)
+ try{
+  const res=await fetch(curEndpoint,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'})
+  if(!res.ok)throw Error()
+  const payload=await res.json()
+  if(payload?.format!==1||!payload.entries||typeof payload.entries!=='object')throw Error()
+  const next=new Map()
+  for(const [acc,item] of Object.entries(payload.entries)){
+   if(!item||item.acc!==acc||!['sequence','taxonomy','exclude'].includes(item.kind))continue
+   if(item.kind==='sequence'&&(!item.header||!item.seq||!item.id||!item.bp))continue
+   next.set(acc,item)
+  }
+  labCurations=next;curationsStatus='ready'
+ }catch{curationsStatus='error'}
+ finally{
+  clearTimeout(timer)
+  if(ready&&labCurations.size)render()
+ }
+}
 // The SILVA reference is independent of GenBank versions and BOLD specimens.
 const svEndpoint=swdbCfg.silvaEndpoint||bEndpoint.replace('bold-index.json','silva-index.json')
 const svLicense='https://creativecommons.org/licenses/by/4.0/'
@@ -3438,7 +3468,10 @@ function row(r,i){
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions=resultDownload(r,i)
  const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보">'+sciName(d.former?d.query:d.name)+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+(!r[6]&&!project?' · 다운로드 시 수신':'')+'</em></span>'+resultLink('등록번호',r[0],url)+'<span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거와 주석 · 원문 보기</summary><p>기준 학명 · '+sciName(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+sciName(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+sciName(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+sciName(d.base)+'<br>NCBI 기록 학명 · '+sciName(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'<br>'+publicLink(url,'NCBI 원문 보기')+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
+ const cur=activeCuration(r),curSeq=cur&&cur.kind==='sequence'
+ const curBadge=curSeq?'<span class="curatedTag">'+(cur.status==='needs_recheck'?'연구실 재검토 필요':'연구실 수정 반영')+'</span>':''
+ const curBox=curSeq?'<div class="curatedBox"><strong>연구실 검토 수정본 적용됨</strong>'+(cur.status==='needs_recheck'?' (NCBI 원본 변경 감지 · 재검토 필요)':'')+'<br>수정 사유 · '+esc(cur.reason)+(cur.approved_by?'<br>승인 · '+esc(cur.approved_by)+(cur.approved_at?' ('+esc(cur.approved_at)+')':''):'')+'<br>다운로드 시 연구실 수정본이 반영됩니다. <button type="button" class="quiet" data-raw-index="'+i+'">수정 전 NCBI 원본 TXT</button></div>':''
+ return '<article><label><input aria-label="'+esc(r[0])+' 선택" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+' 종 정보">'+sciName(d.former?d.query:d.name)+nameTag(d.query)+'<span class="koAction"> 종 정보</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+curBadge+groupTag(d.group,d.query)+esc(' · '+type+(alias?' · 이명으로 일치':''))+(!r[6]&&!project?' · 다운로드 시 수신':'')+'</em></span>'+resultLink('등록번호',r[0],url)+'<span>'+esc(g.slice(0,2).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?'본문 없음':fmt(curSeq?cur.bp:r[2])+' bp')+'</span><details data-row="'+i+'"><summary>학명 근거와 주석 · 원문 보기</summary>'+curBox+'<p>기준 학명 · '+sciName(d.query)+(d.proof?'<br>이명 및 명명자 · '+esc(d.proof):'')+(d.habitatReview?'<br>서식 환경 확인 필요 · WoRMS의 담수 표기와 목록의 해양기록종 구분이 다릅니다. 학명과 계통이 일치하여 포함했습니다.':'')+(d.algaebase?'<br>AlgaeBase 인정명 · <a href="https://www.algaebase.org/search/species/detail/?species_id='+d.algaebase+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · 이명 근거<br>WoRMS와 NCBI는 <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=842698" target="_blank" rel="noopener">'+sciName(d.name)+'</a>로 표기합니다.':'')+(d.aphia?'<br>WoRMS 인정명 · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.aphia+'" target="_blank" rel="noopener">'+sciName(d.query)+'</a> · <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id='+d.via+'" target="_blank" rel="noopener">이명 근거</a>':'')+(d.former?'<br>2025년판 표기 · '+sciName(d.former):'')+'<br>이명 일치 단어와 근거 · '+esc(alias||'—')+'<br>NCBI 종 분류 기준 · '+sciName(d.base)+'<br>NCBI 기록 학명 · '+sciName(d.name)+'<br>분류체계 · '+esc(d.tax)+'<br>확인된 이명 · '+esc(d.aliases.join(', ')||'—')+'<br><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id='+d.parent+'" target="_blank" rel="noopener">NCBI Taxonomy '+d.parent+'</a> · 기록 TaxID '+r[1]+' · NCBI 수정일 '+esc(r[8])+'<br>'+publicLink(url,'NCBI 원문 보기')+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">이 서열의 수정본 추가</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -3760,8 +3793,11 @@ async function assemble(rows,token,notice,job){
   notice.textContent='서열 확인 중 · '+fmt(index)+' / '+fmt(rows.length)+'건'
   pack=await obtain(batch)
   for(const r of batch){
-   const [original,seq]=pack[r[0]]
-   if(remoteId(original)!==r[0]||(r.bold?seq.replaceAll('-',''):seq).length!==r[2]||r.linked&&r.proof!==seq)throw Error()
+   const cur=!job?.rawOriginal?activeCuration(r):null
+   const useCur=cur&&cur.kind==='sequence'
+   const [original,seq]=useCur?[curatedHeader(cur),cur.seq]:pack[r[0]]
+   const expectedLen=useCur?cur.bp:r[2]
+   if(remoteId(original)!==r[0]||(r.bold||useCur?seq.replaceAll('-',''):seq).length!==expectedLen||r.linked&&r.proof!==seq)throw Error()
    const header=original+(r.linked?linkedCredit(r.linked):'')+(r.sv?' | SILVA':r.bold?' | BOLD':' | NCBI')
    if(!index)firstHeader=header
    // One extra LF between records, including across cached and remote chunks.
@@ -3779,7 +3815,11 @@ async function assemble(rows,token,notice,job){
 const PART_TARGET=128000000
 let transfer=null
 const recordOrder=(a,b)=>(a.sv?3e6:a.bold?2e6+a.bold.part:a[6]?a[5]:1e6)-(b.sv?3e6:b.bold?2e6+b.bold.part:b[6]?b[5]:1e6)
-const recordBytes=r=>(r[6]||r[11]||0)+7+(r.linked?enc.encode(linkedCredit(r.linked)).length:0)
+const recordBytes=(r,rawOriginal=false)=>{
+ const cur=!rawOriginal?activeCuration(r):null
+ if(cur&&cur.kind==='sequence')return curatedBytes(cur)+(r.linked?enc.encode(linkedCredit(r.linked)).length:0)
+ return (r[6]||r[11]||0)+7+(r.linked?enc.encode(linkedCredit(r.linked)).length:0)
+}
 const seqNum=(i,n)=>String(i).padStart(Math.max(3,String(n).length),'0')
 function splitPlan(rows,name,scope,f,snapshot,limit=BYTE_LIMIT,target=PART_TARGET){
  const tokenFor=part=>{try{return settingsToken(scope,f,snapshot,part)}catch{return ''}}
@@ -3960,7 +4000,18 @@ async function download(rows,name,scope='selected',filters=filtersNow()){
 }
 el('save').onclick=()=>searchDownload(checked(),'selected-sequences.txt','selected')
 el('bulk').onclick=()=>searchDownload(shown,'search-results.txt','all')
-el('rows').onclick=e=>{if(e.target.matches('button[data-index]')){const r=shown[e.target.dataset.index];searchDownload([r],r[0].replace(/[^a-zA-Z0-9._-]/g,'_')+'.txt','single')}}
+el('rows').onclick=e=>{
+ if(e.target.matches('button[data-index]')){const r=shown[e.target.dataset.index];searchDownload([r],r[0].replace(/[^a-zA-Z0-9._-]/g,'_')+'.txt','single')}
+ else if(e.target.matches('button[data-raw-index]')){
+  const r=shown[e.target.dataset.rawIndex]
+  if(!r||busy)return
+  busy=true
+  assemble([r],'',el('historyMsg'),{rawOriginal:true}).then(({blob})=>{
+   receiveFile(blob,dated(r[0].replace(/[^a-zA-Z0-9._-]/g,'_')+'_NCBI_original.txt'))
+   el('historyMsg').textContent='수정 전 NCBI 원본 TXT를 내려받았습니다.'
+  }).catch(()=>{el('historyMsg').textContent='원본을 내려받지 못했습니다.'}).finally(()=>{busy=false})
+ }
+}
 const pilot='출처별 원본 등록 기록'
 const filtersNow=()=>({tab:'전체',source:originMode,keyword:el('q').value,...Object.fromEntries(Object.keys(fields).map(k=>[k,el(k).value]))})
 function labelQuery(f){
@@ -4186,8 +4237,9 @@ el('diff').onclick=async()=>{
   if(a.kind||a.location||a.protein){uncertain.push(r);notes.set(r,'기존 구간과 현재 원본의 단위가 다릅니다.');continue}
   if(a.acc.includes('.')&&a.acc!==r[0]){changed.push(r);notes.set(r,'버전 변경 · '+a.acc+' → '+r[0]);continue}
   if(!r[7]){uncertain.push(r);notes.set(r,'등록번호 일치 · 사이트 보관본이 없어 염기는 미대조입니다.');continue}
-  if((a.seqHash||(await digest(a.sequence)).slice(0,32))!==r[7]){changed.push(r);notes.set(r,'염기서열 변경');continue}
-  if((a.note||a.headHash)&&r[10]&&(a.headHash||(await digest(a.note)).slice(0,16))!==r[10]){changed.push(r);notes.set(r,'동일 버전 · 정의 줄 변경');continue}
+  const cur=activeCuration(r),expectedHash=(cur&&cur.kind==='sequence')?cur.seqHash:r[7]
+  if((a.seqHash||(await digest(a.sequence)).slice(0,32))!==expectedHash){changed.push(r);notes.set(r,'염기서열 변경');continue}
+  if(!(cur&&cur.kind==='sequence')&&(a.note||a.headHash)&&r[10]&&(a.headHash||(await digest(a.note)).slice(0,16))!==r[10]){changed.push(r);notes.set(r,'동일 버전 · 정의 줄 변경');continue}
   same.push(r)
  }
  if(current!==revision||baseRows!==shown||meta!==previous?.meta)return
@@ -5506,7 +5558,7 @@ launch.addEventListener('click',()=>{
 })
 
 }catch{el('guideOpen').hidden=true}
-loadBold();loadSilva();init()
+loadBold();loadSilva();loadCurations();init()
 </script>
 <script>
 // The public snapshot contains dates and a count only. Never call the keyed API from the browser.
