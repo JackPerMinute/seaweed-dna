@@ -17,6 +17,7 @@
   - **SILVA Parc**: 423종 · 4,347구간 (SSU 144판 2,662건 + LSU 138.2판 1,685건)
 - **자동 수집 주기**: 매일 1회 (KST 04:23 MBRIS → 04:38 NCBI → 04:53 BOLD 점검 → 05:23 SILVA 확인)
 - **한 페이지 전체 구조 설명서**: [ARCHITECTURE.md](ARCHITECTURE.md)
+- **국제 해조류 DB 비교표 및 등재 준비 현황**: [DATABASE_BENCHMARK.md](DATABASE_BENCHMARK.md)
 
 ---
 
