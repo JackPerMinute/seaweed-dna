@@ -270,7 +270,7 @@ jobs:
           python3 -B - <<'PY'
           # Keep the original signed-off input and its decoder isolated. Apply the
           # public checklist delta only in memory. Never export IDs or responses.
-          import os, sync as s, ownercheck as review
+          import os, sync as s
           _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
           if _ncbi_key:
               _orig_api = s.api
@@ -278,7 +278,7 @@ jobs:
                   kwargs.setdefault('api_key', _ncbi_key)
                   return _orig_api(*args, **kwargs)
               s.api = _keyed_api
-              review.api = _keyed_api
+          import ownercheck as review
           original = review.decode
           def current(value):
               ids, names = original(value)
