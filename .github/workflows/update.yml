@@ -270,7 +270,9 @@ jobs:
           python3 -B - <<'PY'
           # Keep the original signed-off input and its decoder isolated. Apply the
           # public checklist delta only in memory. Never export IDs or responses.
-          import os, sync as s
+          import os, json, gzip, binascii, urllib.error, sync as s
+          from xml.etree import ElementTree as ET
+          stage = 'setup'
           _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
           if _ncbi_key:
               _orig_api = s.api
@@ -281,7 +283,10 @@ jobs:
           import ownercheck as review
           original = review.decode
           def current(value):
+              global stage
+              stage = 'input-decode-and-validation'
               ids, names = original(value)
+              stage = 'checklist-delta-validation'
               removed = {'Cryptopleura membranacea', 'Kintokiocolax aggregato-ceranthus', 'Yoneshiguea affine'}
               if not removed.issubset(names):
                   raise ValueError()
@@ -290,5 +295,46 @@ jobs:
                   raise ValueError()
               return ids, names
           review.decode = current
-          raise SystemExit(review.main())
+
+          def checked_call(method, *args, **kwargs):
+              global stage
+              endpoint = method if method in ('elink', 'esearch', 'efetch') else 'other'
+              stage = endpoint + '-request'
+              body = s.api(method, *args, **kwargs)
+              stage = endpoint + '-response'
+              return body
+
+          # Log only fixed stage/category labels and numeric HTTP status. Never
+          # print exception messages, tracebacks, request arguments or responses.
+          try:
+              stage = 'input-presence'
+              value = os.environ.pop('PENDING_TARGETS_V1')
+              count = review.review(value, call=checked_call)
+          except Exception as exc:
+              if isinstance(exc, urllib.error.HTTPError):
+                  category = 'http-' + str(exc.code)
+              elif isinstance(exc, s.Limit):
+                  category = 'request-limit-or-access-block'
+              elif isinstance(exc, urllib.error.URLError):
+                  category = 'network'
+              elif isinstance(exc, ET.ParseError):
+                  category = 'xml-parse'
+              elif isinstance(exc, json.JSONDecodeError):
+                  category = 'json-parse'
+              elif isinstance(exc, (gzip.BadGzipFile, EOFError, binascii.Error, UnicodeError)):
+                  category = 'input-encoding'
+              elif isinstance(exc, KeyError):
+                  category = 'missing-field'
+              elif isinstance(exc, RuntimeError):
+                  category = 'runtime-or-retry-limit'
+              elif isinstance(exc, (ValueError, TypeError)):
+                  category = 'validation'
+              else:
+                  category = 'other-error'
+              print(f'::error::Private review incomplete. Stage={stage}; category={category}. No data exported.')
+              raise SystemExit(1) from None
+          if count:
+              print('::warning::A private name or link needs owner review. No automatic additions.')
+              raise SystemExit(2)
+          print('Private review complete. No candidates for owner review.')
           PY
