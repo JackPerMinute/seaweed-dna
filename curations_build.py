@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Validate lab curation files (SWDB-LAB-1) in curations/ and compile curations-index.json.
 
-SWDB-LAB-1 keeps the browser's meta/files SHA-256 envelope for every kind.
-curation defaults to sequence/lab. A sequence copy changes the header or bases.
-taxonomy requires species and accepts an optional checklist group. For taxonomy
-and exclude, copy may equal original; only metadata applies, never copied bases.
-One latest decision per versioned accession and visibility scope (at, then id).
+Only name corrections and exclusions are accepted. Both SWDB-LAB-1 files
+must contain the exact same sequence body. Decisions default to public.
+Publish the latest decision per versioned accession and its prior history
+(at, then id), filtering private decisions before grouping.
 Use --site for rebuilt shards or --published-site for the public Pages snapshot.
 """
 from __future__ import annotations
@@ -23,16 +22,16 @@ from pathlib import Path
 from typing import Literal, cast
 from urllib.request import urlopen
 
-CurationKind = Literal["sequence", "taxonomy", "exclude"]
-Visibility = Literal["lab", "public"]
+CurationKind = Literal["taxonomy", "exclude"]
+Visibility = Literal["lab", "private", "public"]
 VisibilityMode = Literal["public", "all"]
-CurationStatus = Literal["active", "needs_recheck", "retired"]
+CurationStatus = Literal["active", "needs_recheck", "unverified", "retired"]
 
 ACC_RE = re.compile(r"^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$")
 SEQ_RE = re.compile(r"^[ACGTURYSWKMBDHVN*-]+$")
 SNAPSHOT_RE = re.compile(r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$")
-KINDS: tuple[CurationKind, ...] = ("sequence", "taxonomy", "exclude")
-VISIBILITIES: tuple[Visibility, ...] = ("lab", "public")
+KINDS: tuple[CurationKind, ...] = ("taxonomy", "exclude")
+VISIBILITIES: tuple[Visibility, ...] = ("lab", "private", "public")
 GROUPS = ("홍조류", "갈조류", "녹조류")
 PUBLISHED_SITE = "https://jackperminute.github.io/seaweed-dna/"
 
@@ -45,6 +44,7 @@ class CurationPolicy:
     approved_at: str
     species: str
     group: str
+    gene: str
 
     @classmethod
     def parse(cls, value: object, source: str) -> CurationPolicy:
@@ -59,20 +59,25 @@ class CurationPolicy:
                 raise ValueError(f"{source}: invalid curation.{key}")
             return item.strip()
 
-        kind = text("kind", "sequence")
-        visibility = text("visibility", "lab")
+        kind = text("kind")
+        if kind == "sequence":
+            raise ValueError(f"{source}: kind=sequence is forbidden. Source sequences are immutable.")
+        visibility = text("visibility", "public")
         if kind not in KINDS or visibility not in VISIBILITIES:
-            raise ValueError(f"{source}: invalid kind or visibility")
-        species, group = text("species"), text("group")
+            raise ValueError(f"{source}: expected taxonomy or exclude and valid visibility")
+        species, group, gene = text("species"), text("group"), text("gene")
         if kind == "taxonomy":
-            if not species or len(species) > 160 or any(c in species for c in "[]<>"):
-                raise ValueError(f"{source}: invalid curation.species")
+            if not (species or gene):
+                raise ValueError(f"{source}: taxonomy requires species or gene")
+            for key, label in (("species", species), ("gene", gene)):
+                if len(label) > 160 or any(c in label for c in "[]<>\u2028\u2029"):
+                    raise ValueError(f"{source}: invalid curation.{key}")
             if group and group not in GROUPS:
                 raise ValueError(f"{source}: invalid curation.group")
-        elif species or group:
-            raise ValueError(f"{source}: species and group require taxonomy")
+        elif species or group or gene:
+            raise ValueError(f"{source}: name corrections require taxonomy")
         return cls(cast(CurationKind, kind), cast(Visibility, visibility),
-                   text("approved_by"), text("approved_at"), species, group)
+                   text("approved_by"), text("approved_at"), species, group, gene)
 
 
 @dataclass(frozen=True)
@@ -108,23 +113,18 @@ class CurationEntry:
     approved_at: str
     species: str
     group: str
+    gene: str
     original_header_hash16: str
     original_hash: str
     original_seq_hash32: str
-    copy_hash: str
-    header: str
-    seq: str
-    seq_hash32: str
-    bp: int
-    header_only: bool
     source_file: str
 
     @property
     def timestamp(self) -> dt.datetime:
         return dt.datetime.fromisoformat(self.at.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
 
-    def to_index_dict(self, status: CurationStatus, history_count: int) -> dict[str, object]:
-        item: dict[str, object] = {
+    def to_index_dict(self, status: CurationStatus, stale: bool | None) -> dict[str, object]:
+        return {
             "id": self.id,
             "acc": self.acc,
             "name": self.name,
@@ -139,24 +139,20 @@ class CurationEntry:
             "originalSeqHash": self.original_seq_hash32,
             "originalHeaderHash": self.original_header_hash16,
             "originalHash": self.original_hash,
-            "historyCount": history_count,
+            "species": self.species,
+            "group": self.group,
+            "gene": self.gene,
+            "stale": stale,
         }
-        if self.kind == "sequence":
-            item.update(copyHash=self.copy_hash, header=self.header, seq=self.seq,
-                        seqHash=self.seq_hash32, bp=self.bp, headerOnly=self.header_only)
-        elif self.kind == "taxonomy":
-            item.update(species=self.species, group=self.group)
-        return item
 
 
 @dataclass(frozen=True)
 class RawSiteSnapshot:
-    """The full hash covers the same FASTA text as the browser's files.original."""
+    """Compare version and bases independently of mutable descriptions."""
 
     by_acc: dict[str, str]
     by_stem: dict[str, frozenset[str]]
-    original_hashes: dict[str, str] = field(default_factory=dict)
-    header_hashes: dict[str, str] = field(default_factory=dict)
+    shard_hashes: dict[str, str] = field(default_factory=dict)
 
     def classify_status(self, entry: CurationEntry) -> CurationStatus:
         return self.compare(entry)[0]
@@ -169,12 +165,9 @@ class RawSiteSnapshot:
                 return "needs_recheck", True
             return "retired", None
         if not self.by_acc[acc]:
-            return "needs_recheck", None
-        if self.by_acc[acc] != entry.original_seq_hash32:
-            return "needs_recheck", True
-        if acc in self.header_hashes and self.header_hashes[acc] != entry.original_header_hash16:
-            return "needs_recheck", True
-        if acc in self.original_hashes and self.original_hashes[acc] != entry.original_hash:
+            return "unverified", None
+        if (self.by_acc[acc] != entry.original_seq_hash32
+                or self.shard_hashes.get(acc, self.by_acc[acc]) != entry.original_seq_hash32):
             return "needs_recheck", True
         return "active", False
 
@@ -207,6 +200,11 @@ class FastaParser:
     @staticmethod
     def normalize_text(text: str) -> str:
         return text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
+
+    @staticmethod
+    def body(text: str) -> str:
+        """Return an already validated FASTA body without normalization."""
+        return re.split(r"\r\n?|\n", text, maxsplit=1)[1]
 
     @staticmethod
     def extract_accession(header_line: str) -> str:
@@ -265,24 +263,23 @@ class CurationValidator:
         data = self._require_dict(data, f"{source_name}: expected object")
         if data.get("format") != "SWDB-LAB-1":
             raise ValueError(f"{source_name}: unsupported format (expected SWDB-LAB-1)")
+        policy = CurationPolicy.parse(data.get("curation"), source_name)
         meta = self._require_dict(data.get("meta"), f"{source_name}: missing meta")
         files = self._require_dict(data.get("files"), f"{source_name}: missing files")
         self._validate_meta_fields(meta, source_name)
 
         original_text = self._require_str(files.get("original"), f"{source_name}: original must be str")
         copy_text = self._require_str(files.get("copy"), f"{source_name}: copy must be str")
-        orig_hash, copy_hash = self._verify_hashes(meta, original_text, copy_text, source_name)
+        orig_hash = self._verify_hashes(meta, original_text, copy_text, source_name)
 
         acc = str(meta["acc"])
         orig_fasta = self._parser.parse_single(original_text, acc)
-        copy_fasta = self._parser.parse_single(copy_text, acc)
-        policy = CurationPolicy.parse(data.get("curation", {}), source_name)
-        if policy.kind == "sequence":
-            if orig_fasta == copy_fasta or not copy_fasta.ungapped_bp:
-                raise ValueError(f"{source_name}: identical or empty sequence copy")
-        elif orig_fasta.sequence != copy_fasta.sequence:
-            raise ValueError(f"{source_name}: {policy.kind} cannot change bases")
-        if policy.kind == "taxonomy" and policy.species == meta["name"] and not policy.group:
+        if copy_text != original_text:
+            self._parser.parse_single(copy_text, acc)
+            # Header changes are ignored. Preserve body case, gaps and wrapping exactly.
+            if self._parser.body(original_text) != self._parser.body(copy_text):
+                raise ValueError(f"{source_name}: {policy.kind} cannot change the sequence body")
+        if policy.species == meta["name"] and not (policy.group or policy.gene):
             raise ValueError(f"{source_name}: taxonomy has no correction")
         at = dt.datetime.fromisoformat(str(meta["at"]).replace("Z", "+00:00"))
         if at.tzinfo is None:
@@ -300,15 +297,10 @@ class CurationValidator:
             approved_at=policy.approved_at,
             species=policy.species,
             group=policy.group,
+            gene=policy.gene,
             original_header_hash16=self._parser.sha256_text(orig_fasta.header)[:16],
             original_hash=orig_hash,
             original_seq_hash32=orig_fasta.seq_hash32,
-            copy_hash=copy_hash,
-            header=copy_fasta.header,
-            seq=copy_fasta.sequence,
-            seq_hash32=copy_fasta.seq_hash32,
-            bp=copy_fasta.ungapped_bp,
-            header_only=orig_fasta.sequence == copy_fasta.sequence,
             source_file=source_name,
         )
 
@@ -338,9 +330,9 @@ class CurationValidator:
 
     def _verify_hashes(
         self, meta: dict[str, object], original: str, copy: str, source_name: str
-    ) -> tuple[str, str]:
+    ) -> str:
         orig_hash = self._parser.sha256_text(original)
-        copy_hash = self._parser.sha256_text(copy)
+        copy_hash = orig_hash if copy == original else self._parser.sha256_text(copy)
         expected_id = self._parser.sha256_text(
             json.dumps(
                 [meta["acc"], meta["name"], meta["reason"], meta["at"], meta["snapshot"], orig_hash, copy_hash],
@@ -350,7 +342,7 @@ class CurationValidator:
         )
         if orig_hash != meta["originalHash"] or copy_hash != meta["copyHash"] or expected_id != meta["id"]:
             raise ValueError(f"{source_name}: SHA-256 integrity mismatch")
-        return orig_hash, copy_hash
+        return orig_hash
 
 
 class SiteSource:
@@ -377,12 +369,6 @@ class SiteSource:
 class RawSiteIndexLoader:
     """Scan index shards; fetch only sequence pages needed for visible decisions."""
 
-    @staticmethod
-    def _original_hash(record: list[str]) -> str:
-        header, seq = record
-        wrapped = "\n".join(seq[i:i+70] for i in range(0, len(seq), 70))
-        return FastaParser.sha256_text(f"{header}\n{wrapped}\n")
-
     def load(self, site_dir: Path | None, wanted: set[str] | None = None) -> RawSiteSnapshot:
         source = SiteSource(site_dir)
         raw = source.read("data.js")
@@ -394,8 +380,7 @@ class RawSiteIndexLoader:
         if db.get("counts", {}).get("records", sum(db["shards"])) != sum(db["shards"]):
             raise ValueError("Incomplete site metadata")
         by_acc: dict[str, str] = {}
-        headers: dict[str, str] = {}
-        originals: dict[str, str] = {}
+        shard_hashes: dict[str, str] = {}
         stems: dict[str, set[str]] = {}
         pages: dict[int, list[str]] = {}
         targets = {a.split(".")[0] for a in wanted} if wanted is not None else None
@@ -412,8 +397,6 @@ class RawSiteIndexLoader:
                     raise ValueError("Duplicate site accession")
                 by_acc[acc] = row[7] if row[6] else ""
                 stems.setdefault(stem, set()).add(acc)
-                if len(row) > 10:
-                    headers[acc] = row[10] or ""
                 if row[6] and (wanted is None or acc in wanted):
                     pages.setdefault(row[5], []).append(acc)
         for page, accessions in sorted(pages.items()):
@@ -421,11 +404,14 @@ class RawSiteIndexLoader:
             if not isinstance(pack, dict):
                 raise ValueError("Invalid sequence shard")
             for acc in accessions:
-                originals[acc] = self._original_hash(pack[acc])
+                header, seq = pack[acc]
+                if not header.startswith(">") or FastaParser.extract_accession(header) != acc:
+                    raise ValueError(f"Sequence shard accession mismatch for {acc}")
+                shard_hashes[acc] = FastaParser.sha256_text(seq)[:32]
         if site_dir is None and raw != source.read("data.js"):
             raise ValueError("Published snapshot changed during verification")
         return RawSiteSnapshot(by_acc, {k: frozenset(v) for k, v in stems.items()},
-                               originals, headers)
+                               shard_hashes)
 
 
 class CurationIndexBuilder:
@@ -477,11 +463,13 @@ class CurationIndexBuilder:
         compiled: dict[str, dict[str, object]] = {}
         for acc, items in sorted(grouped.items()):
             items.sort(key=lambda x: (x.timestamp, x.id))
-            latest = items[-1]
-            # No proof (including remote-only records) must not authorize an override.
-            status, stale = snapshot.compare(latest) if snapshot else ("needs_recheck", None)
-            item = latest.to_index_dict(status=status, history_count=len(items))
-            item["stale"] = stale
+            decisions = []
+            for entry in items:
+                status, stale = snapshot.compare(entry) if snapshot else ("unverified", None)
+                decisions.append(entry.to_index_dict(status, stale))
+            item = decisions.pop()
+            item["historyCount"] = len(items)
+            item["history"] = decisions
             compiled[acc] = item
 
         manifest = CurationManifest(
@@ -528,7 +516,7 @@ def build(
         f"Curations verified: {total_files} file(s), "
         f"{result['count']} accession(s) (visibility={visibility_mode}, "
         f"active={statuses.count('active')}, needs_recheck={statuses.count('needs_recheck')}, "
-        f"retired={statuses.count('retired')})"
+        f"unverified={statuses.count('unverified')}, retired={statuses.count('retired')})"
     )
     return result
 

@@ -5,10 +5,10 @@
   "@type": "Dataset",
   "name": "Korean Seaweed DNA Sequence Database",
   "alternateName": "국내 해조류 DNA 서열 DB",
-  "description": "Nucleotide sequences for species on the Korean marine algal checklist, integrating NCBI Nucleotide, BOLD Systems and SILVA Parc. A separate laboratory curation layer supports approved sequence revisions, taxonomic corrections and exclusions while preserving source records.",
+  "description": "Nucleotide sequences for species on the Korean marine algal checklist, integrating NCBI Nucleotide, BOLD Systems and SILVA Parc. All database records and approved curation history are publicly accessible. Laboratory overlays correct scientific names, groups and gene names or flag exclusions. Source nucleotide sequences remain unchanged.",
   "url": "https://jackperminute.github.io/seaweed-dna/",
   "license": "https://jackperminute.github.io/seaweed-dna/#source-terms",
-  "keywords": ["Korean seaweeds", "Rhodophyta", "Phaeophyceae", "Chlorophyta", "DNA barcode", "rRNA", "Curated nucleotide sequences"],
+  "keywords": ["Korean seaweeds", "Rhodophyta", "Phaeophyceae", "Chlorophyta", "DNA barcode", "rRNA", "Name curation", "Exclusion history", "Immutable source sequences"],
   "inLanguage": ["ko", "en"],
   "isAccessibleForFree": true,
   "dateModified": "2026-12-18",
@@ -410,16 +410,20 @@ article .taxonLink .koName{color:#465a70}
 #newCopy #saveEdit:disabled{color:#66778b;background:#e7ecf3}
 #newCopy #saveEdit{min-height:46px}
 #newCopy #editStatus{scroll-margin-block:12px}
-#newCopy input[type=file]{padding:6px}
+#decisionFields{padding:0;margin:0;border:none;min-width:0}
+#decisionFields:disabled{opacity:.65}
+#newCopy label{min-width:0}
+#newCopy select{color:inherit}
+#localHistory .editRow,#idResult,.curatedBox{overflow-wrap:anywhere}
+.modes #editMode{white-space:normal;line-height:1.25;word-break:keep-all}
+#localHistory h3{margin:22px 0 10px}
 #newCopy textarea{resize:vertical;min-height:74px}
 #newCopy .formIntro{margin:0 0 18px;line-height:1.55;color:#42556d;font-size:14px}
-#newCopy .fileHelp{margin-top:8px}
-#newCopy .fileHelp summary{padding:5px 0;font-size:13px}
-#newCopy .fileHelp p{margin:5px 0}
 @media(max-width:600px){
  #newCopy #saveEdit{width:100%}
  #newCopy .idControls{gap:8px}
  .modes button{font-size:clamp(12px,3.65vw,15px);letter-spacing:-.035em}
+ .modes #editMode{text-wrap:balance}
  #newCopy .formIntro{font-size:13px}
  .modes #watchDot{width:6px;height:6px;top:5px;margin-left:0}
 }
@@ -702,10 +706,6 @@ article>button[data-index]{padding:0 6px}
 #originOptions label{padding:6px 2px;min-width:0}
 #sourceChoice #svFormat{margin:17px 0 0}
 #svFormat legend{font-size:15px;font-weight:650;margin-bottom:8px}
-#svFormat label{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:44px;border-radius:12px;color:var(--ink);font-size:14px}
-#svFormat label:has(:checked){background:#e8f2ff;color:#0757aa}
-#svFormat input{accent-color:var(--blue);margin:0}
-#svFormat small{font-size:13px;color:#52637b;margin-left:auto}
 #sourceChoice #svFormat p{margin:7px 0 0;font-size:13px}
 #svInfo .scopeHeading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:14px}
 #svInfo p,#svBadge,#svFormatNote{font-size:14px;line-height:1.6;color:var(--sub);word-break:keep-all}
@@ -753,7 +753,7 @@ header .preferences{gap:16px;margin-left:auto}
  #koSearch{font-size:13px;gap:6px}
 }
 @media(max-width:480px){
- :lang(en) .modes{grid-template-columns:1fr 1.1fr 1.15fr .8fr 1fr}
+ :lang(en) .modes{grid-template-columns:1fr 1fr 1.12fr 1.18fr 1fr}
  :lang(en) .modes button{font-size:clamp(12px,3.4vw,14px)}
  :lang(en) #q{font-size:16px}
  #citationInfo .citationBlock{padding:12px}
@@ -770,7 +770,7 @@ header .preferences{gap:16px;margin-left:auto}
   </div>
  </div>
  <button data-en="User guide" type="button" id="guideOpen" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.3 12 14M12 17v.1"/></svg>이용 가이드</button></div></header><main>
-<nav class="modes" aria-label="작업 선택" data-en-aria-label="Database views" role="tablist"><button data-en="Search" id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button data-en="Species" id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개" data-en-aria-label="New releases on your watchlist"></span></button><button data-en="Updates" id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button data-en="Edits" id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">서열 수정</button><button data-en="DB status" id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">DB 현황</button></nav>
+<nav class="modes" aria-label="작업 선택" data-en-aria-label="Database views" role="tablist"><button data-en="Search" id="searchMode" role="tab" aria-selected="true" aria-controls="lookup">서열 검색</button><button data-en="Species" id="taxaMode" disabled role="tab" aria-selected="false" aria-controls="taxaPanel" tabindex="-1">종 정보<span id="watchDot" hidden aria-label="관심 종 신규 공개" data-en-aria-label="New releases on your watchlist"></span></button><button data-en="Updates" id="compareMode" disabled role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">업데이트</button><button data-en="Name Curation" id="editMode" role="tab" aria-selected="false" aria-controls="localHistory" tabindex="-1">학명·이름 교정</button><button data-en="DB status" id="checkMode" role="tab" aria-selected="false" aria-controls="checkPanel" tabindex="-1">DB 현황</button></nav>
 <div id="taxaPanel" class="hub" role="tabpanel" aria-labelledby="taxaMode" hidden>
  <div class="switches"><button data-en="All species" id="browseAll" aria-pressed="true">전체 종</button><button data-en="Watchlist" id="onlyStars" aria-pressed="false">관심 종<span id="starNum"></span></button></div>
  <div class="sheet">
@@ -804,7 +804,7 @@ header .preferences{gap:16px;margin-left:auto}
   <div class="sheet" id="citationInfo" role="region" aria-labelledby="aboutTitle">
    <h2 id="aboutTitle" data-en="About &amp; How to Cite">DB 소개 및 인용 방법</h2>
    <p data-en="The Korean Seaweed DNA Sequence Database brings together NCBI Nucleotide, BOLD Systems and SILVA Parc records for a checklist of 950 seaweed species reported from Korea. Specimens may originate anywhere in the world.">국내 해조류 DNA 서열 DB는 국내에 보고된 해조류 950종을 대상으로 NCBI Nucleotide, BOLD Systems, SILVA Parc의 기록을 모았습니다. 전 세계에서 채집한 표본을 포함합니다.</p>
-   <p data-en="The laboratory maintains a separate curation layer for NCBI records. Approved sequence revisions and taxonomic corrections appear in searches and downloads. Excluded records remain traceable by versioned accession. Original sequences are preserved.">연구실은 NCBI 원자료와 별도로 큐레이션 이력을 관리합니다. 승인된 서열 수정과 학명 교정은 검색과 다운로드에 반영하며, 제외한 기록은 버전을 포함한 등록번호로 추적할 수 있습니다. 원본 서열은 보존합니다.</p>
+   <p data-en="The database and all approved laboratory curation history are public. NCBI, BOLD and SILVA nucleotide sequences remain unchanged. Approved scientific names, groups and gene names appear in NCBI searches and TXT headers. Exclusions are omitted from default results and downloads. Use a versioned accession or DB status to see the reason and original record.">DB와 승인된 연구실 교정 이력은 누구나 열람할 수 있습니다. NCBI·BOLD·SILVA의 염기서열 원문은 보존합니다. 교정 학명·분류군·유전자명은 NCBI 검색과 TXT 헤더에 반영합니다. 제외 표시는 기본 검색과 다운로드에서만 적용하며 등록번호와 버전 또는 DB 현황에서 사유와 원본을 확인할 수 있습니다.</p>
    <div class="citationBlock">
     <h3 data-en="Suggested citation">권장 영문 인용문</h3>
     <p id="datasetCitation" lang="en"></p>
@@ -865,7 +865,7 @@ header .preferences{gap:16px;margin-left:auto}
     <p data-en="SILVA Parc (truncated) removes bases outside the rRNA alignment. The two numbers after the accession give the start and end coordinates. Length may differ from the complete source record.">rRNA 정렬 구간 밖의 염기를 잘라낸 SILVA Parc(truncated) 자료입니다. 등록번호 뒤 숫자 두 개는 시작과 끝 좌표입니다. 원등록 기록 전체와 길이가 다를 수 있습니다.</p>
     <p data-en="Names and taxonomic assignments are checked against the checklist. Synonyms and organelle records are cross-checked by NCBI accession. An unmatched species may still have sequence data.">기준 학명과 분류를 확인하고 이명과 세포소기관 표기는 NCBI 등록번호까지 대조합니다. 미수록은 해당 생물에 서열이 없다는 뜻이 아닙니다.</p>
     <p id="svHeld" hidden></p>
-    <p data-en="RNA files retain the original bases. DNA files convert U to T. Cite the source, release, license and modifications when sharing.">RNA TXT는 배포본의 염기를 유지합니다. DNA TXT는 U를 T로 바꿉니다. 공유 시 출처, 판, 라이선스와 변경 내용을 표시하세요.</p>
+    <p data-en="All TXT downloads retain the original SILVA RNA sequence. Cite the source, release and license when sharing.">모든 TXT 다운로드에서 SILVA 배포본의 RNA 원문을 유지합니다. 공유 시 출처, 판, 라이선스를 표시하세요.</p>
     <p><a href="https://www.arb-silva.de/" target="_blank" rel="noopener noreferrer">SILVA Team · DSMZ</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a data-en="Documentation" href="https://www.arb-silva.de/documentation/background" target="_blank" rel="noopener noreferrer">자료 안내</a></p>
    </details>
   </div>
@@ -918,17 +918,20 @@ header .preferences{gap:16px;margin-left:auto}
 </div>
 <div id="localHistory" class="hub" role="tabpanel" aria-labelledby="editMode" hidden>
   <div class="sheet">
-   <div class="spread"><h2 data-en="Sequence edit history">서열 수정 이력</h2><button data-en="Add revision" id="newRev" class="strong">수정본 추가</button></div>
-   <p data-en="Revisions are saved only in this browser on this device. Public records remain unchanged." class="storageNote">수정본은 이 기기의 현재 브라우저에만 저장됩니다. 공개 DB의 원본은 그대로 유지됩니다.</p>
-   <details class="backupHelp"><summary data-en="Transfer or back up revisions">다른 기기로 옮기거나 백업하려면</summary><p data-en="Export a revision to save the original, edited sequence and rationale together. Use Import backup on the other device. Clearing site data removes your history. Other users of this browser may see it." class="muted">저장한 항목에서 ‘이 이력 백업’을 누르면 원본·수정본·수정 사유가 한 파일로 저장됩니다. 다른 기기에서는 ‘백업 불러오기’로 옮기세요. 사이트 데이터를 지우면 이력이 사라집니다. 공용 기기에서는 같은 브라우저를 쓰는 다른 사람이 볼 수 있습니다.</p></details>
-   <div class="toolRow"><input type="search" id="editQuery" placeholder="학명, 국명 또는 등록번호 검색" data-en-placeholder="Name or accession" aria-label="수정 이력 검색" data-en-aria-label="Search revisions"><button data-en="Import backup" id="importOpen">백업 불러오기</button><input hidden type="file" id="importFile" accept=".json"></div>
+   <div class="spread"><h2 data-en="Name Curation">학명·이름 교정</h2><button data-en="New draft" id="newRev" class="strong">교정 초안 작성</button></div>
+   <p data-en="Anyone can view the database and approved history. Only names and exclusion flags change. NCBI, BOLD and SILVA sequences remain unchanged." class="storageNote">누구나 DB와 승인 이력을 열람할 수 있습니다. 이름 교정과 제외 표시만 반영하며 NCBI·BOLD·SILVA의 염기서열 원문은 그대로 보존합니다.</p>
+   <details class="backupHelp"><summary data-en="Saving and submitting a draft">초안 저장과 제출 방법</summary><p data-en="Drafts stay in this browser. Clearing site data removes them. Save the SWDB-LAB-1 JSON file and submit it for review separately. Approved reasons are public. Do not include personal information." class="muted">초안은 이 브라우저에만 저장되며 사이트 데이터를 지우면 사라집니다. 제출용 JSON(SWDB-LAB-1)을 백업해 별도로 검토를 요청하세요. 승인 후 사유가 공개되므로 개인정보를 적지 마세요.</p></details>
+   <div class="toolRow"><input type="search" id="editQuery" placeholder="이름·유전자명·등록번호 검색" data-en-placeholder="Name, gene or accession" aria-label="교정 이력 검색" data-en-aria-label="Search curation history"></div>
+   <h3 data-en="Local drafts">내 초안</h3>
    <p id="historyNote" class="muted" role="status"></p><div id="historyList"></div>
+   <h3 data-en="Public approval history">공개 승인 이력</h3>
+   <div id="publicHistory"></div>
   </div>
 </div>
 <dialog id="revisionSheet" class="hub" aria-labelledby="revTitle">
- <div class="sheetTop"><h2 data-en="Add revision" id="revTitle">수정본 추가</h2><button data-en="Close" id="exitEdit">닫기</button></div>
+ <div class="sheetTop"><h2 data-en="New curation draft" id="revTitle">교정 초안 작성</h2><button data-en="Close" id="exitEdit">닫기</button></div>
  <form class="sheetBody" id="newCopy" autocomplete="off">
-  <p data-en="Verify the accession and save the revised TXT file with a reason. The public sequence is preserved." class="formIntro">등록번호로 원본을 확인한 뒤 수정한 TXT와 사유를 함께 저장합니다. 공개 서열은 그대로 유지됩니다.</p>
+  <p data-en="Verify an NCBI accession and version. The original nucleotide sequence is read-only." class="formIntro">NCBI 등록번호와 버전을 확인하세요. 염기서열 원문은 변경할 수 없습니다.</p>
   <div class="accGroup">
    <label data-en="Accession and version" for="revAcc">등록번호와 버전</label>
    <div class="idControls">
@@ -937,15 +940,25 @@ header .preferences{gap:16px;margin-left:auto}
    </div>
    <p id="idResult" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
-  <label data-en="Revised TXT file" for="editedFile">수정한 TXT 파일</label>
-  <input id="editedFile" type="file" accept=".txt" aria-describedby="fileResult" required>
-  <p id="fileResult" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-  <details class="fileHelp"><summary data-en="Preparing a revised file">수정 파일 준비 방법</summary>
-   <p data-en="Edit a copy of a single download. Keep the leading &gt;, accession and version on the first line. Save one FASTA record as UTF-8 TXT (up to 64 MB)." class="muted">서열 검색에서 한 건만 내려받아 복사본을 수정하세요. 첫 줄의 &gt;와 등록번호·버전을 유지하고, FASTA 한 건을 UTF-8 TXT로 저장하세요. 파일은 64 MB까지 지원합니다.</p>
-   <p data-en="Selecting a file first fills in the accession from the header. The original is checked on save." class="muted">파일을 먼저 선택하면 첫 줄에서 등록번호를 읽습니다. 저장할 때 이 DB의 원본과 대조합니다.</p>
-  </details>
-  <label data-en="Reason for revision">수정 사유<textarea id="why" rows="3" maxlength="1200" placeholder="어떤 부분을 왜 수정했나요?" data-en-placeholder="What changed and why?" required></textarea></label>
-  <div id="editStatus" role="status"></div><button data-en="Save in this browser" class="strong" id="saveEdit" disabled>이 브라우저에 저장</button>
+  <fieldset id="decisionFields" disabled>
+   <label data-en="Curation type">교정 유형<select id="revKind">
+    <option value="taxonomy" data-en="Correct scientific or gene name">학명·유전자명 교정</option>
+    <option value="exclude" data-en="Mark for exclusion">제외 표시</option>
+   </select></label>
+   <div id="nameFields">
+    <p id="nameRule" class="muted" data-en="Enter a scientific name, a gene name, or both.">교정 학명과 유전자명 중 하나 이상을 입력하세요.</p>
+    <label data-en="Corrected scientific name">교정 학명<input id="revSpecies" maxlength="160" spellcheck="false" aria-describedby="nameRule"></label>
+    <label data-en="Group (optional)">분류군 (선택)<select id="revGroup">
+     <option value="" data-en="Use the default group">기본 분류군 사용</option>
+     <option value="홍조류" data-en="Rhodophyta">홍조류</option>
+     <option value="갈조류" data-en="Phaeophyceae">갈조류</option>
+     <option value="녹조류" data-en="Chlorophyta">녹조류</option>
+    </select></label>
+    <label data-en="Corrected gene name">교정 유전자명<input id="revGene" maxlength="160" spellcheck="false" aria-describedby="nameRule"></label>
+   </div>
+   <label data-en="Reason (required)">사유 (필수)<textarea id="why" rows="3" maxlength="1200" aria-description="승인 후 공개되는 사유입니다." data-en-aria-description="This reason will be public after approval." placeholder="승인 후 공개됩니다. 개인정보를 적지 마세요." data-en-placeholder="Public after approval. Omit personal information." required></textarea></label>
+  </fieldset>
+  <div id="editStatus" role="status"></div><button type="submit" data-en="Save local draft" class="strong" id="saveEdit" disabled>로컬 초안 저장</button>
  </form>
 </dialog>
 <div id="starAlert" role="status"></div>
@@ -1006,11 +1019,9 @@ header .preferences{gap:16px;margin-left:auto}
  </fieldset>
  <fieldset id="svFormat" hidden>
   <legend data-en="SILVA sequence notation">SILVA 서열 표기</legend>
-  <label><input type="radio" name="svMode" value="dna" checked>DNA TXT <small data-en="Convert U to T">U를 T로 변환</small></label>
-  <label><input type="radio" name="svMode" value="rna">RNA TXT <small data-en="Original SILVA notation">SILVA 배포본 그대로</small></label>
-  <p data-en="FASTA files contain rRNA regions and identify the source and conversion.">리보솜 RNA 구간을 FASTA로 받습니다. 파일에 출처와 변환 여부가 기록됩니다.</p>
+  <p data-en="The TXT file retains the original RNA sequence and identifies the SILVA release.">SILVA 배포본의 RNA 염기서열을 그대로 받습니다. TXT 첫 줄에 출처와 판이 표시됩니다.</p>
  </fieldset>
- <p data-en="Mixed downloads use DNA notation (U → T). Select SILVA alone for the original RNA." id="svFormatNote" hidden>SILVA는 DNA 표기(U → T)로 함께 받습니다. RNA 원문은 SILVA만 선택하세요.</p>
+ <p data-en="Mixed downloads retain SILVA RNA unchanged, including U." id="svFormatNote" hidden>다른 출처와 함께 받아도 SILVA의 RNA 원문(U 포함)을 유지합니다.</p>
  <fieldset id="pairBox"><legend data-en="Duplicate sequences">중복 서열</legend>
   <label data-en="Keep all originals"><input type="radio" name="duplicates" id="keepBoth" checked>모든 원본 유지</label>
   <label data-en="Merge verified duplicates"><input type="radio" name="duplicates" id="onePerPair">확인된 중복만 제외</label>
@@ -2233,7 +2244,7 @@ class I18nController{
    const ko=label.data,en=ko.replace(ko.trim(),()=>node.dataset.en)
    this.listeners.push(()=>{label.data=this.text(ko,en)})
   }
-  for(const attr of ['placeholder','aria-label','title']){
+  for(const attr of ['placeholder','aria-label','aria-description','title']){
    for(const node of root.querySelectorAll('[data-en-'+attr+']')){
     const ko=node.getAttribute(attr),en=node.getAttribute('data-en-'+attr)
     this.listeners.push(()=>node.setAttribute(attr,this.text(ko,en)))
@@ -2288,6 +2299,7 @@ class MetadataSchema{
   }
   const variableMeasured=Object.entries(values).filter(([,n])=>Number.isSafeInteger(n)&&n>=0)
    .map(([name,value])=>({'@type':'PropertyValue',name,value}))
+  // Preserve the public access and curation policy from the static Dataset.
   this.current={...this.base,dateModified:success.slice(0,10),version,variableMeasured}
   this.node.textContent=JSON.stringify(this.current)
  }
@@ -2302,6 +2314,7 @@ class CitationInfoView{
  render(){
   const {name,url,version}=this.schema.current||this.schema.base
   const releases=['NCBI snapshot '+version]
+  if(curationIndex.status==='ready'&&curationIndex.entries.size)releases.push('public name curation and exclusion history')
   if(boldManifest?.release)releases.push('BOLD release '+boldManifest.release)
   if(svManifest)releases.push('SILVA SSU '+svManifest.SSU.release+' and LSU '+svManifest.LSU.release)
   this.output.textContent=name+' [Data set]. '+releases.join(', ')+'. '+url+' (accessed '+koreaDay()+').'
@@ -2436,6 +2449,7 @@ const geneOptions=[...new Set(geneSets.flat())].sort()
 const genes=(indexed?db.genes:[]).map(s=>s.toLowerCase())
 const dna=r=>r[2]>0
 const details=r=>r.sv?.taxon||r.bold?.taxon||(curations.taxa.size&&curations.taxa.get(r[0]))||db.names[r[1]]
+const sourceName=r=>db.names[r[1]].former?db.names[r[1]].query:db.names[r[1]].name
 const recordName=r=>activeCuration(r)?.species||details(r).name
 const ncbi=a=>'https://www.ncbi.nlm.nih.gov/nuccore/'+encodeURIComponent(a)
 const sourceLink=r=>db.types[r[3]]==='프로젝트'?'https://www.ncbi.nlm.nih.gov/Traces/wgs/'+encodeURIComponent(r[0].split('.')[0].replace(/0+$/,''))+'?view=contigs':ncbi(r[0])+'?report=fasta'
@@ -2502,7 +2516,7 @@ const statusEnglish=new Map([
  ['주석 확인 대기','Annotations pending'],
  ['아직 주석을 확인하지 못한 서열입니다. 유전자명 주석이 없는 경우와 구분합니다.','Annotation review is incomplete. Records without an annotated gene name are counted separately.'],
  ['연구실 재검토 필요','Lab review required'],
- ['원본 변경 또는 대조 미완료로 적용을 보류한 기록입니다.','The original has changed or verification is incomplete. Revisions are on hold.'],
+ ['서열 또는 버전이 바뀌어 적용을 보류한 기록입니다.','The sequence or version changed. These decisions are on hold.'],
  ['연구실 제외','Excluded by the lab'],
  ['등록번호를 누르면 제외 사유와 원본 TXT를 확인할 수 있습니다.','Select a versioned accession to see the reason for exclusion and download the original NCBI TXT file.'],
  ['새로 수집한 자료 중 공개일 미확인','Release date unresolved'],
@@ -2714,12 +2728,13 @@ async function init(){
   }
   if(records.length!==c.records)throw Error()
   await loadedCurations
-  indexGenes();cascade();ready=true;el('compareMode').disabled=false;render()
+  indexGenes();cascade();ready=true;citationInfo.render();el('compareMode').disabled=false;render()
  }catch{el('rows').textContent=indexFailure();ready=false}
  loadingIndex=false
  if(ready)startLibrary()
  if(!el('checkPanel').hidden)showChecks()
- if(el('revisionSheet').open)checkNumber()
+ if(el('revisionSheet').open)curationForm.check()
+ if(!el('localHistory').hidden)drawEdits()
 }
 const allFilter=key=>tr('전체 '+fields[key],{group:'All groups',genus:'All genera',species:'All species',gene:'All genes'}[key])
 const fieldLabel=key=>tr(fields[key],{group:'Group',genus:'Genus',species:'Species',gene:'Gene'}[key])
@@ -2929,27 +2944,38 @@ async function loadBold(){
 }
 // Overlay only NCBI records. The annual checklist and raw shard arrays stay intact.
 const curEndpoint=swdbCfg.curationsEndpoint||bEndpoint.replace('bold-index.json','curations-index.json')
+class CurationPolicy{
+ static validName(value){
+  return typeof value==='string'&&value===value.trim()&&[...value].length<=160&&!/[\x00-\x1f\x7f\u2028\u2029<>[\]]/.test(value)
+ }
+ static valid({kind,species='',group='',gene=''}){
+  if(kind==='exclude')return species===''&&group===''&&gene===''
+  return kind==='taxonomy'&&!!(species||gene)&&this.validName(species)&&this.validName(gene)&&
+   (group===''||groups.includes(group))
+ }
+}
 class CurationIndex{
  constructor(){
   this.entries=new Map()
   this.status='idle'
  }
  static valid(acc,c){
-  if(!c||c.acc!==acc||c.visibility!=='public'||!['active','needs_recheck','retired'].includes(c.status))return false
+  if(!c||c.acc!==acc||!['active','needs_recheck','unverified','retired'].includes(c.status))return false
   if(![c.id,c.originalHash].every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)))return false
-  if(typeof c.reason!=='string'||!c.reason.trim()||typeof c.name!=='string')return false
-  if(c.kind==='exclude')return true
-  if(c.kind==='taxonomy')return typeof c.species==='string'&&!!c.species.trim()&&!/[\r\n<>[\]]/.test(c.species)&&(!c.group||groups.includes(c.group))
-  return c.kind==='sequence'&&typeof c.header==='string'&&/^>[^\r\n]+$/.test(c.header)&&remoteId(c.header)===acc&&
-   typeof c.seq==='string'&&/^[ACGTURYSWKMBDHVN*-]+$/.test(c.seq)&&c.bp>0&&c.bp===c.seq.replaceAll('-','').length
+  if(typeof c.originalSeqHash!=='string'||!/^[a-f0-9]{32}$/.test(c.originalSeqHash))return false
+  return typeof c.reason==='string'&&!!c.reason.trim()&&typeof c.name==='string'&&
+   typeof c.at==='string'&&Number.isFinite(Date.parse(c.at))&&CurationPolicy.valid(c)
  }
  read(payload){
   if(payload?.format!==1||payload.visibility!=='public'||!payload.entries||typeof payload.entries!=='object'||Array.isArray(payload.entries))throw Error()
   const next=new Map()
+  const visible=c=>c&&(c.visibility===undefined||c.visibility==='public')
   for(const [acc,c] of Object.entries(payload.entries)){
-   if(c?.visibility!=='public')continue
+   if(!visible(c))continue
    if(!CurationIndex.valid(acc,c))throw Error()
-   next.set(acc,c)
+   const history=(c.history??[]).filter(visible)
+   if(history.some(h=>!CurationIndex.valid(acc,h)))throw Error()
+   next.set(acc,{...c,history})
   }
   this.entries=next
  }
@@ -2972,30 +2998,50 @@ class CurationOverlay{
   this.taxa=new Map()
   this.extra=new Map()
   this.excluded=[]
+  this.geneIds=new Map()
  }
- resolveTaxon(c){
-  const name=c.species
-  const matches=data.filter(d=>d.query===name)
-  const found=matches.find(d=>d===db.names[d.parent])||matches[0]||this.extra.get(name)
-  if(found)return c.group&&c.group!==found.group?null:found
-  // A new name has no inferred NCBI TaxID, synonyms or lineage.
-  const d={query:name,name,base:name,species:name,genus:name.split(' ')[0],group:c.group||'분류 미확인',
-   normal:[normalize(name)],alias:[],aliases:[],synonyms:[],tax:c.group||'분류 미확인',labOnly:true}
-  this.extra.set(name,d)
-  return d
+ resolveTaxon(c,source){
+  const name=c.species||source.query
+  const matches=name===source.query?[]:data.filter(d=>d.query===name)
+  const found=name===source.query?source:matches.find(d=>d===db.names[d.parent])||matches[0]
+  const group=c.group||found?.group||source.group
+  if(found&&group===found.group)return found
+  // Scope an explicit group override to this name and group, keeping the source intact.
+  const key=JSON.stringify([name,group,found?.name])
+  if(!this.extra.has(key)){
+   const d=found?{...found,group,tax:group}:{query:name,name,base:name,species:name,genus:name.split(' ')[0],group,
+    normal:[normalize(name)],alias:[],aliases:[],synonyms:[],tax:group,labOnly:true}
+   this.extra.set(key,d)
+  }
+  return this.extra.get(key)
+ }
+ registerGene(gene){
+  if(this.geneIds.has(gene))return
+  this.geneIds.set(gene,geneSets.length)
+  geneSets.push([gene])
+  genes.push(gene.toLowerCase())
+  knownGeneTokens.add(gene.toLowerCase())
+  if(!geneOptions.includes(gene))geneOptions.push(gene)
+ }
+ geneId(r){
+  return this.geneIds.size?this.geneIds.get(this.active(r)?.gene)??r[4]:r[4]
  }
  bind(r){
   const c=this.index.entries.get(r[0])
   if(!c||c.status==='retired')return
-  // Recheck the live index even when an older manifest still says active.
-  let ok=c.status==='active'&&!c.stale&&!!r[7]&&!!r[10]&&c.originalSeqHash===r[7]&&c.originalHeaderHash===r[10]
-  if(ok&&c.kind==='taxonomy'){
-   const d=this.resolveTaxon(c)
-   if(d)this.taxa.set(r[0],d)
-   else ok=false
+  // Metadata and snapshot dates can change without changing any bases.
+  let status=c.status
+  if(status==='active'){
+   if(!r[7])status='unverified'
+   else if(c.stale||c.originalSeqHash!==r[7])status='needs_recheck'
   }
-  this.decisions.set(r[0],ok?c:{...c,status:'needs_recheck'})
-  if(ok&&c.kind==='exclude')this.excluded.push(r)
+  this.decisions.set(r[0],status===c.status?c:{...c,status})
+  if(status!=='active')return
+  if(c.kind==='exclude')this.excluded.push(r)
+  else{
+   if(c.species||c.group)this.taxa.set(r[0],this.resolveTaxon(c,db.names[r[1]]))
+   if(c.gene)this.registerGene(c.gene)
+  }
  }
  decision(r){return !this.decisions.size||r.sv||r.bold?null:this.decisions.get(r[0])}
  active(r){
@@ -3009,20 +3055,28 @@ const activeCuration=r=>curations.active(r)
 const downloadable=r=>dna(r)&&!curations.excludedRow(r)
 class CurationView{
  static label(c){
+  if(c.status==='unverified')return tr('원본 대조 대기','Awaiting source verification')
+  if(c.status==='retired')return tr('현재 목록에 없음','No longer listed')
   if(c.status!=='active')return tr('연구실 재검토 필요','Lab review required')
-  return {sequence:tr('연구실 수정 반영','Lab-curated sequence'),taxonomy:tr('학명 교정','Taxonomic correction'),exclude:tr('연구실 제외','Excluded by the lab')}[c.kind]
+  return c.kind==='exclude'?tr('연구실 제외','Excluded by the lab'):tr('학명·이름 교정','Name Curation')
  }
  static badge(c){
-  return c?'<span class="curatedTag">'+this.label(c)+(c.status==='active'?' · LAB_CURATED':'')+'</span>':''
+  return c?'<span class="curatedTag">'+this.label(c)+(c.status==='active'&&c.kind==='taxonomy'?' · LAB_CURATED':'')+'</span>':''
  }
- static box(c,original,button){
+ static box(c,original,button,originalGenes=[]){
   if(!c)return ''
-  const note=c.status!=='active'?tr('원본 변경 또는 대조 미완료로 수정본을 적용하지 않았습니다.','The source changed or verification is incomplete. This revision is on hold.'):
-   c.kind==='exclude'?tr('기본 검색과 다운로드에서 제외했습니다.','Excluded from default searches and downloads.'):
-   c.kind==='taxonomy'?tr('원래 학명 ','Original name ')+sciName(original)+tr(' → 교정 학명 ',' → Corrected name ')+sciName(c.species)+tr(' · 원본 염기를 유지합니다.',' · The nucleotide sequence is unchanged.'):
-   tr('TXT에 승인된 수정본을 반영합니다.','The TXT file contains the approved sequence revision.')
+  const notes=[]
+  if(c.status==='needs_recheck')notes.push(tr('서열 또는 버전이 바뀌어 적용을 보류했습니다.','The sequence or version changed. This decision is on hold.'))
+  else if(c.status==='unverified')notes.push(tr('서열을 대조할 수 없어 적용을 보류했습니다.','The sequence could not be verified. This decision is on hold.'))
+  else if(c.kind==='exclude')notes.push(tr('기본 검색과 다운로드에서 제외했습니다.','Excluded from default searches and downloads.'))
+  else{
+   notes.push(tr('원래 학명 ','Original name ')+sciName(original)+(c.species?tr(' → 교정 학명 ',' → Corrected name ')+sciName(c.species):''))
+   if(c.group)notes.push(tr('교정 분류군 ','Corrected group ')+esc(groupLabel(c.group)))
+   notes.push(tr('원래 유전자명 ','Original gene ')+esc(originalGenes.map(geneLabel).join(', ')||'—')+(c.gene?tr(' → 교정 유전자명 ',' → Corrected gene ')+esc(c.gene):''))
+   notes.push(tr('염기서열은 원문 그대로입니다.','The nucleotide sequence is unchanged.'))
+  }
   const approval=c.approved_by?tr('<br>승인 · ','<br>Approved by · ')+esc(c.approved_by)+(c.approved_at?' ('+esc(c.approved_at)+')':''):''
-  return '<div class="curatedBox"><strong>'+this.label(c)+'</strong> · '+note+tr('<br>사유 · ','<br>Reason · ')+esc(c.reason)+approval+'<br>'+button+'</div>'
+  return '<div class="curatedBox"><strong>'+this.label(c)+'</strong><br>'+notes.join('<br>')+tr('<br>사유 · ','<br>Reason · ')+esc(c.reason)+approval+'<br>'+button+'</div>'
  }
  static trace(f){
   const node=el('curationTrace')
@@ -3048,20 +3102,16 @@ class CurationView{
  }
 }
 class CurationExport{
- static header(c){
-  const title=c.kind==='taxonomy'?'>'+c.acc+' '+c.species:c.header
-  return title+' [LAB_CURATED id='+c.id.slice(0,12)+']'
+ static header(c,r){
+  const title='>'+c.acc+' '+(c.species||sourceName(r))
+  return title+(c.group?' [group='+c.group+']':'')+(c.gene?' [gene='+c.gene+']':'')+' [LAB_CURATED id='+c.id.slice(0,12)+']'
  }
  static bytes(c,r){
-  const length=c.kind==='sequence'?c.seq.length:r[2]
-  return enc.encode(this.header(c)).length+8+length+Math.ceil(length/70)
+  return enc.encode(this.header(c,r)).length+8+r[2]+Math.ceil(r[2]/70)
  }
- static async apply(c,raw){
-  if(c.kind==='exclude')throw Error()
-  const [header,seq]=raw
-  if(await digest(fas({header,seq}))!==c.originalHash)throw Error()
-  if(c.kind==='sequence'&&(await digest(c.seq)).slice(0,32)!==c.seqHash)throw Error()
-  return [this.header(c),c.kind==='sequence'?c.seq:seq]
+ static async apply(c,r,[header,seq]){
+  if(c.kind!=='taxonomy'||remoteId(header)!==r[0]||(await digest(seq)).slice(0,32)!==c.originalSeqHash)throw Error()
+  return [this.header(c,r),seq]
  }
 }
 // The SILVA reference is independent of GenBank versions and BOLD specimens.
@@ -3078,17 +3128,15 @@ const svText=b=>b.unit+' '+b.release+' · '+b.start+'–'+b.end
 const organLabel=b=>tr(svOrgan(b),b.organ==='chloroplast'?'Chloroplast':b.organ==='mitochondria'?'Mitochondrion':'Nuclear (eukaryotic)')
 const svOrgan=b=>b.organ==='chloroplast'?'엽록체':b.organ==='mitochondria'?'미토콘드리아':'핵 (진핵)'
 const svDoi=b=>['SSU:144','LSU:138.2'].includes(b.unit+':'+b.release)?'https://doi.org/10.82364/'+b.release+'/'+b.unit+'/Parc/FASTA/unaligned/truncated':'https://www.arb-silva.de/arb-files'
-const svHeader=(r,mode='dna')=>{
+const svHeader=r=>{
  const b=r.sv
- return '>'+r[0]+' '+b.sp+' [SILVA Parc '+b.release+'] [INSDC='+b.acc+'] [region='+b.start+'..'+b.end+'] [source name='+b.name+'] ['+(mode==='rna'?'RNA':'DNA U to T')+'] [selected truncated rRNA] [SILVA Team, DSMZ '+svDoi(b)+'] [CC BY 4.0 '+svLicense+']'
+ return '>'+r[0]+' '+b.sp+' [SILVA Parc '+b.release+'] [INSDC='+b.acc+'] [region='+b.start+'..'+b.end+'] [source name='+b.name+'] [RNA] [selected truncated rRNA] [SILVA Team, DSMZ '+svDoi(b)+'] [CC BY 4.0 '+svLicense+']'
 }
-function svFormatRow(r,mode){
- const copy=r.slice(),b=r.sv
- copy.sv=b;copy.svMode=mode
- copy[7]=(mode==='rna'?b.rnaHash:b.dnaHash).slice(0,32)
+function svSourceRow(r){
+ r[7]=r.sv.rnaHash.slice(0,32)
  // recordBytes adds the 7-byte NCBI/BOLD suffix. SILVA takes one more byte.
- copy[6]=enc.encode(svHeader(copy,mode)).length+copy[2]+Math.ceil(copy[2]/70)+2
- return copy
+ r[6]=enc.encode(svHeader(r)).length+r[2]+Math.ceil(r[2]/70)+2
+ return r
 }
 function svFilter(f,parsed){
  const terms=parsed?[]:normalize(f.keyword).split(/[\s,]+/).filter(Boolean)
@@ -3155,7 +3203,7 @@ async function loadSilva(){
     const b={sp,taxon,acc,start,end,unit,release:info.release,name,organ,seq,rnaHash,dnaHash}
     b.key=normalize([id,name,'rRNA',svOrgan(b)].join(' '))
     const r=[id,null,seq.length,null,0,-3,0,'','',0,'',0]
-    r.sv=b;rows.push(svFormatRow(r,'dna'))
+    r.sv=b;rows.push(svSourceRow(r))
     counts.set(sp,(counts.get(sp)||0)+1)
    }
    if(inUnit.size!==info.species)throw Error()
@@ -3239,10 +3287,10 @@ function svRow(r,i){
 function fromSilva(batch){
  const pack=Object.create(null)
  for(const r of batch){
-  const seq=r.svMode==='rna'?r.sv.seq:r.sv.seq.replaceAll('U','T')
+  const seq=r.sv.seq
   const h=shaStream();h.update(enc.encode(seq))
-  if(h.end()!==(r.svMode==='rna'?r.sv.rnaHash:r.sv.dnaHash))throw Error('SILVA 서열 검증에 실패해 저장하지 않았습니다.')
-  pack[r[0]]=[svHeader(r,r.svMode),seq]
+  if(h.end()!==r.sv.rnaHash)throw Error('SILVA 서열 검증에 실패해 저장하지 않았습니다.')
+  pack[r[0]]=[svHeader(r),seq]
  }
  return pack
 }
@@ -3370,10 +3418,13 @@ function referenceEntry(r,number){
   field(tr('등록번호','Accession'),r[0])
   const c=activeCuration(r)
   if(c)field('LAB_CURATED',c.id.slice(0,12))
-  if(c?.kind==='taxonomy')field(tr('원자료 학명','Source name'),db.names[r[1]].query)
+  if(c?.kind==='taxonomy'){
+   field(tr('원자료 학명','Source name'),db.names[r[1]].query)
+   if(c.gene)field(tr('교정 유전자명','Corrected gene'),c.gene)
+  }
   if(details(r).query!==sp)field(tr('목록 학명','Checklist name'),details(r).query)
  }
- field(tr('서열 길이','Sequence length'),fmt(activeCuration(r)?.bp||r[2])+(v?' nt':' bp'))
+ field(tr('서열 길이','Sequence length'),fmt(r[2])+(v?' nt':' bp'))
  field(tr('원문','Source'),b?boldLink(b):v?svUrl(v):ncbi(r[0]))
  return lines.join('\n')
 }
@@ -3403,7 +3454,7 @@ function referenceText(rows){
    const v=releases.get(unit)
    if(v)lines.push(unit+' '+v.release+' · '+svDoi(v))
   }
-  lines.push(tr('rRNA 구간 선별 및 FASTA 변환 · CC BY 4.0','rRNA regions and FASTA conversion · CC BY 4.0'),tr('DNA 표기는 U를 T로 변환하고 RNA 표기는 원문을 유지합니다.','DNA notation converts U to T. RNA retains the original bases.'),svLicense)
+  lines.push(tr('rRNA 구간 선별 및 FASTA 변환 · CC BY 4.0','rRNA regions and FASTA conversion · CC BY 4.0'),tr('SILVA의 RNA 원문을 유지합니다.','The original SILVA RNA sequence is preserved.'),svLicense)
   blocks.push(lines.join('\n'))
  }
  if(hasBold)blocks.push(tr('BOLD  |  참고 문헌','BOLD  |  Reference')+'\nRatnasingham S et al. (2024). BOLD v4: A Centralized Bioinformatics Platform for DNA-Based Biodiversity Data. In DNA Barcoding: Methods and Protocols, pp. 403–441. Springer.')
@@ -3560,21 +3611,19 @@ function chooseSource(rows,scope,onlySilva=false){
  for(const r of rows)counts[originOf(r)]++
  const opts=[...dialog.querySelectorAll('[name="saveOrigin"]')]
  const unique=el('onePerPair'),keep=el('keepBoth')
- el('sourceChoiceTitle').textContent=onlySilva?tr('SILVA 서열을 어떻게 받을까요?','Choose SILVA notation'):tr('어떤 출처에서 받을까요?','Choose a download source')
+ el('sourceChoiceTitle').textContent=onlySilva?tr('SILVA 원문 다운로드','Download original SILVA RNA'):tr('어떤 출처에서 받을까요?','Choose a download source')
  el('originOptions').hidden=el('whichOrigin').hidden=onlySilva
  el('whichSet').textContent=(scope==='selected'?tr('선택 항목','Selection'):scope==='single'?tr('개별 서열','Single sequence'):tr('검색 결과','Results'))+' · '+fmt(rows.length)+recordUnit()
  const incomplete=!onlySilva&&(boldMissing()||svMissing())
  el('sourceWarning').hidden=!incomplete
  el('sourceWarning').textContent=incomplete?tr('확인하지 못한 출처가 있어 전체 다운로드를 잠시 중단합니다. 확인된 출처를 선택할 수 있습니다.','Some sources are unavailable. Select a verified source to download.'):''
- const mode=()=>dialog.querySelector('[name=svMode]:checked').value
  function reflectSource(){
   const k=opts.find(o=>o.checked).value,both=k==='all'&&counts.bold>0&&counts.ncbi>0
   el('pairBox').hidden=!both;unique.disabled=!both
   el('svFormat').hidden=k!=='silva'
   el('svFormatNote').hidden=k!=='all'||!counts.silva
   if(!both)keep.checked=true
-  let chosen=k==='all'?rows:rows.filter(r=>originOf(r)===k)
-  if(k==='silva'&&mode()==='rna')chosen=chosen.map(r=>svFormatRow(r,'rna'))
+  const chosen=k==='all'?rows:rows.filter(r=>originOf(r)===k)
   el('choiceSummary').textContent=unique.checked?tr('대조 전 ','Before checking · ')+fmt(counts[k])+tr('건 · 확인된 중복만 제외합니다.',' · Only verified duplicates will be merged.'):fmt(counts[k])+tr('건 · ',' · ')+fileSize(totalBytes(chosen))
   el('confirmOrigin').disabled=!counts[k]||k==='all'&&incomplete
  }
@@ -3587,14 +3636,13 @@ function chooseSource(rows,scope,onlySilva=false){
  const first=opts.find(o=>!o.disabled)
  if(!first)return Promise.resolve(null)
  first.checked=true
- dialog.querySelector('[name=svMode][value=dna]').checked=true
  keep.checked=true;dialog.onchange=reflectSource;reflectSource()
  dialog.returnValue='cancel'
  return new Promise(resolve=>{
   dialog.onclose=()=>{
    dialog.onclose=null;dialog.onchange=null
    const source=opts.find(o=>o.checked).value
-   resolve(dialog.returnValue==='ok'?{source,unique:unique.checked,svMode:source==='silva'?mode():'dna'}:null)
+   resolve(dialog.returnValue==='ok'?{source,unique:unique.checked,svMode:'rna'}:null)
   }
   dialog.showModal()
  })
@@ -3641,7 +3689,8 @@ function indexGenes(){
   const d=details(r)
   if(!pools.has(d))pools.set(d,new Map())
   const hist=pools.get(d)
-  hist.set(r[4],(hist.get(r[4])||0)+1)
+  const id=curations.geneId(r)
+  hist.set(id,(hist.get(id)||0)+1)
  }
 }
 function setGene(value){
@@ -3806,12 +3855,12 @@ function compile(f,parsed=parseFields(f.keyword)){
   return [i]
  })):null
  return r=>{
-  if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(r[4]))return false
+  if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(curations.geneId(r)))return false
   if(curations.excludedRow(r))return false
   const need=taxa.get(details(r));if(!need)return false
   if(!need.length)return true
   const lc=r.lc||(r.lc=r[0].toLowerCase())
-  return need.every(({t,isAcc,isKnownGene})=>isAcc?lc===t||(isKnownGene&&geneSets[r[4]].some(v=>v.toLowerCase()===t)):lc.includes(t)||genes[r[4]].includes(t))
+  return need.every(({t,isAcc,isKnownGene})=>isAcc?lc===t||(isKnownGene&&geneSets[curations.geneId(r)].some(v=>v.toLowerCase()===t)):lc.includes(t)||genes[curations.geneId(r)].includes(t))
  }
 }
 function filterNCBI(f,parsed){
@@ -3830,7 +3879,7 @@ function evidence(r){
   return d.synonyms.filter(a=>normalize(a)===t).map(a=>t+' → '+a)
  }).join(' / ')
  for(const t of el('q').value.toLowerCase().split(/[\s,]+/).filter(Boolean)){
-  if(r[0].toLowerCase().includes(t)||genes[r[4]].includes(t)||(d.aphia||d.algaebase?[d.query]:[d.name,d.base]).some(s=>s.toLowerCase().includes(t)))continue
+  if(r[0].toLowerCase().includes(t)||genes[curations.geneId(r)].includes(t)||(d.aphia||d.algaebase?[d.query]:[d.name,d.base]).some(s=>s.toLowerCase().includes(t)))continue
   d.alias.forEach((a,i)=>{if(a.includes(t))out.push(t+' → '+d.synonyms[i])})
  }
  return out.join(' / ')
@@ -3899,12 +3948,12 @@ function row(r,i){
  if(r.bold)return boldRow(r,i)
  const d=details(r),alias=evidence(r),type=db.types[r[3]],url=ncbi(r[0]),project=type==='프로젝트'
  const actions=resultDownload(r,i)
- const picked=el('gene').value,rawGenes=geneSets[r[4]],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
- const decision=curations.decision(r),cur=activeCuration(r),curSeq=cur?.kind==='sequence'
+ const picked=el('gene').value,rawGenes=geneSets[curations.geneId(r)],g=picked&&rawGenes.includes(picked)?[picked,...rawGenes.filter(x=>x!==picked)]:rawGenes
+ const decision=curations.decision(r),cur=activeCuration(r)
  const curBadge=CurationView.badge(decision)
- const curBox=CurationView.box(decision,db.names[r[1]].query,'<button type="button" class="quiet" data-raw-index="'+i+'">'+tr('수정 전 NCBI 원본 TXT','Original NCBI TXT before revision')+'</button>')
- const displayName=cur?.kind==='taxonomy'||d.former?d.query:d.name
- return '<article><label><input aria-label="'+esc(r[0])+tr(' 선택',' select')+'" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+tr(' 종 정보',' species details')+'">'+sciName(displayName)+nameTag(d.query)+'<span class="koAction">'+tr(' 종 정보',' Species details')+'</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+curBadge+groupTag(d.group,d.query)+esc(' · '+sequenceType(type)+(alias?tr(' · 이명으로 일치',' · Synonym match'):''))+(!r[6]&&!project?tr(' · 다운로드 시 수신',' · Retrieved on demand'):'')+'</em></span>'+resultLink(tr('등록번호','Accession'),r[0],url)+'<span>'+esc(g.slice(0,2).map(geneLabel).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?tr('본문 없음','No sequence'):fmt(curSeq?cur.bp:r[2])+' bp')+'</span><details data-row="'+i+'"><summary>'+tr('학명 근거와 주석 · 원문 보기','Taxonomy, annotations and source')+'</summary>'+curBox+ncbiFacts(r,alias,url)+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">'+tr('이 서열의 수정본 추가','Add a revision')+'</button></details>'+actions+'</article>'
+ const curBox=CurationView.box(decision,sourceName(r),'<button type="button" class="quiet" data-raw-index="'+i+'">'+tr('NCBI 원본 TXT','Original NCBI TXT')+'</button>',geneSets[r[4]])
+ const displayName=cur?.species||sourceName(r)
+ return '<article><label><input aria-label="'+esc(r[0])+tr(' 선택',' select')+'" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+tr(' 종 정보',' species details')+'">'+sciName(displayName)+nameTag(d.query)+'<span class="koAction">'+tr(' 종 정보',' Species details')+'</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+curBadge+groupTag(d.group,d.query)+esc(' · '+sequenceType(type)+(alias?tr(' · 이명으로 일치',' · Synonym match'):''))+(!r[6]&&!project?tr(' · 다운로드 시 수신',' · Retrieved on demand'):'')+'</em></span>'+resultLink(tr('등록번호','Accession'),r[0],url)+'<span>'+esc(g.slice(0,2).map(geneLabel).join(', '))+(g.length>2?' 외 '+(g.length-2)+'개':'')+'</span><span>'+(project?tr('본문 없음','No sequence'):fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>'+tr('학명 근거와 주석 · 원문 보기','Taxonomy, annotations and source')+'</summary>'+curBox+ncbiFacts(r,alias,url)+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">'+tr('이 기록의 교정 초안 작성','Draft a name correction or exclusion')+'</button></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -3998,7 +4047,7 @@ function decodeMeta(token){
  if(!scopeKeys.includes(v.s)||('tab' in v&&!['일치','바로 받기','검토 필요'].includes(v.tab)))throw Error()
  if(typeof v.d!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(v.d)||new Date(v.d.replace(' ','T')+'Z').toISOString().slice(0,19)!==v.d.replace(' ','T'))throw Error()
  if('src' in v&&!['ncbi','bold','silva','all'].includes(v.src)||'dedup' in v&&(v.dedup!==1||v.src!=='all')||'feed' in v&&v.src&&v.src!=='ncbi')throw Error()
- if('sv' in v&&(!['dna','rna'].includes(v.sv)||!['silva','all'].includes(v.src)||v.src==='all'&&v.sv!=='dna')||v.src==='silva'&&!v.sv)throw Error()
+ if('sv' in v&&(!['dna','rna'].includes(v.sv)||!['silva','all'].includes(v.src))||v.src==='silva'&&!v.sv)throw Error()
  const filters={tab:v.tab??'전체',source:v.src||'ncbi',unique:!!v.dedup,svMode:v.sv||'dna',legacyPair:v.src==='all'&&!v.sv}
  if('span' in v){
   if(!v.feed||v.span!=='30'&&!isoDay(v.span))throw Error()
@@ -4020,7 +4069,7 @@ function decodeMeta(token){
 const signature=async(token,text)=>(await digest('SWDB1.'+token+'\n'+normalizedFile(text))).slice(0,32)
 async function attachSettings(raw,scope,f,d){
  const v={s:scope,d,src:f.source||'ncbi'}
- if(useSV(f))v.sv=f.svMode||'dna'
+ if(useSV(f))v.sv='rna'
  if(f.unique&&f.source==='all')v.dedup=1
  if(f.tab!=='전체')v.tab=f.tab
  if(f.feed)v.feed=f.feed
@@ -4075,7 +4124,7 @@ function confirmLarge(n,bytes,remote=false,parts=[]){
 }
 function settingsToken(scope,f,d,part){
  const v={s:scope,d,src:f.source||'ncbi'}
- if(useSV(f))v.sv=f.svMode||'dna'
+ if(useSV(f))v.sv='rna'
  if(f.unique&&f.source==='all')v.dedup=1
  if(part)v.p=part
  if(f.tab!=='전체')v.tab=f.tab
@@ -4227,10 +4276,8 @@ async function assemble(rows,token,notice,job){
   pack=await obtain(batch)
   for(const r of batch){
    const cur=!job?.rawOriginal?activeCuration(r):null
-   const useCur=cur&&cur.kind==='sequence'
-   const [original,seq]=cur?await CurationExport.apply(cur,pack[r[0]]):pack[r[0]]
-   const expectedLen=useCur?cur.bp:r[2]
-   if(remoteId(original)!==r[0]||(r.bold||useCur?seq.replaceAll('-',''):seq).length!==expectedLen||r.linked&&r.proof!==seq)throw Error()
+   const [original,seq]=cur?await CurationExport.apply(cur,r,pack[r[0]]):pack[r[0]]
+   if(remoteId(original)!==r[0]||(r.bold?seq.replaceAll('-',''):seq).length!==r[2]||r.linked&&r.proof!==seq)throw Error()
    const header=original+(r.linked?linkedCredit(r.linked):'')+(r.sv?' | SILVA':r.bold?' | BOLD':' | NCBI')
    if(!index)firstHeader=header
    // One extra LF between records, including across cached and remote chunks.
@@ -4393,7 +4440,6 @@ el('closeParts').onclick=()=>{if(!busy){transfer=null;el('partsPanel').hidden=tr
 async function download(rows,name,scope='selected',filters=filtersNow()){
  if(!rows.length||busy)return
  rows=rows.filter(downloadable);if(!rows.length)return
- if(filters.svMode==='rna')rows=rows.map(r=>r.sv?svFormatRow(r,'rna'):r)
  const notice=el('compare').hidden?el('historyMsg'):el('recentPanel').hidden?el('fileMsg'):el('recentMsg')
  const snapshot=db.success,initialCount=rows.length
  let plan
@@ -4442,7 +4488,7 @@ function downloadOriginal(r){
   busy=true
   assemble([r],'',el('historyMsg'),{rawOriginal:true}).then(({blob})=>{
    receiveFile(blob,dated(r[0].replace(/[^a-zA-Z0-9._-]/g,'_')+'_NCBI_original.txt'))
-   el('historyMsg').textContent=tr('수정 전 NCBI 원본 TXT를 내려받았습니다.','Original NCBI TXT downloaded.')
+   el('historyMsg').textContent=tr('NCBI 원본 TXT를 내려받았습니다.','Original NCBI TXT downloaded.')
   }).catch(()=>{el('historyMsg').textContent=tr('원본을 내려받지 못했습니다.','Unable to download the original record.')}).finally(()=>{busy=false})
 }
 const pilot='출처별 원본 등록 기록'
@@ -4650,7 +4696,6 @@ el('diff').onclick=async()=>{
  if(['all','bold'].includes(f.source)&&boldMissing()){el('hint').textContent=boldNotice();return}
  if(useSV(f)&&svMissing()){el('hint').textContent=svNotice();return}
  if(f.legacyPair)latest=latest.filter(r=>!r.sv)
- if(f.svMode==='rna')latest=latest.map(r=>r.sv?svFormatRow(r,'rna'):r)
  if(f.unique){
   try{latest=await collapseVerified(latest,el('hint'))}
   catch{el('hint').textContent='중복 확인에 실패하여 비교를 중단했습니다.';return}
@@ -4663,16 +4708,18 @@ el('diff').onclick=async()=>{
   if(!r){missing.push(a);continue}
   taken.add(r)
   if(r.bold||r.sv){
-   if(r[7]!==(a.seqHash||(await digest(a.sequence)).slice(0,32))){changed.push(r);notes.set(r,'염기서열 변경')}
+   // Old TXT files may use DNA notation. Compare their stored digest without rewriting RNA.
+   const expected=r.sv&&f.svMode==='dna'?r.sv.dnaHash.slice(0,32):r[7]
+   if(expected!==(a.seqHash||(await digest(a.sequence)).slice(0,32))){changed.push(r);notes.set(r,'염기서열 변경')}
    else same.push(r)
    continue
   }
   if(a.kind||a.location||a.protein){uncertain.push(r);notes.set(r,'기존 구간과 현재 원본의 단위가 다릅니다.');continue}
   if(a.acc.includes('.')&&a.acc!==r[0]){changed.push(r);notes.set(r,'버전 변경 · '+a.acc+' → '+r[0]);continue}
   if(!r[7]){uncertain.push(r);notes.set(r,'등록번호 일치 · 사이트 보관본이 없어 염기는 미대조입니다.');continue}
-  const cur=activeCuration(r),expectedHash=(cur&&cur.kind==='sequence')?cur.seqHash:r[7]
+  const cur=activeCuration(r),expectedHash=r[7]
   if((a.seqHash||(await digest(a.sequence)).slice(0,32))!==expectedHash){changed.push(r);notes.set(r,'염기서열 변경');continue}
-  const expectedHead=cur?(await digest(CurationExport.header(cur))).slice(0,16):r[10]
+  const expectedHead=cur?(await digest(CurationExport.header(cur,r))).slice(0,16):r[10]
   if((a.note||a.headHash)&&expectedHead&&(a.headHash||(await digest(a.note)).slice(0,16))!==expectedHead){changed.push(r);notes.set(r,'동일 버전 · 정의 줄 변경');continue}
   same.push(r)
  }
@@ -4715,7 +4762,7 @@ el('diff').onclick=async()=>{
  }
 }
 const modes=[...document.querySelectorAll('.modes [role=tab]')]
-function activate(i){
+function activate(i,historyNote=''){
  modes.forEach((t,j)=>{
   el(t.getAttribute('aria-controls')).hidden=i!==j
   t.setAttribute('aria-selected',String(i===j))
@@ -4725,7 +4772,7 @@ function activate(i){
  if(i===0)resizeSearch()
  else if(modes[i]===el('taxaMode'))showDirectory()
  else if(modes[i]===el('checkMode'))showChecks()
- else if(modes[i]===el('editMode'))listEdits()
+ else if(modes[i]===el('editMode'))listEdits(historyNote)
  else if(!feedFilter||lastSeenDay!==koreaDay())showReleases()
 }
 modes.forEach((t,i)=>{
@@ -4820,8 +4867,8 @@ function moreReleases(){
   const label=document.createElement('label'),c=document.createElement('input'),wrap=document.createElement('div'),note=document.createElement('small')
   c.type='checkbox';c.setAttribute('aria-label',r[0]+' 선택')
   c.onchange=()=>{if(c.checked)feedPicked.add(r);else feedPicked.delete(r);feedButtons()}
-  const gs=geneSets[r[4]]
-  note.textContent=gs.slice(0,6).join(', ')+(gs.length>6?' 외 '+fmt(gs.length-6)+'개':'')+' · '+fmt(activeCuration(r)?.bp||r[2])+' bp' +events.map(({k,detail})=>k==='version'?tr(' · 이전 버전 ',' · Previous version ')+detail:k==='late'?' · 공개일 '+detail:'').join('')
+  const gs=geneSets[curations.geneId(r)]
+  note.textContent=gs.slice(0,6).join(', ')+(gs.length>6?' 외 '+fmt(gs.length-6)+'개':'')+' · '+fmt(r[2])+' bp' +events.map(({k,detail})=>k==='version'?tr(' · 이전 버전 ',' · Previous version ')+detail:k==='late'?' · 공개일 '+detail:'').join('')
   wrap.innerHTML=CurationView.badge(curations.decision(r))+sciName(recordName(r));addKoreanName(wrap,details(r).query);wrap.append(note);label.append(c,wrap);li.append(time,label,link);el('feedList').append(li)
  }
  feedCursor+=50;el('moreFeed').hidden=feedCursor>=feedView.length
@@ -4910,7 +4957,12 @@ function startLibrary(){
  const timeline=feedData()
  if(timeline)for(const k of ['new','version','late'])for(const event of timeline[k])if(!curations.excludedRow(event.r))speciesBook.get(details(event.r).query).events.push({...event,k})
  for(const t of speciesBook.values()){
-  t.primary=t.entries.find(d=>db.names[d.parent]===d)||t.entries[0]
+  // A correction can move one accession without reclassifying the rest of a species.
+  const represented=t.entries.filter(d=>pools.has(d))
+  const entries=represented.length&&t.entries.some(d=>d.group!==t.group)?represented:t.entries
+  t.groups=[...new Set(entries.map(d=>d.group))]
+  t.primary=entries.find(d=>db.names[d.parent]===d)||entries[0]
+  t.group=t.primary?.group
   t.aliases=[...new Set(t.entries.flatMap(d=>d.aliases))].filter(n=>n!==t.name)
   t.lookup=normalize([t.name,...t.entries.flatMap(d=>[d.base,d.former,d.name]),...t.aliases].join(' '))
   t.events.sort((a,b)=>b.d.localeCompare(a.d)||a.r[0].localeCompare(b.r[0]))
@@ -4970,10 +5022,11 @@ function chooseDirectory(on){
 el('browseAll').onclick=()=>chooseDirectory(false)
 el('onlyStars').onclick=()=>chooseDirectory(true)
 el('taxaQuery').oninput=el('taxaGroup').onchange=()=>showDirectory()
+const speciesGroups=t=>t.groups.map(group=>groupTag(group,t.name)).join(' · ')
 function showDirectory(reset=true){
  if(reset)taxaLimit=30
  const g=el('taxaGroup').value,q=normalize(el('taxaQuery').value),all=[...speciesBook.values()]
- taxaRows=all.filter(t=>(!favoritesOnly||follows.has(t.name))&&(!g||g===(t.group||'연결 없음·미확인·검토'))&&nameSearch(t.name,q,t.lookup,t.group))
+ taxaRows=all.filter(t=>(!favoritesOnly||follows.has(t.name))&&(!g||(t.groups.length?t.groups.includes(g):g==='연결 없음·미확인·검토'))&&nameSearch(t.name,q,t.lookup,t.group))
  for(const t of taxaRows)t.unread=unread(t).length
  taxaRows.sort((a,b)=>b.unread-a.unread||a.name.localeCompare(b.name,'en'))
  el('starHint').textContent=favoritesOnly?tr('학명을 누르면 변경 이력을 볼 수 있습니다.','Select a name to see recent changes.'):tr('별표를 눌러 관심 종에 추가하세요.','Select a star to follow a species.')
@@ -4988,7 +5041,7 @@ function showDirectory(reset=true){
 function drawDirectory(){
  el('directory').innerHTML=taxaRows.slice(0,taxaLimit).map(t=>{
   const saved=follows.has(t.name)
-  const hint=(t.status?'NCBI · '+esc(statusLabel(t.status)):groupTag(t.group,t.name)+' · NCBI '+fmt(t.size)+recordUnit())+(svCounts.has(t.name)?' · SILVA '+fmt(svCounts.get(t.name))+recordUnit():'')
+  const hint=(t.status?'NCBI · '+esc(statusLabel(t.status)):speciesGroups(t)+' · NCBI '+fmt(t.size)+recordUnit())+(svCounts.has(t.name)?' · SILVA '+fmt(svCounts.get(t.name))+recordUnit():'')
   const alias=normalize(el('taxaQuery').value)
   const match=alias&&!normalize(t.name).includes(alias)&&t.aliases.find(a=>normalize(a).includes(alias))
   return '<div class="item"><button class="star" data-star="'+esc(t.name)+'" aria-label="'+esc(t.name)+tr(' 관심 종',' watchlist')+'" aria-pressed="'+saved+'">'+starIcon+'</button><button class="itemMain" data-species="'+esc(t.name)+'"><i>'+esc(t.name)+'</i>'+nameTag(t.name)+' <span class="meta">'+hint+(match?tr(' · 이명 ',' · Synonym ')+esc(match):'')+'</span></button>'+(t.unread?'<span class="newTag">'+tr('신규 ','New ')+fmt(t.unread)+recordUnit()+'</span>':'')+'<span aria-hidden="true">›</span></div>'
@@ -5067,7 +5120,7 @@ function openSpecies(t){
  el('speciesTitle').textContent=t.name
  addKoreanName(el('speciesTitle'),t.name)
  el('koDetail').hidden=!koreanFor(t.name)
- el('speciesGroup').innerHTML=t.status?'NCBI · '+esc(statusLabel(t.status)):groupTag(t.group,t.name)+' · NCBI '+fmt(t.size)+recordUnit()
+ el('speciesGroup').innerHTML=t.status?'NCBI · '+esc(statusLabel(t.status)):speciesGroups(t)+' · NCBI '+fmt(t.size)+recordUnit()
  const d=t.primary
  el('speciesActions').innerHTML=d?'<button class="strong" id="findSpecies">NCBI '+fmt(t.size)+tr('건 보기',' records')+'</button>':''
  el('speciesGenes').hidden=el('speciesChanges').hidden=!d
@@ -5112,7 +5165,7 @@ document.addEventListener('click',e=>{
  }
  else if(ds.pick)goSearch(currentSpecies,ds.pick)
  else if(ds.jump)goSearch(null,'',ds.jump)
- else if(ds.revise){if(b.classList.contains('localRev'))beginRevision(ds.revise);else openHistory(ds.revise)}
+ else if(ds.revise){if(b.classList.contains('localRev'))curationForm.open(ds.revise);else openHistory(ds.revise)}
 })
 // Only pull public run metadata on demand. Failures never turn into a clean bill of health.
 let reviews=null,choice=-1,reviewLimit=25,jobsAt=0,loadingIndex=true
@@ -5209,7 +5262,7 @@ function checkIndex(){
   {name:'환경 관련 표현',rows:context,desc:'표제의 environmental은 환경 변화를 뜻합니다. 서열 품질 경고와 구분합니다.'},
   {name:'주석 확인 대기',rows:unknown,desc:'아직 주석을 확인하지 못한 서열입니다. 유전자명 주석이 없는 경우와 구분합니다.'})
  const pending=curations.decisions.size?sequenceRecords.filter(r=>curations.decision(r)?.status==='needs_recheck'):[]
- if(pending.length)reviews.push({name:'연구실 재검토 필요',rows:pending,desc:'원본 변경 또는 대조 미완료로 적용을 보류한 기록입니다.'})
+ if(pending.length)reviews.push({name:'연구실 재검토 필요',rows:pending,desc:'서열 또는 버전이 바뀌어 적용을 보류한 기록입니다.'})
  if(curations.excluded.length)reviews.push({name:'연구실 제외',rows:curations.excluded,desc:'등록번호를 누르면 제외 사유와 원본 TXT를 확인할 수 있습니다.'})
  if(feedIndex){
   const notDated=new Set(window.releaseFeed.unresolved?.map(r=>r[0])||[])
@@ -5267,270 +5320,237 @@ el('closeReview').onclick=()=>{
 }
 // Private copies never enter the public index, download queue or comparison history.
 // Keep large payloads separate so listing the journal only loads metadata.
-let journalPromise,editList=[],listTicket=0
-function localJournal(){
- if(!journalPromise)journalPromise=new Promise((ok,no)=>{
-  const req=indexedDB.open('seaweed-dna.copies.1',1)
-  req.onupgradeneeded=()=>{req.result.createObjectStore('entries');req.result.createObjectStore('files')}
-  req.onerror=()=>no(req.error)
-  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();journalPromise=null};ok(db)}
- }).catch(e=>{journalPromise=null;throw e})
- return journalPromise
+// Keep the previous browser archive intact and separate. No legacy edit is a submission.
+class DraftStore{
+ async open(){
+  if(!this.pending)this.pending=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('seaweed-dna.name-drafts.1',1)
+   request.onupgradeneeded=()=>{
+    request.result.createObjectStore('drafts')
+    request.result.createObjectStore('originals')
+   }
+   request.onerror=()=>reject(request.error)
+   request.onsuccess=()=>{
+    const db=request.result
+    db.onversionchange=()=>{db.close();this.pending=null}
+    resolve(db)
+   }
+  }).catch(e=>{this.pending=null;throw e})
+  return this.pending
+ }
+ async add({meta,curation,files}){
+  const db=await this.open()
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(['drafts','originals'],'readwrite')
+   tx.oncomplete=()=>resolve()
+   tx.onabort=()=>reject(tx.error)
+   tx.objectStore('drafts').add({...meta,curation},meta.id)
+   tx.objectStore('originals').add(files.original,meta.id)
+  })
+ }
+ async read(id){
+  const db=await this.open(),store=id?'originals':'drafts'
+  return new Promise((resolve,reject)=>{
+   const table=db.transaction(store).objectStore(store)
+   const request=id?table.get(id):table.getAll()
+   request.onsuccess=()=>resolve(request.result)
+   request.onerror=()=>reject(request.error)
+  })
+ }
 }
-async function journalOp(store,key,value){
- const db=await localJournal()
- return new Promise((ok,no)=>{
-  const tx=db.transaction(value?['entries','files']:[store],value?'readwrite':'readonly')
-  let req
-  tx.oncomplete=()=>ok(req?.result)
-  tx.onabort=()=>no(tx.error)
-  if(value){
-   tx.objectStore('entries').add(value.meta,key)
-   tx.objectStore('files').add(value.files,key)
-  }else req=key?tx.objectStore(store).get(key):tx.objectStore(store).getAll()
- })
+class DraftPacket{
+ static async create({acc,name,reason,at,snapshot},curation,original){
+  if(!CurationPolicy.valid(curation)||curation.visibility!=='public'||!reason.trim()||reason.length>1200||
+     !name||name.length>160||remoteId(original.split('\n',1)[0])!==acc)throw Error()
+  const hash=await digest(original)
+  // Keep the SWDB-LAB-1 hash envelope while deriving both files from one source.
+  const id=await digest(JSON.stringify([acc,name,reason,at,snapshot,hash,hash]))
+  const meta={acc,name,reason,at,snapshot,originalHash:hash,copyHash:hash,id}
+  return {format:'SWDB-LAB-1',meta,curation,files:{original,copy:original}}
+ }
+ static async fromSource(r,curation,reason){
+  const acc=r[0],source=r[6]?await unpack('s'+r[5]):await fromNCBI([r])
+  const [header,seq]=source[acc]
+  if(remoteId(header)!==acc||seq.length!==r[2]||!/^[ACGTURYSWKMBDHVN*-]+$/i.test(seq))throw Error()
+  if(r[6]&&((await digest(seq)).slice(0,32)!==r[7]||(await digest(header)).slice(0,16)!==r[10]))throw Error()
+  const meta={acc,name:db.names[r[1]].query,reason,at:new Date().toISOString(),snapshot:db.success}
+  return this.create(meta,curation,fas({header,seq}))
+ }
+ static async backup(draft,original){
+  const packet=await this.create(draft,draft.curation,original)
+  for(const key of ['id','originalHash','copyHash'])if(draft[key]!==packet.meta[key])throw Error()
+  return packet
+ }
 }
-function openHistory(acc){
+const drafts=new DraftStore()
+let editList=[],listTicket=0
+function openHistory(acc,note=''){
  el('editQuery').value=acc
- activate(modes.indexOf(el('editMode')))
+ activate(modes.indexOf(el('editMode')),note)
  el('localHistory').scrollIntoView({block:'start'})
-}
-function strError(s){throw new Error(s)}
-const archiveLimit=64*1024*1024
-function fileRecord(text,acc){
- if(typeof text!=='string'||text.length>archiveLimit)strError('파일이 너무 큽니다. 한 파일당 64 MB까지 지원합니다.')
- const raw=normalizedFile(text),end=raw.indexOf('\n')
- if(end<2||!raw.startsWith('>')||raw.indexOf('\n>')>=0)strError('FASTA 한 건이 담긴 TXT를 선택하세요.')
- const line=raw.slice(0,end),id=remoteId(line)
- if(id!==acc)strError('파일의 등록번호 또는 버전이 원본과 다릅니다.')
- const sequence=raw.slice(end+1).replace(/\s/g,'').toUpperCase()
- if(!sequence||!/^[ACGTURYSWKMBDHVN*-]+$/.test(sequence))strError('서열이 비어 있거나 허용되지 않는 문자가 있습니다.')
- // A copied SWDB1 token belongs to the unedited search result only.
- const header=stripOrigin(line.replace(/ SWDB\d+\.\S+/g,'').replace(/ \[LAB_(?:EDIT|CURATED [^\]]*)\]/g,''))
- return {header,sequence}
-}
-function validatePair(files,acc){
- const source=fileRecord(files.original,acc),edit=fileRecord(files.copy,acc)
- const originalSize=source.sequence.length,copySize=edit.sequence.length
- if(source.sequence===edit.sequence&&source.header===edit.header)strError('원본과 내용이 같습니다. 줄바꿈이나 대소문자만 다른 경우 저장하지 않습니다.')
- return {originalSize,copySize,headerOnly:source.sequence===edit.sequence}
-}
-async function packageEdit(meta,files){
- const originalHash=await digest(files.original),copyHash=await digest(files.copy)
- const id=await digest(JSON.stringify([meta.acc,meta.name,meta.reason,meta.at,meta.snapshot,originalHash,copyHash]))
- return {meta:{...meta,...validatePair(files,meta.acc),originalHash,copyHash,id},files}
-}
-async function verifyCopy(meta,files){
- if(!meta||!files||![meta.acc,meta.name,meta.reason,meta.at,meta.snapshot].every(s=>typeof s==='string'&&s.trim())||
-    !/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(meta.acc)||meta.name.length>160||meta.reason.length>1200||
-    !Number.isFinite(Date.parse(meta.at))||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(meta.snapshot))throw Error()
- const {acc,name,reason,at,snapshot}=meta
- if(new Date(at).toISOString()!==at||at.length!==24)throw Error()
- const packet=await packageEdit({acc,name,reason,at,snapshot},{original:files.original,copy:files.copy})
- if(meta.id!==packet.meta.id||meta.originalHash!==packet.meta.originalHash||meta.copyHash!==packet.meta.copyHash)throw Error()
- return packet
 }
 async function listEdits(note=''){
  const ticket=++listTicket
+ drawEdits()
  try{
-  const entries=await journalOp('entries')
+  const entries=await drafts.read()
   if(ticket!==listTicket)return
   editList=entries.sort((a,b)=>b.at.localeCompare(a.at))
-  el('historyNote').textContent=note;drawEdits()
+  el('historyNote').textContent=note
+  drawEdits()
   markEdits(editList)
- }catch{el('historyNote').textContent='브라우저 저장소를 열 수 없습니다. 이 기기의 사이트 데이터 권한을 확인하세요.'}
+ }catch{el('historyNote').textContent=tr('브라우저 저장소 권한을 확인하세요.','Check browser storage permissions.')}
+}
+class HistoryView{
+ static row(m,q,state,local=false){
+  const c=local?m.curation:m
+  const terms=[m.acc,m.name,c.species,c.gene,c.group].join(' ')
+  if(!nameSearch(m.name,q,terms)&&!(c.species&&nameSearch(c.species,q,terms)))return ''
+  const value=c.kind==='exclude'?tr('제외 표시','Exclusion'):
+   [c.species,c.group&&groupLabel(c.group),c.gene].filter(Boolean).join(' · ')
+  const approval=!local&&c.approved_by?'<div class="muted">'+tr('승인 · ','Approved by · ')+esc(c.approved_by)+(c.approved_at?' · '+esc(c.approved_at):'')+'</div>':''
+  const action=local?'<button data-file="backup">'+tr('제출용 JSON 백업','Back up submission JSON')+'</button>':''
+  return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · '+sciName(m.name)+nameTag(m.name)+'</b><span class="newTag">'+esc(state)+'</span></div>'+
+   '<div class="muted">'+esc(localStamp(m.at))+' · '+esc(value)+'</div><p>'+esc(m.reason)+'</p>'+approval+action+
+   '<details><summary>'+tr('원본 시점과 검증값','Source snapshot and checksum')+'</summary><div class="muted">'+esc(m.snapshot)+' KST<br>SHA-256 · '+esc(m.originalHash)+'</div></details></div>'
+ }
+ static publicRows(q){
+  if(curationIndex.status!=='ready')return emptyBox(curationIndex.status==='error'?tr('공개 이력을 불러오지 못했습니다.','Public history unavailable.'):tr('공개 이력 확인 중…','Loading public history…'))
+  const rows=[]
+  for(const c of curationIndex.entries.values()){
+   const current=curations.decisions.get(c.acc)||c
+   rows.push(this.row(c,q,CurationView.label(current)))
+   for(const h of [...c.history].reverse())rows.push(this.row(h,q,tr('이전 승인','Previous approval')))
+  }
+  return rows.join('')||emptyBox(tr('표시할 공개 이력이 없습니다.','No matching public approvals.'))
+ }
 }
 function drawEdits(){
- const q=normalize(el('editQuery').value),set=editList.filter(m=>nameSearch(m.name,q,m.acc+' '+m.name))
- el('historyList').innerHTML=set.map(m=>{
-  const changed=m.headerOnly?'헤더 수정':(m.originalSize===m.copySize?'서열 수정 · '+fmt(m.copySize)+' bp':fmt(m.originalSize)+' bp → '+fmt(m.copySize)+' bp')
-  return '<div class="editRow" data-edit="'+esc(m.id)+'"><div class="spread"><b>'+esc(m.acc)+' · <i>'+esc(m.name)+'</i>'+nameTag(m.name)+'</b><span class="newTag">'+tr('연구실 수정본','Lab revision')+'</span></div>'+
-   '<div class="muted">'+esc(localStamp(m.at))+' · '+changed+(m.restored?' · 백업에서 복원':'')+'</div><p>'+esc(m.reason)+'</p>'+
-   '<button data-file="original">'+tr('원본 TXT','Original TXT')+'</button><button data-file="copy">'+tr('수정본 TXT','Revised TXT')+'</button><button data-file="backup">'+tr('이 이력 백업','Back up revision')+'</button>'+
-   '<details><summary>'+tr('원본 시점과 파일 검증값','Snapshot and file checksums')+'</summary><div class="muted">공개 DB 반영 '+esc(m.snapshot)+' KST<br>저장된 원본 SHA-256<br>'+esc(m.originalHash)+'<br>보관한 수정 파일 SHA-256<br>'+esc(m.copyHash)+'</div></details></div>'
- }).join('')||emptyBox(q?tr('해당 이력이 없습니다. 수정본 추가로 새 이력을 남길 수 있습니다.','No matching revisions. Use Add revision to create one.'):tr('아직 저장한 수정본이 없습니다.','No revisions saved yet.'))
+ const q=normalize(el('editQuery').value)
+ el('historyList').innerHTML=editList.map(m=>HistoryView.row(m,q,tr('로컬 초안','Local draft'),true)).join('')||
+  emptyBox(q?tr('검색 결과가 없습니다.','No matching drafts.'):tr('저장한 초안이 없습니다.','No saved drafts.'))
+ el('publicHistory').innerHTML=HistoryView.publicRows(q)
 }
 el('editQuery').oninput=drawEdits
-// Match the current in-memory index only. No identifiers or file contents are sent by these checks.
-const revField=el('revAcc'),fileField=el('editedFile')
-let checkTimer,matchedRow=null,editLocked=false,fileScan=0,headerID='',fileIssue='',readingFile=false,autoID=''
-function feedback(node,text,tone=''){
- if(node.textContent!==text)node.textContent=text
- node.dataset.tone=tone
-}
-function fileFeedback(){
- const file=fileField.files[0],field=el('fileResult')
- let issue=fileIssue
- if(headerID&&matchedRow&&headerID!==matchedRow[0])issue='파일의 번호는 '+headerID+'입니다. 확인한 '+matchedRow[0]+'과 일치하지 않습니다.'
- fileField.setAttribute('aria-invalid',String(!!issue))
- if(issue)feedback(field,issue,'bad')
- else if(readingFile)feedback(field,'파일 첫 줄을 읽고 있습니다.')
- else if(headerID&&matchedRow)feedback(field,'파일의 등록번호와 버전이 일치합니다.','ok')
- else if(headerID)feedback(field,'파일의 등록번호와 버전은 '+headerID+'입니다.')
- else feedback(field,'파일을 먼저 선택하면 등록번호를 자동으로 입력합니다.')
- el('saveEdit').disabled=editLocked||!matchedRow||readingFile||!!issue||!file||!headerID||!el('why').value.trim()
-}
-function markNumber(text,tone='',row=null){
- matchedRow=row
- revField.setAttribute('aria-invalid',String(tone==='bad'))
- revField.classList.toggle('validAcc',tone==='ok')
- feedback(el('idResult'),text,tone)
- fileFeedback()
-}
-function checkNumber(explicit=false){
- clearTimeout(checkTimer)
- const raw=revField.value.trim()
- if(!raw)return markNumber(explicit?'등록번호와 버전을 입력하세요.':'마침표 뒤의 버전 번호까지 입력하세요.',explicit?'bad':'')
- if(!ready)return markNumber(loadingIndex?'서열 목록을 불러오고 있습니다.':'서열 목록을 불러오지 못했습니다. 새로고침 후 다시 확인하세요.')
- const pdb=/^[0-9][A-Za-z0-9]{3}_[a-zA-Z0-9]+$/.test(raw)
- const acc=pdb?raw.slice(0,4).toUpperCase()+raw.slice(4):raw.toUpperCase()
- if(projectIndex.has(acc))return markNumber('프로젝트 대표 번호입니다. 염기서열이 있는 개별 등록번호를 입력하세요.','bad')
- const match=/^([A-Z][A-Z0-9_]*\d)(?:\.([1-9][0-9]*))?$/.exec(acc)
- if(!match&&!pdb)return markNumber('등록번호와 버전 형식을 확인하세요. 예) PX555716.1','bad')
- const exact=accIndex.get(acc.toLowerCase())
- if(exact){
-  if(exact[2]>archiveLimit)return markNumber('DB에 있지만 64 MB를 초과해 이 브라우저에 저장할 수 없습니다.','bad')
-  const d=details(exact)
-  return markNumber('DB 확인 완료 · '+acc+' · '+speciesLabel(d.query)+' · '+fmt(exact[2])+' bp','ok',exact)
- }
- const other=match?accStemIndex.get(match[1].toLowerCase())?.[0]||'':''
- if(other){
-  const text=match[2]?'이 버전은 현재 DB에 없습니다.':'버전 번호가 빠졌습니다.'
-  return markNumber(text+' 등록된 번호는 '+other+'입니다. 파일의 버전과 대조하세요.','bad')
- }
- if(match&&!match[2])return markNumber('현재 DB에서 이 번호를 찾지 못했습니다. 버전까지 확인하세요. 예) PX555716.1','bad')
- markNumber('현재 서열 DB에 없는 등록번호입니다. 번호와 버전을 다시 확인하세요.','bad')
-}
-function checkNow(){
- if(editLocked)return
- checkNumber(true)
- if(matchedRow)revField.value=matchedRow[0]
-}
-revField.oninput=()=>{
- autoID='';clearTimeout(checkTimer);el('editStatus').textContent=''
- if(!revField.value.trim()){checkNumber();return}
- markNumber('입력을 마치면 자동으로 확인합니다.')
- checkTimer=setTimeout(()=>checkNumber(),420)
-}
-revField.onblur=()=>{if(!editLocked&&revField.value.trim())checkNow()}
-revField.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();checkNow()}}
-el('checkAcc').onclick=checkNow
-el('why').oninput=()=>{el('editStatus').textContent='';fileFeedback()}
-fileField.onchange=async()=>{
- const ticket=++fileScan,file=fileField.files[0]
- el('editStatus').textContent=''
- if(autoID&&revField.value===autoID)revField.value=''
- autoID=headerID=fileIssue='';readingFile=!!file
- checkNumber()
- if(!file)return
- try{
-  if(!/\.txt$/i.test(file.name)||file.size>archiveLimit||!file.size){fileIssue='내용이 있는 64 MB 이하의 TXT 파일을 선택하세요.';return}
-  const text=await file.slice(0,65536).text()
-  if(ticket!==fileScan)return
-  const first=text.replace(/^\uFEFF/,'').split(/[\r\n]/,1)[0]
-  if(!first.startsWith('>')||!/^[a-zA-Z0-9_.|]+$/.test(first.slice(1).split(/\s/)[0])){fileIssue='첫 줄에서 FASTA 등록번호를 읽을 수 없습니다. >와 등록번호를 확인하세요.';return}
-  if(/[\r\n]>/.test(text)){fileIssue='여러 서열이 들어 있습니다. 한 건만 담은 TXT를 선택하세요.';return}
-  const id=remoteId(first)
-  if(!id||id.length>60){fileIssue='파일에 올바른 등록번호와 버전이 있는지 확인하세요.';return}
-  headerID=id
-  if(!revField.value.trim()){autoID=id;revField.value=id}
- }catch{if(ticket===fileScan)fileIssue='선택한 파일을 읽을 수 없습니다.'}
- finally{if(ticket===fileScan){readingFile=false;checkNumber()}}
-}
-function resetRevision(){
- clearTimeout(checkTimer);fileScan++;editLocked=false
- el('newCopy').reset();matchedRow=null;autoID=headerID=fileIssue='';readingFile=false
- el('editStatus').textContent=''
-}
-function beginRevision(acc=''){
- resetRevision();revField.value=acc
- checkNumber();el('revisionSheet').showModal();el('revisionSheet').scrollTop=0
- if(matchedRow)fileField.focus({preventScroll:true})
- else revField.focus({preventScroll:true})
-}
-el('newRev').onclick=()=>{
- const q=el('editQuery').value.trim()
- beginRevision(/^(?:[A-Za-z0-9_]+\.\d+|[0-9A-Z]{4}_[a-zA-Z0-9]+)$/.test(q)?q:'')
-}
-el('exitEdit').onclick=()=>{if(!editLocked)el('revisionSheet').close()}
-el('revisionSheet').onclose=resetRevision
-el('revisionSheet').oncancel=e=>{if(editLocked)e.preventDefault()}
-el('newCopy').onsubmit=async e=>{
- e.preventDefault()
- if(editLocked)return
- checkNow()
- if(!matchedRow||el('saveEdit').disabled)return
- const r=matchedRow,acc=r[0],file=fileField.files[0],reason=el('why').value.trim()
- const out=el('editStatus')
- if(!ready){out.textContent='서열 색인이 준비된 뒤 시도하세요.';return}
- if(!file||!/\.txt$/i.test(file.name)||file.size>archiveLimit){out.textContent='64 MB 이하의 TXT 파일을 선택하세요.';return}
- if(!reason){out.textContent='수정 사유를 입력하세요.';return}
- const lock=on=>{
-  editLocked=on
-  for(const id of ['revAcc','editedFile','why','saveEdit','exitEdit','checkAcc'])el(id).disabled=on
-  el('saveEdit').textContent=on?'원본 대조 중…':'이 브라우저에 저장'
-  if(!on&&el('revisionSheet').open)fileFeedback()
- }
- lock(true)
- let message='수정한 TXT를 읽을 수 없습니다.'
- try{
-  const copy=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())
-  fileRecord(copy,acc)
-  out.textContent='등록번호와 원본을 확인하고 있습니다.'
-  message='원본 대조를 마치지 못해 저장하지 않았습니다.'
-  const source=r[6]?await unpack('s'+r[5]):await fromNCBI([r])
-  const [header,seq]=source[acc]
-  if(remoteId(header)!==acc||seq.length!==r[2])throw Error()
-  if(r[6]&&((await digest(seq)).slice(0,32)!==r[7]||(await digest(header)).slice(0,16)!==r[10]))throw Error()
-  const original=fas({header,seq})
-  const packet=await packageEdit({acc,name:db.names[r[1]].query,reason,at:new Date().toISOString(),snapshot:db.success},{original,copy})
-  message='저장 공간이나 브라우저 권한을 확인하세요. 이력을 추가하지 못했습니다.'
-  await journalOp('entries',packet.meta.id,packet)
-  el('revisionSheet').close();el('editQuery').value=acc
-  if(el('localHistory').hidden)activate(modes.indexOf(el('editMode')))
-  await listEdits('원본과 수정본을 별도로 저장했습니다. 이력 백업에는 두 파일과 수정 사유가 포함됩니다.')
- }catch(e){out.textContent=e.name==='Error'&&/[가-힣]/.test(e.message)?e.message:message}
- finally{lock(false)}
-}
 el('historyList').onclick=async e=>{
- const b=e.target.closest('button[data-file]');if(!b)return
+ const b=e.target.closest('button[data-file=backup]')
+ if(!b)return
  const id=b.closest('[data-edit]').dataset.edit,m=editList.find(m=>m.id===id)
  try{
-  const checked=await verifyCopy(m,await journalOp('files',id))
-  const kind=b.dataset.file,base=m.acc+'_'+m.at.slice(0,19).replace(/[:T]/g,'-')+'Z'
-  if(kind==='backup'){
-   receiveFile(new Blob([JSON.stringify({format:'SWDB-LAB-1',...checked})],{type:'application/json'}),base+'_lab.json')
-   el('historyNote').textContent='백업에 원본·수정본·사유가 들어 있습니다. 비공개로 보관하세요.'
-  }else{
-   const rec=fileRecord(checked.files.copy,m.acc)
-   const text=kind==='original'?checked.files.original.replace('\n',' | NCBI\n'):fas({header:rec.header+' [LAB_EDIT]',seq:rec.sequence})
-   receiveFile(new Blob([text],{type:'text/plain'}),base+(kind==='original'?'_NCBI.txt':'_LAB_EDIT.txt'))
-   el('historyNote').textContent=kind==='original'?'저장 당시의 NCBI 원본입니다.':'수정본에는 [LAB_EDIT]를 표시하고 검색 조건 표지는 제거합니다. 입력한 파일은 이력 백업에 보관됩니다.'
+  const packet=await DraftPacket.backup(m,await drafts.read(id))
+  const base=m.acc+'_'+m.at.slice(0,19).replace(/[:T]/g,'-')+'Z'
+  receiveFile(new Blob([JSON.stringify(packet)],{type:'application/json'}),base+'_lab.json')
+  el('historyNote').textContent=tr('제출용 JSON을 저장했습니다. 검토 요청은 별도로 진행하세요.','Submission JSON saved. Submit it separately for review.')
+ }catch{el('historyNote').textContent=tr('저장된 초안을 검증하지 못했습니다.','Draft verification failed.')}
+}
+// Validate against the in-memory NCBI index before fetching the immutable original.
+class CurationForm{
+ constructor(){
+  this.form=el('newCopy')
+  this.dialog=el('revisionSheet')
+  this.acc=el('revAcc')
+  this.form.onsubmit=e=>this.save(e)
+  this.acc.oninput=()=>this.check()
+  this.acc.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing){e.preventDefault();this.check(true)}
   }
- }catch{el('historyNote').textContent='저장된 파일 검증에 실패했습니다. 내려받기를 중단했습니다.'}
+  el('checkAcc').onclick=()=>this.check(true)
+  el('decisionFields').oninput=()=>this.refresh()
+  el('revKind').onchange=()=>this.refresh()
+  el('exitEdit').onclick=()=>{if(!this.locked)this.dialog.close()}
+  this.dialog.oncancel=e=>{if(this.locked)e.preventDefault()}
+  el('newRev').onclick=()=>{
+   const q=el('editQuery').value.trim()
+   this.open(accIndex.has(q.toLowerCase())?q:'')
+  }
+ }
+ open(acc=''){
+  this.form.reset()
+  this.acc.value=acc
+  this.check()
+  this.dialog.showModal()
+  this.dialog.scrollTop=0
+  const first=this.row?el('revKind'):this.acc
+  first.focus({preventScroll:true})
+ }
+ check(explicit=false){
+  if(this.locked)return
+  const raw=this.acc.value.trim(),key=raw.toLowerCase(),row=accIndex.get(key)
+  const feedback=el('idResult')
+  let text='',tone='bad'
+  this.row=null
+  if(!raw){
+   text=tr('버전 번호까지 입력하세요.','Include the version number.')
+   if(!explicit)tone=''
+  }else if(!ready)text=tr('서열 목록을 확인할 수 없습니다.','The sequence index is unavailable.')
+  else if(projectIndex.has(raw.toUpperCase()))text=tr('프로젝트 대표 번호입니다. 개별 등록번호를 입력하세요.','Project accession. Enter an individual sequence accession.')
+  else if(!row){
+   const current=accStemIndex.get(key.split('.')[0])
+   text=current?tr('등록번호와 버전이 일치하지 않습니다. 현재 번호 · ','Accession and version mismatch. Current accession · ')+current[0]:
+    tr('현재 DB에서 등록번호를 찾을 수 없습니다.','Accession not found in the current database.')
+  }else if(row[2]>64*1024*1024)text=tr('원본이 64 MB를 초과합니다.','Source exceeds 64 MB.')
+  else{
+   this.row=row
+   if(explicit)this.acc.value=row[0]
+   tone='ok'
+   text=tr('DB 확인 완료 · ','Verified · ')+[row[0],db.names[row[1]].query,geneSets[row[4]].map(geneLabel).join(', '),fmt(row[2])+' bp'].join(' · ')
+  }
+  feedback.textContent=text
+  feedback.dataset.tone=tone
+  this.acc.setAttribute('aria-invalid',String(tone==='bad'))
+  this.acc.classList.toggle('validAcc',tone==='ok')
+  this.refresh()
+ }
+ policy(){
+  const kind=el('revKind').value
+  const fields=kind==='taxonomy'?{species:el('revSpecies').value.trim(),group:el('revGroup').value,gene:el('revGene').value.trim()}:{}
+  return {kind,visibility:'public',...fields}
+ }
+ refresh(){
+  const c=this.policy(),valid=CurationPolicy.valid(c)
+  el('nameFields').hidden=c.kind==='exclude'
+  el('decisionFields').disabled=this.locked||!this.row
+  const same=this.row&&c.species===db.names[this.row[1]].query&&!c.group&&!c.gene
+  el('editStatus').textContent=same?tr('원래 학명과 같습니다.','The scientific name matches the source.'):
+   !valid&&(c.species||c.gene)?tr('이름에서 꺾쇠와 대괄호를 제거하세요.','Remove angle and square brackets from names.'):''
+  el('saveEdit').disabled=this.locked||!this.row||!valid||!!same||!el('why').value.trim()
+ }
+ lock(on){
+  this.locked=on
+  for(const field of [this.acc,el('checkAcc'),el('exitEdit')])field.disabled=on
+  el('decisionFields').disabled=on||!this.row
+  el('saveEdit').disabled=on
+ }
+ async save(event){
+  event.preventDefault()
+  if(this.locked)return
+  this.check(true)
+  if(el('saveEdit').disabled)return
+  const r=this.row,policy=this.policy(),reason=el('why').value.trim()
+  this.lock(true)
+  el('editStatus').textContent=tr('원본 대조 중…','Verifying the original…')
+  let message=tr('원본을 대조하지 못해 저장하지 않았습니다.','Source verification failed. Draft not saved.')
+  try{
+   const packet=await DraftPacket.fromSource(r,policy,reason)
+   message=tr('저장 공간과 브라우저 권한을 확인하세요.','Check storage space and browser permissions.')
+   await drafts.add(packet)
+   this.dialog.close()
+   openHistory(r[0],tr('초안을 저장했습니다. 제출용 JSON을 백업하세요.','Draft saved. Back up the submission JSON.'))
+  }catch{
+   el('editStatus').textContent=message
+  }finally{
+   this.lock(false)
+  }
+ }
 }
-el('importOpen').onclick=()=>el('importFile').click()
-el('importFile').onchange=async e=>{
- const file=e.target.files[0];e.target.value='';if(!file)return
- const out=el('historyNote')
- try{
-  if(file.size>archiveLimit*3||!file.name.toLowerCase().endsWith('.json'))throw Error()
-  const v=JSON.parse(await file.text())
-  if(v.format!=='SWDB-LAB-1')throw Error()
-  const packet=await verifyCopy(v.meta,v.files)
-  packet.meta.restored=true
-  await journalOp('entries',packet.meta.id,packet)
-  el('editQuery').value=packet.meta.acc
-  await listEdits('백업의 파일과 검증값을 대조해 복원했습니다. 현재 NCBI 원문과의 일치 여부는 별도 확인이 필요합니다.')
- }catch(err){out.textContent=err.name==='ConstraintError'?'이미 보관한 이력입니다.':'백업 형식, 검증값 또는 저장 공간을 확인하세요. 복원하지 못했습니다.'}
-}
+const curationForm=new CurationForm()
 let localAccessions=new Set()
 function flagCopies(){
  for(const b of el('rows').querySelectorAll('.localRev')){
   const cell=b.closest('article').querySelector('span')
   if(!localAccessions.has(b.dataset.revise)||cell.querySelector('.labFlag'))continue
   const flag=document.createElement('button')
-  flag.className='labFlag';flag.dataset.revise=b.dataset.revise;flag.textContent=tr('내 수정본 보기','View my revision')
+  flag.className='labFlag';flag.dataset.revise=b.dataset.revise;flag.textContent=tr('내 초안 보기','View my draft')
   cell.append(document.createElement('br'),flag)
  }
 }
@@ -5539,7 +5559,7 @@ function markEdits(entries){
  flagCopies()
 }
 async function loadMarkers(){
- try{markEdits(await journalOp('entries'))}catch{}
+ try{markEdits(await drafts.read())}catch{}
 }
 
 try{
@@ -5600,11 +5620,11 @@ const guideChapters=()=>[
   ['selected','#save',tr('선택한 서열만 받기','Download selected records'),
    tr('결과 왼쪽에 체크하면 이 버튼으로 선택한 서열만 모아 받을 수 있습니다.','Select the checkboxes on the left, then download the selected sequences.')],
   ['all','#bulk,#availability',tr('검색 결과 전체 받기','Download all matches'),
-   tr('출처가 전체이면 다운로드할 출처를 다시 선택합니다. SILVA에서는 DNA 또는 RNA 표기를 선택합니다.','When searching all sources, select which to include. A SILVA-only download offers DNA or RNA notation.')],
+   tr('출처가 전체이면 다운로드할 출처를 다시 선택합니다. 모든 출처의 원문을 보존합니다.','When searching all sources, choose which to download. All source sequences are preserved.')],
   ['origin','#originOptions',tr('받을 출처를 선택하세요','Select download sources'),
    tr('선택한 기록이나 검색 결과 안에서 전체·NCBI·BOLD·SILVA를 고릅니다. 각 서열의 첫 줄 끝에 출처가 남습니다.','Choose All, NCBI, BOLD or SILVA. Each FASTA header ends with the source name.')],
-  ['svChoice','#svFormat',tr('SILVA 표기 선택','Choose SILVA notation'),
-   tr('DNA는 U를 T로 바꾸고 RNA는 SILVA의 원래 표기를 유지합니다. 전체 출처로 함께 받으면 DNA 표기를 사용합니다.','DNA converts U to T. RNA preserves SILVA notation. Mixed downloads use DNA notation.')],
+  ['svChoice','#svFormat',tr('SILVA 원문 확인','Check SILVA RNA'),
+   tr('SILVA의 RNA 염기는 다른 출처와 함께 받아도 배포본의 U를 그대로 유지합니다.','SILVA RNA retains its original U bases, including in mixed downloads.')],
   ['origin','#pairBox',tr('원본 유지 또는 중복 제외','Handle duplicate records'),
    tr('같은 표본과 전체 염기가 확인된 NCBI·BOLD만 합칩니다. SILVA의 별도 구간은 유지합니다.','Only NCBI and BOLD records with the same specimen and identical full sequence can be merged. SILVA regions remain separate.')]
  ]],
@@ -5642,19 +5662,19 @@ const guideChapters=()=>[
   ['report','#report',tr('필요한 변경분만 받기','Download changes'),
    tr('새로 추가된 서열, 변경된 서열 또는 최신 전체를 선택합니다. ‘신규’는 이전 파일에 없던 기록을 뜻합니다.','Choose added records, revised records or all current results. Added records were absent from your earlier file.')]
  ]],
- [tr('서열 수정 및 관리','Local revisions'),'edit',[
-  ['history','#localHistory .spread',tr('서열 수정 이력','Review sequence edits'),
-   tr('연구 중 수정한 서열과 수정 사유를 이 브라우저에서 관리합니다. 공개 DB의 원본은 유지됩니다.','Manage revisions and reasons in this browser. Original public records are preserved.')],
-  ['history','#newRev',tr('수정본 추가하기','Add a revision'),
-   tr('이 버튼으로 시작하세요. 검색 결과의 상세 설명에서도 ‘이 서열의 수정본 추가’를 선택할 수 있습니다.','Start here or expand a search result and select Add a revision.')],
+ [tr('학명·이름 교정 초안','Name curation drafts'),'edit',[
+  ['history','#localHistory .spread',tr('공개 이력과 내 초안','Public history and local drafts'),
+   tr('누구나 DB와 승인된 교정 이력을 볼 수 있습니다. 저장한 초안은 이 브라우저에만 남습니다.','Everyone can read the database and approved history. Drafts stay in this browser.')],
+  ['history','#newRev',tr('교정 초안 작성하기','Start a draft'),
+   tr('여기서 시작하거나 검색 결과의 상세 설명에서 해당 등록번호로 초안을 작성하세요.','Start here or use the draft button in an expanded search result.')],
   ['check','.accGroup',tr('등록번호와 버전 대조하기','Verify the accession and version'),
-   tr('PX555716.9와 PX555716.1을 비교하는 예시입니다. 번호나 버전이 DB와 다르면 빨간색 안내가 표시됩니다.','Compare PX555716.9 with PX555716.1. A red message indicates a mismatched accession or version.')],
-  ['file','label[for=editedFile],#editedFile,#fileResult',tr('수정한 TXT 한 건 선택','Select one revised TXT file'),
-   tr('첫 줄의 등록번호와 버전을 유지하세요. 파일을 먼저 선택하면 번호가 자동으로 입력됩니다.','Retain the accession and version on the first line. Selecting the file first fills in the accession.')],
-  ['reason','#newCopy textarea,#saveEdit',tr('수정 이유를 남기세요','Document the change'),
-   tr('무엇을 왜 바꿨는지 입력하세요. 저장할 때 원본과 대조하고 수정본을 따로 보관합니다.','Describe what you changed and why. The original is checked and the revision is stored separately.')],
-  ['backup','#localHistory .backupHelp,#importOpen',tr('다른 기기로 옮기려면','Move to another device'),
-   tr('각 기록의 ‘이 이력 백업’으로 보관한 뒤 ‘백업 불러오기’를 사용하세요. 브라우저 데이터를 지우면 이력도 사라집니다.','Back up each revision and import it on the other device. Clearing browser data removes local history.')]
+   tr('현재 DB의 번호와 버전이 모두 일치해야 합니다. 예시에서 PX555716.9를 PX555716.1로 바로잡습니다.','Use the exact accession and version. The example corrects PX555716.9 to PX555716.1.')],
+  ['draftNames','#revKind,#nameFields',tr('교정 유형과 이름 입력하기','Choose a type and enter names'),
+   tr('교정할 학명 또는 유전자명을 입력하세요. 분류군은 선택 사항입니다. 오동정이나 오염은 제외 표시를 선택하세요. 염기서열 원문은 바뀌지 않습니다.','Enter a scientific name or gene name. Group is optional. Mark misidentified or contaminated records for exclusion. Source sequences stay unchanged.')],
+  ['reason','#newCopy textarea,#saveEdit',tr('사유와 함께 초안 저장하기','Save a draft with a reason'),
+   tr('사유를 입력하고 로컬 초안을 저장하세요. 승인 후 사유가 공개되므로 개인정보를 적지 마세요.','Enter a reason and save locally. Reasons are public after approval. Omit personal information.')],
+  ['backup','#localHistory .backupHelp,#historyList',tr('제출용 JSON 백업하기','Back up the submission JSON'),
+   tr('SWDB-LAB-1 JSON을 내려받아 별도로 검토를 요청하세요. 저장이나 백업만으로 공개되지는 않습니다.','Download the SWDB-LAB-1 JSON for separate review. Saving or exporting a draft does not publish it.')]
  ]],
  [tr('데이터베이스 현황 확인하기','Database status'),'database',[
   ['status','.dbMetrics',tr('DB 현황 살펴보기','Inspect the database snapshot'),
@@ -5676,15 +5696,15 @@ const guideChapters=()=>[
   ['review','#reviewChoices,#sources > summary',tr('검토할 항목과 자료의 출처','Review records and sources'),
    tr('검토할 항목은 추가 확인이 필요한 기록입니다. 오류로 확정된 것은 아닙니다. 집계 기준과 출처는 아래에서 확인하세요.','Flagged records require further checks. See Methods and sources for counting rules and provenance.')]
  ]],
- [tr('연구실 승인본 확인하기','Laboratory curation'),'edit',[
-  ['labSequence','#curationTrace',tr('수정 서열과 원본 구분하기','Compare revised and original sequences'),
-   tr('브라우저에 따로 저장한 수정본은 공개 승인 후에만 반영됩니다. 승인본 TXT 첫 줄에는 LAB_CURATED가 붙습니다. 결과의 ‘학명 근거와 주석’을 펼치면 수정 사유를 읽고 NCBI 원본도 따로 받을 수 있습니다.','Only approved public revisions affect downloads. The FASTA header includes LAB_CURATED. Expand the result for the reason and the original NCBI file.')],
+ [tr('공개 교정 이력 확인하기','Public curation history'),'edit',[
+  ['labGene','#curationTrace',tr('교정 유전자명과 원본 확인하기','Compare gene names'),
+   tr('원래 유전자명과 교정 사유는 상세에서 확인합니다. TXT 첫 줄에 교정한 이름과 LAB_CURATED가 표시되며 본문은 NCBI 원문과 같습니다.','Expand the result for the original gene name and reason. The TXT header includes the corrected name and LAB_CURATED. The sequence is identical to the NCBI source.')],
   ['labTaxonomy','#curationTrace',tr('교정된 학명으로 찾기','Search by corrected name'),
-   tr('학명 검색과 분류군·속·종 필터는 교정된 이름을 따릅니다. TXT에는 교정 학명과 원본 염기가 담깁니다. 상세에서 원래 학명과 교정 사유를 확인하세요.','Queries and filters use the corrected taxon. The file retains the original bases. Expand the result to review the original name and rationale.')],
+   tr('검색과 필터에는 교정 학명·분류군·유전자명이 반영됩니다. 상세에서 원래 학명과 사유를 확인하세요.','Search and filter by the corrected scientific name, group or gene. Expand the result for the original name and reason.')],
   ['labExclude','#curationTrace',tr('제외한 기록 추적하기','Trace an excluded record'),
    tr('검색 결과와 일괄 다운로드에서 빠진 기록입니다. DB 현황의 ‘연구실 제외’를 누르거나 NCBI 검색에 버전까지 입력하면 사유와 원본 TXT가 표시됩니다.','Excluded records are omitted from searches and bulk downloads. Open Excluded by the lab in DB status or search NCBI by versioned accession for the reason and original TXT.')],
-  ['labReview','#curationTrace',tr('재검토가 필요한 기록','Check pending revisions'),
-   tr('원본이 바뀌거나 대조가 끝나지 않은 수정본은 적용을 보류합니다. 현재 NCBI 기록을 확인하세요.','When the source changes or verification is incomplete, revisions are withheld. Check the current NCBI record.')]
+  ['labReview','#curationTrace',tr('재검토가 필요한 기록','Check pending decisions'),
+   tr('자동 수집 후에도 교정 이력은 유지됩니다. 서열 본문이나 버전이 바뀌면 재검토합니다.','Corrections persist through automatic refreshes. Changes to bases or accession version require review.')]
  ]],
  [tr('언어 설정과 DB 인용하기','Language and citation'),'database',[
   ['language','#languageSwitch',tr('화면 언어 바꾸기','Switch the interface language'),
@@ -5692,7 +5712,7 @@ const guideChapters=()=>[
   ['about','#checkMode',tr('DB 현황 열기','Open DB status'),
    tr('DB 현황 탭에서 수집 범위와 인용 방법을 확인할 수 있습니다.','Open DB status to find the database scope and citation instructions.')],
   ['about','#aboutTitle,#citationInfo > p:first-of-type',tr('DB 소개 및 인용 방법','About & How to Cite'),
-   tr('대상 950종과 세 출처, 연구실 승인본을 원자료에 반영하는 방식을 확인하세요.','Review the checklist of 950 species, the three data sources and how laboratory curation is applied.')],
+   tr('대상 950종과 세 출처, 공개 교정 이력과 원문 보존 원칙을 확인하세요.','Review the checklist of 950 species, the three data sources and how public curation preserves source sequences.')],
   ['about','#copyDatasetCitation',tr('영문 인용문 복사하기','Copy the English citation'),
    tr('인용문에는 자료 반영 시점, 주소와 열람일이 포함됩니다. 사용한 원 기록과 논문도 인용하세요.','Copy the snapshot version, URL and access date. Cite the individual records and original publications as well.')]
  ]]
@@ -5718,11 +5738,11 @@ const previewCSS=siteCSS+
  '#changesTable .item{justify-content:space-between}#report button{font-size:14px}#gList{height:auto;max-height:165px}'
 const sectionOf=scene=>({
  directory:1,follow:1,detail:1,updates:2,kinds:2,period:2,past:2,compare:2,report:2,
- history:3,backup:3,check:3,file:3,reason:3,status:4,review:4,about:4
+ history:3,backup:3,check:3,draftNames:3,reason:3,status:4,review:4,about:4
 }[scene]??0)
 function renderSample(run,scene){
  const section=sectionOf(scene)
- const sheet=['origin','svChoice'].includes(scene)?'sourceChoice':scene==='detail'?'speciesSheet':scene==='gene'?'genePicker':['check','file','reason'].includes(scene)?'revisionSheet':''
+ const sheet=['origin','svChoice'].includes(scene)?'sourceChoice':scene==='detail'?'speciesSheet':scene==='gene'?'genePicker':['check','draftNames','reason'].includes(scene)?'revisionSheet':''
  const panelID=panels[section],example=samples.get(sheet||panelID).cloneNode(true)
  example.hidden=false
  const frame=document.createElement('div')
@@ -5778,16 +5798,16 @@ function renderSample(run,scene){
   const verified=ok=>{
    $('revAcc').value=ok?'PX555716.1':'PX555716.9'
    $('revAcc').setAttribute('aria-invalid',String(!ok));$('revAcc').classList.toggle('validAcc',ok)
+   $('decisionFields').disabled=!ok
    $('idResult').dataset.tone=ok?'ok':'bad'
    text('idResult',ok?tr('DB 확인 완료 · PX555716.1 · Ulva australis · 985 bp','Verified · PX555716.1 · Ulva australis · 985 bp'):tr('이 버전은 현재 DB에 없습니다. 등록된 번호는 PX555716.1입니다.','Version unavailable. The current accession is PX555716.1.'))
   }
   verified(scene!=='check')
   if(scene==='check')run.confirmDemo=()=>verified(true)
-  text('fileResult',tr('파일을 먼저 선택하면 등록번호를 자동으로 입력합니다.','Select a file to fill in the accession automatically.'))
+  if(scene!=='check')$('revGene').value='psbA'
   if(scene==='reason'){
-   $('why').value=tr('예시 · 검토한 주석의 표기를 바로잡았습니다.','Example · Corrected a typographical error in the annotation.')
+   $('why').value=tr('예시 · 유전자명 표기 오류를 확인했습니다.','Example · The gene name was misspelled.')
    $('saveEdit').disabled=false
-   text('fileResult',tr('예시 TXT의 등록번호와 버전이 일치합니다.','The example accession and version match.'))
   }
  }else if(scene==='language'){
   // This step needs only the inert header.
@@ -5795,16 +5815,16 @@ function renderSample(run,scene){
  }else if(scene.startsWith('lab')){
   // Fictional examples only. Do not mutate the active index or trigger downloads.
   const [kind,reason]={
-   labSequence:['sequence',tr('양 끝의 판독 불명확 구간 정리','Trimmed ambiguous bases at both ends')],
+   labGene:['taxonomy',tr('유전자명 표기 오류','Gene name misspelled')],
    labTaxonomy:['taxonomy',tr('표본 재검토에 따른 학명 교정','Taxon corrected after specimen review')],
    labExclude:['exclude',tr('표본과 등록 정보 불일치','Specimen and registration details disagree')],
-   labReview:['sequence',tr('등록된 원본의 변경 여부 확인 중','Checking the original record for changes')]
+   labReview:['taxonomy',tr('등록번호 버전 변경','Accession version changed')]
   }[scene]
-  const c={kind,reason,species:'Exemplum novum',status:scene==='labReview'?'needs_recheck':'active'}
+  const c={kind,reason,species:scene==='labTaxonomy'?'Exemplum novum':'',gene:scene==='labGene'?'psbA':'',status:scene==='labReview'?'needs_recheck':'active'}
   $('q').value='DEMO0001.1'
   $('curationTrace').hidden=false
   html('curationTrace',CurationView.badge(c)+tr('예시 · ','Example · ')+'DEMO0001.1'+
-   CurationView.box(c,'Exemplum primum','<button class="quiet">'+tr((kind==='exclude'?'제외 전':'수정 전')+' NCBI 원본 TXT','Original NCBI TXT')+'</button>'))
+   CurationView.box(c,'Exemplum primum','<button class="quiet">'+tr('NCBI 원본 TXT','Original NCBI TXT')+'</button>',['psb-A']))
   text('total',resultTally(kind==='exclude'?0:1,0))
   text('rows','')
  }else if(section===0){
@@ -5894,7 +5914,7 @@ function renderSample(run,scene){
   }
  }else if(section===3){
   frame.querySelector('.backupHelp').open=scene==='backup'
-  if(scene==='backup')html('historyList','<div class="editRow"><b>'+tr('예시','Example')+' · PX555716.1</b><div><button>'+tr('원본 TXT','Original TXT')+'</button><button>'+tr('수정본 TXT','Revised TXT')+'</button><button>'+tr('이 이력 백업','Back up revision')+'</button></div></div>')
+  if(scene==='backup')html('historyList','<div class="editRow"><b>'+tr('예시','Example')+' · PX555716.1 · psbA</b><div><button>'+tr('제출용 JSON 백업','Back up submission JSON')+'</button></div></div>')
  }else{
   for(const id of ['citationInfo','criteria','boldInfo','svInfo','mbrisInfo','summary','integrity']){
    const fresh=el(id)
@@ -6133,6 +6153,7 @@ launch.addEventListener('click',()=>{
 // the search selection, resets pagination and filters the entire index again.
 function refreshLanguage(){
  citationInfo.reset()
+ if(el('revisionSheet').open)curationForm.check()
  if(!indexed)return
  showKorean(koVisible)
  renderNCBIStatus()
@@ -6157,7 +6178,10 @@ function refreshLanguage(){
    if(details)details.open=true
   }
   if(!el('taxaPanel').hidden)showDirectory(false)
-  if(!el('localHistory').hidden)drawEdits()
+  if(!el('localHistory').hidden){
+   el('historyNote').textContent=''
+   drawEdits()
+  }
   if(feedFilter)refreshFeedLabels()
   if(reviews){
    renderIntegrity();renderReviewChoices()
