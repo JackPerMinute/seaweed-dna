@@ -34,27 +34,33 @@ jobs:
           import os, ssl, time, http.client, urllib.parse
           from xml.etree import ElementTree as ET
 
-          def lookup(name):
+          class ProbeError(Exception):
+              def __init__(self, category: str, retryable: bool = True):
+                  self.category = category
+                  self.retryable = retryable
+
+          def lookup(name: str, key: str) -> bool:
               query = urllib.parse.urlencode(dict(serviceKey=key, SpcScitfNm=name, pageNo=1, numOfRows=20))
               conn = http.client.HTTPSConnection("apis.data.go.kr", timeout=18, context=ssl.create_default_context())
               try:
                   conn.request("GET", "/B553482/mbrisdataview3/taxonlist3?" + query)
                   res = conn.getresponse()
                   if res.status != 200:
-                      print("HTTP status", res.status)
-                      raise ValueError()
+                      raise ProbeError(f"http-{res.status}", res.status in (408, 429) or 500 <= res.status < 600)
                   raw = res.read(2_000_001)
               finally:
                   conn.close()
               if len(raw) > 2_000_000 or b"<!DOCTYPE" in raw.upper():
-                  raise ValueError()
-              root = ET.fromstring(raw)
+                  raise ProbeError("invalid-xml-size-or-doctype")
+              try:
+                  root = ET.fromstring(raw)
+              except ET.ParseError:
+                  raise ProbeError("xml-parse") from None
               for tag in root.iter():
                   tag.tag = tag.tag.split("}")[-1].lower()
               code = root.findtext(".//resultcode", "").strip()
               if code not in ("0", "00", "000", "0000", "NORMAL_SERVICE") or root.find("body") is None:
-                  print("Unexpected response code or body")
-                  raise ValueError()
+                  raise ProbeError("unexpected-response-code-or-body")
               for row in root.findall(".//item"):
                   short = row.findtext("spcscitfnmshort", "").strip()
                   full = row.findtext("spcscitfnm", "").strip()
@@ -62,33 +68,48 @@ jobs:
                       return True
               return False
 
-          key = os.environ.pop("SERVICE_KEY", "").strip()
-          hits = 0
-          if not key:
-              raise SystemExit("Missing API configuration")
-          for name in ("Chondrus ocellatus", "Codium fragile", "Undaria pinnatifida"):
-              for attempt in range(2):
+          def lookup_with_retry(name: str, key: str) -> bool:
+              for attempt in range(1, 4):
                   try:
-                      matched = lookup(name)
-                      print(name, "matched" if matched else "review")
-                      hits += matched
-                      break
-                  except Exception as err:
-                      print("Check failed:", type(err).__name__)
-                      if attempt:
-                          raise SystemExit("Keeping the last verified response.") from None
-                      time.sleep(5)
-              time.sleep(1)
-          if hits == 0:
-              raise SystemExit("No reference names matched. Check the service response.")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print("hits=" + str(hits), file=out)
+                      return lookup(name, key)
+                  except ProbeError as err:
+                      category, retryable = err.category, err.retryable
+                  except ssl.SSLCertVerificationError:
+                      category, retryable = "tls-certificate", False
+                  except TimeoutError:
+                      category, retryable = "network-timeout", True
+                  except (OSError, http.client.HTTPException):
+                      category, retryable = "network-or-http-protocol", True
+                  except Exception:
+                      category, retryable = "unexpected-probe-error", False
+                  print(f"::warning::MBRIS lookup attempt {attempt}/3 failed ({category}).", flush=True)
+                  if not retryable or attempt == 3:
+                      raise SystemExit("Keeping the last verified response.") from None
+                  time.sleep(5 * 2 ** (attempt - 1))
+
+          def main() -> None:
+              key = os.environ.pop("SERVICE_KEY", "").strip()
+              if not key:
+                  raise SystemExit("Missing API configuration")
+              hits = 0
+              for name in ("Chondrus ocellatus", "Codium fragile", "Undaria pinnatifida"):
+                  matched = lookup_with_retry(name, key)
+                  print(name, "matched" if matched else "review")
+                  hits += matched
+                  time.sleep(1)
+              if hits == 0:
+                  raise SystemExit("No reference names matched. Check the service response.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("hits=" + str(hits), file=out)
+
+          if __name__ == "__main__":
+              main()
           PY
 
   status:
     needs: probe
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     permissions:
       contents: write
     steps:
@@ -124,7 +145,51 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- mbris.json
+          # A successful probe can still encounter a transient GitHub connection failure.
+          # Never print raw Git diagnostics, which can contain authenticated URLs.
+          git_failure_category() {
+            local code="$1" message="$2"
+            if [[ "$code" == 124 || "$code" == 137 ]]; then
+              printf 'timeout'
+              return
+            fi
+            case "$message" in
+              *"Failed to connect"*|*"Could not connect"*|*"Could not resolve host"*|*"Connection timed out"*|*"Connection reset"*) printf 'network' ;;
+              *"non-fast-forward"*|*"fetch first"*) printf 'remote-advanced' ;;
+              *"Authentication failed"*|*"Permission denied"*|*"returned error: 401"*|*"returned error: 403"*) printf 'authorization' ;;
+              *) printf 'git-error' ;;
+            esac
+          }
+          publish_status() {
+            local attempt delay=5 diagnostic code
+            for attempt in 1 2 3 4; do
+              if diagnostic=$(timeout 30s git push origin HEAD:main 2>&1); then
+                printf 'MBRIS status published (attempt %s/4).\n' "$attempt"
+                return 0
+              else
+                code=$?
+              fi
+              printf '::warning::MBRIS push attempt %s/4 failed (%s).\n' "$attempt" "$(git_failure_category "$code" "$diagnostic")"
+              if [[ "$attempt" == 4 ]]; then
+                printf '::error::MBRIS status publication could not be confirmed. Verify remote status before retrying.\n'
+                return 1
+              fi
+              sleep "$delay"
+              if diagnostic=$(timeout 30s git fetch origin main 2>&1); then
+                if ! git rebase FETCH_HEAD >/dev/null 2>&1; then
+                  git rebase --abort >/dev/null 2>&1 || true
+                  printf '::error::MBRIS status rebase failed. Existing remote status preserved.\n'
+                  return 1
+                fi
+              else
+                code=$?
+                printf '::warning::MBRIS fetch before retry failed (%s).\n' "$(git_failure_category "$code" "$diagnostic")"
+              fi
+              delay=$((delay * 2))
+            done
+          }
           if ! git diff --cached --quiet; then
             git commit -m 'Update MBRIS availability and approved dates'
-            git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+            export GIT_TERMINAL_PROMPT=0
+            publish_status
           fi

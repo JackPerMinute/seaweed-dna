@@ -1,4 +1,4 @@
-name: Lab curations check
+name: Lab curations
 on:
   pull_request:
     branches: [main]
@@ -6,6 +6,7 @@ on:
       - 'curations/**'
       - 'curations_build.py'
       - 'curations-index.json'
+      - '.github/workflows/curations.yml'
       - 'gold_species.json'
       - 'check_gold_species.py'
   push:
@@ -14,19 +15,49 @@ on:
       - 'curations/**'
       - 'curations_build.py'
       - 'curations-index.json'
+      - '.github/workflows/curations.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
-concurrency:
-  group: lab-curations-check
-  cancel-in-progress: false
+
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Validate lab curation files (SWDB-LAB-1)
-        run: python3 -B curations_build.py --visibility public --check-only
+      - name: Validate submissions without writing an index
+        run: python3 -B curations_build.py --visibility public --published-site --check-only
+
+  # CODEOWNERS approval is enforced at merge by the repository's main branch rules.
+  publish-index:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    concurrency:
+      group: lab-curations-main
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - name: Build the public index from current main and the published snapshot
+        run: python3 -B curations_build.py --visibility public --published-site --output curations-index.json
+      - name: Commit only a changed public index
+        run: |
+          set -eu
+          git add -- curations-index.json
+          if git diff --cached --quiet -- curations-index.json; then
+            echo "Public index unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public curation index" -- curations-index.json
+          git push origin HEAD:refs/heads/main

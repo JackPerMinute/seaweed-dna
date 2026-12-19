@@ -39,6 +39,20 @@ def payload(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",",":"),sort_keys=True).encode()
 
 
+class SilvaBlockStore:
+    """Manage content-addressed blocks shared by the SSU and LSU manifests."""
+
+    def __init__(self, directory: Path) -> None:
+        self.directory = directory
+
+    def path(self, digest: str) -> Path:
+        return self.directory / (digest + ".json.gz")
+
+    def prune(self, previous: set[str], retained: set[str]) -> None:
+        for digest in sorted(previous - retained):
+            self.path(digest).unlink(missing_ok=True)
+
+
 def read_url(url, limit=4_000_000):
     last_err = None
     for attempt in range(3):
@@ -207,6 +221,7 @@ def verify(index):
     check(sha(json.dumps(sorted(names),separators=(",",":")).encode())==ROSTER,"Invalid roster")
     check(index["format"]==1 and index["roster"]==ROSTER and index["license"]=="CC BY 4.0","Invalid manifest")
     all_rows = {}
+    blocks = SilvaBlockStore(BLOCKS)
     for unit in UNITS:
         info = index[unit]
         check(info["unit"]==unit and VERSION.fullmatch(info["release"]) and
@@ -218,7 +233,7 @@ def verify(index):
             check(info["sourceMD5"]==MD5[unit] and info["scanned"]=={"SSU":15439037,"LSU":1312521}[unit],"Unexpected base input")
         key = info["sha256"]
         check(re.fullmatch("[a-f0-9]{64}",key),"Invalid digest")
-        zipped = (BLOCKS/(key+".json.gz")).read_bytes()
+        zipped = blocks.path(key).read_bytes()
         check(sha(zipped)==key,"Invalid SILVA block")
         rows = json.loads(gzip.decompress(zipped))
         ids = set()
@@ -253,6 +268,7 @@ def build(args):
     ctx=context(args.site)
     index=dict(format=1,roster=ROSTER,license="CC BY 4.0")
     BLOCKS.mkdir(exist_ok=True)
+    blocks = SilvaBlockStore(BLOCKS)
     with tempfile.TemporaryDirectory() as temp:
         for unit in UNITS:
             version=versions[unit]
@@ -273,16 +289,15 @@ def build(args):
                       and len(after.keys()-shared)<=len(before)*.15,"Large release change needs review")
             zipped=gzip.compress(payload(rows),compresslevel=9,mtime=0)
             info["sha256"]=sha(zipped)
-            (BLOCKS/(info["sha256"]+".json.gz")).write_bytes(zipped)
+            blocks.path(info["sha256"]).write_bytes(zipped)
             index[unit]=info
     verify(index)
     pending = INDEX.with_suffix(".pending")
     pending.write_bytes(payload(index)+b"\n")
     pending.replace(INDEX)
     if old:
-        for u in UNITS:
-            if old[u]["sha256"]!=index[u]["sha256"]:
-                (BLOCKS/(old[u]["sha256"]+".json.gz")).unlink()
+        blocks.prune({old[u]["sha256"] for u in UNITS},
+                     {index[u]["sha256"] for u in UNITS})
 
 
 if __name__=="__main__":
