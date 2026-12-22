@@ -2732,6 +2732,7 @@ async function init(){
  }catch{el('rows').textContent=indexFailure();ready=false}
  loadingIndex=false
  if(ready)startLibrary()
+ jobLabels()
  if(!el('checkPanel').hidden)showChecks()
  if(el('revisionSheet').open)curationForm.check()
  if(!el('localHistory').hidden)drawEdits()
@@ -2933,7 +2934,7 @@ async function loadBold(){
  finally{
   clearTimeout(timer);loadingBold=false
   renderBoldCoverage()
-  showBoldRelease();svCoverage();updateMetadata()
+  showBoldRelease();svCoverage();updateMetadata();jobLabels()
   if(ready&&boldStatus==='ready'&&(originMode==='all'||originMode==='bold')){
    const keep=new Set(selected),previousPage=page
    cascade(filtersNow());render()
@@ -3223,7 +3224,7 @@ async function loadSilva(){
   }
   svPools=sets;svRows=rows;svCounts=counts;svManifest=m;svStatus='ready';scopeKey=''
  }catch{svStatus='error'}
- svCoverage();updateMetadata()
+ svCoverage();updateMetadata();jobLabels()
  if(ready&&originMode!=='ncbi'&&originMode!=='bold'){
   const oldPage=page,keep=new Set(selected)
   cascade(filtersNow());render()
@@ -5167,15 +5168,115 @@ document.addEventListener('click',e=>{
  else if(ds.jump)goSearch(null,'',ds.jump)
  else if(ds.revise){if(b.classList.contains('localRev'))curationForm.open(ds.revise);else openHistory(ds.revise)}
 })
-// Only pull public run metadata on demand. Failures never turn into a clean bill of health.
+// Read public workflow history once per refresh. Source snapshots independently
+// establish which data are available when execution history cannot be fetched.
 let reviews=null,choice=-1,reviewLimit=25,jobsAt=0,loadingIndex=true
 const actionsRoot=swdbCfg.actionsWebBase||'https://github.com/JackPerMinute/seaweed-dna/actions/'
 const actionsApiBase=swdbCfg.actionsApiBase==='none'?null:(swdbCfg.actionsApiBase||'https://api.github.com/repos/JackPerMinute/seaweed-dna/actions/')
 const localStamp=iso=>new Date(Date.parse(iso)+32400000).toISOString().slice(0,16).replace('T',' ')+' KST'
 const auditLine=(title,value,ok=true)=>'<div class="auditLine spread"><b>'+esc(title)+'</b><span class="'+(ok?'ok':'warn')+'">'+esc(value)+'</span></div>'
-let jobRefresh
-const jobName=label=>tr(label,{'NCBI 서열 수집':'NCBI sequences','MBRIS 표본 대조':'MBRIS sample check','BOLD 저장본 점검':'BOLD archive check','SILVA 배포본 확인':'SILVA release check'}[label])
-let jobLabels=()=>{}
+const collectionWorkflows=[
+ {file:'update.yml',ko:'NCBI 서열 수집',en:'NCBI sequences',operation:'수집이'},
+ {file:'mbris.yml',ko:'MBRIS 표본 대조',en:'MBRIS sample check',operation:'대조가'},
+ {file:'bold.yml',ko:'BOLD 저장본 점검',en:'BOLD archive check',operation:'점검이'},
+ {file:'silva.yml',ko:'SILVA 배포본 확인',en:'SILVA release check',operation:'점검이'}
+]
+/** @typedef {{id:number, stamp:string, status:string, conclusion:string|null, event:string}} CollectionRun */
+/** @typedef {{kind:'live'|'limited'|'unavailable', runs:Map<string, CollectionRun[]>}} CollectionResult */
+class CollectionRunClient{
+ constructor(base){this.base=base;this.retryAt=0}
+ static parse(payload){
+  if(!Array.isArray(payload?.workflow_runs))throw Error('Invalid workflow history')
+  const groups=new Map(collectionWorkflows.map(({file})=>[file,[]]))
+  for(const run of payload.workflow_runs){
+   const path=typeof run?.path==='string'?run.path.split('@')[0]:''
+   const file=path.startsWith('.github/workflows/')?path.slice('.github/workflows/'.length):''
+   const stamp=run?.run_started_at||run?.created_at
+   if(!groups.has(file)||run.head_branch!=='main'||!Number.isSafeInteger(run.id)||run.id<=0||
+      typeof stamp!=='string'||!Number.isFinite(Date.parse(stamp))||
+      typeof run.status!=='string'||typeof run.event!=='string'||
+      !(run.conclusion===null||typeof run.conclusion==='string'))continue
+   groups.get(file).push({id:run.id,stamp,status:run.status,conclusion:run.conclusion,event:run.event})
+  }
+  for(const runs of groups.values())runs.sort((a,b)=>Date.parse(b.stamp)-Date.parse(a.stamp)||b.id-a.id)
+  return groups
+ }
+ /** @returns {Promise<CollectionResult>} */
+ async read(){
+  const unavailable=kind=>({kind,runs:new Map()})
+  if(Date.now()<this.retryAt)return unavailable('limited')
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500)
+  try{
+   const res=await fetch(this.base+'runs?branch=main&per_page=100',{signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+   if(!res.ok){
+    const detail=await res.json().catch(()=>null)
+    if(res.status===429||(res.status===403&&(res.headers.get('x-ratelimit-remaining')==='0'||/rate limit/i.test(detail?.message||'')))){
+     const reset=Number(res.headers.get('x-ratelimit-reset'))*1000
+     const retryAfter=Number(res.headers.get('retry-after'))*1000
+     this.retryAt=Math.max(Date.now()+60000,reset||0,Date.now()+(retryAfter||0))
+     return unavailable('limited')
+    }
+    return unavailable('unavailable')
+   }
+   return {kind:'live',runs:CollectionRunClient.parse(await res.json())}
+  }catch{return unavailable('unavailable')}
+  finally{clearTimeout(timer)}
+ }
+}
+class CollectionRunView{
+ constructor(){this.previous=new Map();this.mbris=null}
+ snapshot(file){
+  if(file==='silva.yml'&&svStatus==='ready'&&svManifest)
+   return tr('배포 자료 확인','Release data verified')+' · SSU '+svManifest.SSU.release+' / LSU '+svManifest.LSU.release
+  if(file==='bold.yml'&&boldStatus==='ready'&&boldManifest)
+   return tr('저장 자료 확인','Archive data verified')+' · '+boldManifest.release
+  if(file==='update.yml'&&ready&&feedIndex)
+   return tr('공개 자료 확인','Published data verified')+' · '+db.success+' KST'
+  if(file==='mbris.yml'&&this.mbris)
+   return tr('저장된 대조 결과','Stored match result')+' · '+this.mbris.checked+' · '+this.mbris.matched+'/3'
+  return null
+ }
+ fallback(job,kind){
+  const title=tr(job.ko,job.en),snapshot=this.snapshot(job.file)
+  const reason=kind==='limited'?tr('API 요청 제한으로 실행 기록 확인 대기','Run history pending due to API rate limit'):
+   kind==='live'?tr('최근 조회 범위에 실행 기록 없음','No run in the recent history'):
+   tr('실행 기록 연결 지연','Run history temporarily unavailable')
+  const link=publicLink(actionsRoot+'workflows/'+job.file,tr('실행 기록 확인','View runs'))
+  const previous=this.previous.get(job.file)
+  const value=snapshot||(job.file==='silva.yml'&&svStatus==='error'?tr('수록 자료 확인 실패','Release data verification failed'):tr('자료 확인 필요','Data verification needed'))
+  const row='<div class="auditLine"><div class="spread"><b>'+esc(title)+'</b><span class="'+(snapshot?'ok':'warn')+'">'+esc(value)+'</span></div><div class="meta">'+esc(reason)+' · '+link+'</div>'
+  return row+(previous?this.history(job,previous,true):'')+'</div>'
+ }
+ history(job,runs,cached=false){
+  const last=runs[0]
+  const labels={failure:'실패',timed_out:'시간 초과',startup_failure:'시작 실패',action_required:'조치 필요',cancelled:'취소',success:'성공',skipped:'건너뜀',in_progress:'진행 중',queued:'대기 중',waiting:'승인 대기',pending:'대기 중'}
+  const failed=[]
+  for(const run of runs){
+   if(run.status==='completed'&&run.conclusion==='success')break
+   if(['failure','timed_out','startup_failure','action_required'].includes(run.conclusion))failed.push(run)
+  }
+  const log=r=>publicLink(actionsRoot+'runs/'+r.id,localStamp(r.stamp))
+  const overdue=Date.now()-Date.parse(last.stamp)>48*3600000
+  const state=i18n.language==='en'?[last.event,last.conclusion||last.status].join(' · ').replaceAll('_',' '):(last.event==='schedule'?'예약':last.event==='push'?'변경 후':'수동')+' 실행 '+(labels[last.conclusion||last.status]||'확인 필요')
+  const previous=failed.filter(r=>r.id!==last.id)
+  const history=previous.length?'<details><summary>'+tr('이전 실패 기록 ','Previous failures · ')+fmt(previous.length)+recordUnit()+'</summary>'+previous.map(r=>'<div>'+log(r)+'</div>').join('')+'</details>':''
+  const notice=failed.length?'<p class="muted jobFailure">'+tr('다음 자동 '+job.operation+' 성공하면 이 화면에서 실패 기록이 사라집니다.','Failures clear after the next successful run.')+'</p>':''
+  const label=cached?tr('마지막 확인 기록','Last observed run'):tr(job.ko,job.en)
+  return '<div class="spread"><b>'+esc(label)+'</b><span class="'+(!cached&&last.conclusion==='success'&&!overdue?'ok':'warn')+'">'+esc(state)+(overdue?tr(' · 최근 실행 확인 필요',' · Check latest run'):'')+'</span></div><div class="meta">'+tr('시작 ','Started ')+log(last)+'</div>'+history+notice
+ }
+ /** @param {CollectionResult} result */
+ render(result){
+  return collectionWorkflows.map(job=>{
+   const runs=result.runs.get(job.file)
+   if(!runs?.length)return this.fallback(job,result.kind)
+   this.previous.set(job.file,runs)
+   return '<div class="auditLine">'+this.history(job,runs)+'</div>'
+  }).join('')
+ }
+}
+const collectionRunClient=new CollectionRunClient(actionsApiBase)
+const collectionRunView=new CollectionRunView()
+let jobRefresh,jobLabels=()=>{}
 i18n.listeners.push(()=>jobLabels())
 function refreshJobWarnings(){
  if(!el('checkPanel').hidden&&!document.hidden&&el('collectionJobs').querySelector('.jobFailure'))checkRuns()
@@ -5186,44 +5287,14 @@ async function checkRuns(force=false){
  el('checkAgain').disabled=true
  const out=el('collectionJobs')
  jobLabels=()=>{out.innerHTML=quietText(tr('최근 수집 작업을 확인하고 있습니다.','Checking recent collection runs…'))};jobLabels()
- if(!actionsApiBase){
-  jobLabels=()=>{out.innerHTML=auditLine(tr('로컬 서버 운영','Local server'),tr('자동 수집 상태는 서버 일정 로그에서 확인합니다.','See the server log for scheduled runs.'),true)};jobLabels()
-  jobsAt=Date.now();el('checkAgain').disabled=false;return
- }
  try{
-  const rows=await Promise.all([['update.yml','NCBI 서열 수집'],['mbris.yml','MBRIS 표본 대조'],['bold.yml','BOLD 저장본 점검'],['silva.yml','SILVA 배포본 확인']].map(async([workflow,label])=>{
-   const path='workflows/'+workflow,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500)
-   try{
-    const res=await fetch(actionsApiBase+path+'/runs?branch=main&per_page=10',{signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
-    if(!res.ok)throw Error()
-    const stamp=r=>r.run_started_at||r.created_at
-    const runs=(await res.json()).workflow_runs.filter(r=>Number.isSafeInteger(r.id)&&r.head_branch==='main')
-      .sort((a,b)=>Date.parse(stamp(b))-Date.parse(stamp(a))||b.id-a.id)
-    if(!runs.length&&!['bold.yml','silva.yml'].includes(workflow))throw Error()
-    return ()=>{
-     const last=runs[0]
-     if(!last&&['bold.yml','silva.yml'].includes(workflow))return auditLine(jobName(label),tr('첫 실행 대기','Awaiting first run'),false)
-
-     const labels={failure:'실패',timed_out:'시간 초과',startup_failure:'시작 실패',action_required:'조치 필요',cancelled:'취소',success:'성공',skipped:'건너뜀',in_progress:'진행 중',queued:'대기 중',waiting:'승인 대기',pending:'대기 중'}
-     // Keep only failures that have not been followed by a successful run of this workflow.
-     const failed=[]
-     for(const run of runs){
-      if(run.status==='completed'&&run.conclusion==='success')break
-      if(['failure','timed_out','startup_failure','action_required'].includes(run.conclusion))failed.push(run)
-     }
-     const log=r=>publicLink(actionsRoot+'runs/'+r.id,localStamp(stamp(r)))
-     const overdue=Date.now()-Date.parse(stamp(last))>48*3600000
-     const state=i18n.language==='en'?[last.event,last.conclusion||last.status].join(' · ').replaceAll('_',' '):(last.event==='schedule'?'예약':last.event==='push'?'변경 후':'수동')+' 실행 '+(labels[last.conclusion||last.status]||'확인 필요')
-     const operation=workflow==='update.yml'?'수집이':workflow==='mbris.yml'?'대조가':'점검이'
-     const previous=failed.filter(r=>r.id!==last.id)
-     const history=previous.length?'<details><summary>'+tr('이전 실패 기록 ','Previous failures · ')+fmt(previous.length)+recordUnit()+'</summary>'+previous.map(r=>'<div>'+log(r)+'</div>').join('')+'</details>':''
-     const notice=failed.length?i18n.language==='en'?'<p class="muted jobFailure">Failures clear after the next successful run.</p>':'<p class="muted jobFailure">다음 자동 '+operation+' 성공하면 이 화면에서 실패 기록이 사라집니다.</p>':''
-     return '<div class="auditLine"><div class="spread"><b>'+jobName(label)+'</b><span class="'+(last.conclusion==='success'&&!overdue?'ok':'warn')+'">'+esc(state)+(overdue?tr(' · 최근 실행 확인 필요',' · Check latest run'):'')+'</span></div><div class="meta">'+tr('시작 ','Started ')+log(last)+'</div>'+history+notice+'</div>'
-    }
-   }catch{return ()=>'<div class="auditLine spread"><b>'+jobName(label)+'</b><span class="warn">'+tr('조회 불가 · ','Unavailable · ')+publicLink(actionsRoot+path,tr('실행 기록 확인','View runs'))+'</span></div>'}
-   finally{clearTimeout(timer)}
-  }))
-  jobLabels=()=>{out.innerHTML=rows.map(render=>render()).join('')};jobLabels();jobsAt=Date.now()
+  if(!actionsApiBase){
+   jobLabels=()=>{out.innerHTML=auditLine(tr('로컬 서버 운영','Local server'),tr('자동 수집 상태는 서버 일정 로그에서 확인합니다.','See the server log for scheduled runs.'),true)}
+  }else{
+   const result=await collectionRunClient.read()
+   jobLabels=()=>{out.innerHTML=collectionRunView.render(result)}
+  }
+  jobLabels();jobsAt=Date.now()
   clearTimeout(jobRefresh)
   if(out.querySelector('.jobFailure'))jobRefresh=setTimeout(refreshJobWarnings,300000)
  }finally{el('checkAgain').disabled=false}
@@ -5692,7 +5763,7 @@ const guideChapters=()=>[
   ['status','#boldRights > summary',tr('TXT와 이용 조건','File formats and reuse'),
    tr('여기를 열면 원본 파일과 FASTA 형식의 차이, 자료 출처 및 공유할 때 지켜야 할 조건을 확인할 수 있습니다.','Expand this section to check the original format, FASTA conversion, attribution and sharing conditions.')],
   ['status','.sheet[aria-labelledby=collectionTitle] > .spread,#mbrisInfo > p:first-of-type',tr('자동 수집 상태 확인하기','Monitor collection jobs'),
-   tr('같은 작업이 다시 성공하면 실패 기록은 이 화면에서 사라집니다. BOLD 저장본 점검과 새 주간판 반영은 별도입니다.','Failure notices clear after a successful run. BOLD archive checks and new release imports are separate operations.')],
+   tr('같은 작업이 다시 성공하면 실패 기록은 이 화면에서 사라집니다. 실행 기록 조회가 제한되면 검증된 공개 자료의 판이나 마지막 대조 결과를 표시합니다. BOLD 점검과 새 판 반영은 별도입니다.','Failure notices clear after a successful run. If run history is limited, verified release data or the last match result appears. BOLD checks and new release imports are separate operations.')],
   ['review','#reviewChoices,#sources > summary',tr('검토할 항목과 자료의 출처','Review records and sources'),
    tr('검토할 항목은 추가 확인이 필요한 기록입니다. 오류로 확정된 것은 아닙니다. 집계 기준과 출처는 아래에서 확인하세요.','Flagged records require further checks. See Methods and sources for counting rules and provenance.')]
  ]],
@@ -5922,7 +5993,7 @@ function renderSample(run,scene){
   }
   text('copyDatasetCitation',tr('영문 인용문 복사','Copy English citation'))
   frame.querySelector('.dbMetrics time').textContent=db.success
-  if(!$('collectionJobs').childElementCount)html('collectionJobs',quietText(tr('NCBI 수집, MBRIS 대조, BOLD 저장본 점검, SILVA 배포본 확인 결과가 표시됩니다.','This panel shows NCBI, MBRIS, BOLD and SILVA collection checks.')))
+  if(!$('collectionJobs').childElementCount)html('collectionJobs',quietText(tr('NCBI·MBRIS·BOLD·SILVA 실행 기록이나 검증된 공개 자료 상태가 표시됩니다.','This panel shows NCBI, MBRIS, BOLD and SILVA run history or verified public data status.')))
   const counts=statusGroups()||[]
   html('reviewChoices',counts.map(([name,list])=>'<button class="auditBtn"><span>'+esc(statusLabel(name))+'</span><b>'+fmt(list.length)+speciesUnit()+'</b>›</button>').join(''))
  }
@@ -6232,7 +6303,7 @@ revealSourceTerms()
   state={start:data.start,end:data.end,checked:data.checked,matched:data.matched}
   return true
  }
- try{accept(JSON.parse(localStorage.getItem(cacheKey)))}catch{}
+ try{if(accept(JSON.parse(localStorage.getItem(cacheKey))))collectionRunView.mbris={...state}}catch{}
  let lastLive=false
  i18n.listeners.push(()=>renderStatus(lastLive))
  function renderStatus(live){
@@ -6271,8 +6342,11 @@ revealSourceTerms()
    let live=await readStatus(url)
    // Recheck against main before a warning, since the CDN can still hold the old period.
    if(direct&&(!live||daysLeft()<=30))live=(await readStatus(direct))||live
-   if(live)try{localStorage.setItem(cacheKey,JSON.stringify(state))}catch{}
-   renderStatus(live)
+   if(live){
+    collectionRunView.mbris={...state}
+    try{localStorage.setItem(cacheKey,JSON.stringify(state))}catch{}
+   }
+   renderStatus(live);jobLabels()
   }finally{busy=false;lastCheck=Date.now()}
  }
  function revisit(){
