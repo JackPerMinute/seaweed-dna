@@ -23,7 +23,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
-    if: always() && (needs.owner-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'ui_only' && needs.owner-review.result == 'skipped')) && github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
+    if: always() && ((needs.owner-review.result == 'success' && (needs.owner-review.outputs.review_status == 'clear' || needs.owner-review.outputs.review_status == 'hold')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'ui_only' && needs.owner-review.result == 'skipped')) && github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment:
@@ -33,6 +33,10 @@ jobs:
       BASE_SHA: 'bf20a259a898e61106468357a310603ac34e5146c26885803dd163f777bc2fef'
       TAG: 'marine-bf20a259a898'
     steps:
+      - name: Report owner review hold
+        if: needs.owner-review.outputs.review_status == 'hold'
+        run: |
+          printf '%s\n' '소유자 검토 대기 후보 존재 — 미확인 종 자동 추가 없이 검증된 758종만 수집 진행' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout@v6
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # actions/cache@v4
         id: baseline
@@ -142,6 +146,14 @@ jobs:
           def index(folder):
               return {s.marker(r[0]):r[0] for i in range(len(s.loadmeta(folder)['shards'])) for r in s.decode(folder/f'i{i}.js') if r[2]>0}
 
+          def verify_active_roster(folder):
+              meta = s.loadmeta(folder)
+              active = {v['query']: v['group'] for v in meta['names'].values()}
+              if (len(active) != 758 or meta['counts']['verified'] != 758
+                      or s.fingerprint(active) != roster.ACTIVE_HASH
+                      or meta['noLinks'] + meta['nameOnly'] + meta['reviewTaxa'] != 192):
+                  raise ValueError('approved roster mismatch')
+
           def refresh(folder,checkpoint,manual):
               state=s.get(checkpoint) if checkpoint.exists() else {}
               prior=state.get('recent',{})
@@ -152,7 +164,10 @@ jobs:
                   if s.kind(v['acc'],v['doc'][2],v['doc'][4],v['doc'][5])=='프로젝트':before.pop(k,None)
                   else:before[k]=v['acc']
               first=roster.prepare(folder,checkpoint,state)
+              verify_active_roster(folder)
               publish=s.refresh(folder,checkpoint,first or manual or prior.get('end')!=day)
+              verify_active_roster(folder)
+              print('Verified NCBI roster: 758 approved species; 192 unresolved species excluded.')
               p=checkpoint.with_suffix('.pending')
               state=s.get(p)
               state['roster']=2026
@@ -177,6 +192,7 @@ jobs:
                       assert state.get('roster') == 2026
                       assert not roster.prepare(folder, checkpoint, state)
                       s.apply(folder, state['updates'], state['stamp'])
+                      verify_active_roster(folder)
                       recent = state['recent']
                       assert recent['snapshot'] == state['stamp']
                       s.atomic(folder/'recent.js', b'window.releaseFeed='+json.dumps(recent, separators=(',',':')).encode())
@@ -202,7 +218,8 @@ jobs:
               pairs = json.loads(raw[0])
               counts = {'연결 없음': m['noLinks'], 'NCBI 대응 미확인': m['nameOnly'], '개별 검토': m['reviewTaxa']}
               active = {d['query'] for d in m['names'].values()}
-              assert len(active) == m['counts']['verified']
+              assert len(active) == m['counts']['verified'] == 758
+              assert sum(counts.values()) == 192
               seen, keep = set(), []
               for item in pairs:
                   assert type(item) is list and len(item) == 2
@@ -240,9 +257,61 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add changes.json
+          # Retry transient connection failures without printing raw Git diagnostics.
+          git_failure_category() {
+            local code="$1" message="$2"
+            if [[ "$code" == 124 || "$code" == 137 ]]; then
+              printf 'timeout'
+              return
+            fi
+            case "$message" in
+              *"Failed to connect"*|*"Could not connect"*|*"Could not resolve host"*|*"Connection timed out"*|*"Connection reset"*|*"Operation timed out"*|*"returned error: 502"*|*"returned error: 503"*|*"returned error: 504"*) printf 'network' ;;
+              *"non-fast-forward"*|*"fetch first"*) printf 'remote-advanced' ;;
+              *"Authentication failed"*|*"Permission denied"*|*"returned error: 401"*|*"returned error: 403"*) printf 'authorization' ;;
+              *) printf 'git-error' ;;
+            esac
+          }
+          publish_checkpoint() {
+            local attempt delay=5 diagnostic code category
+            for attempt in 1 2 3 4; do
+              if diagnostic=$(timeout 30s git push origin HEAD:main 2>&1); then
+                printf 'NCBI checkpoint published (attempt %s/4).\n' "$attempt"
+                return 0
+              else
+                code=$?
+              fi
+              category=$(git_failure_category "$code" "$diagnostic")
+              printf '::warning::NCBI checkpoint push attempt %s/4 failed (%s).\n' "$attempt" "$category"
+              if [[ "$attempt" == 4 || "$category" == authorization || "$category" == git-error ]]; then
+                printf '::error::NCBI checkpoint publication could not be confirmed. Verify remote checkpoint before retrying.\n'
+                return 1
+              fi
+              sleep "$delay"
+              if diagnostic=$(timeout 30s git fetch origin main 2>&1); then
+                if git diff --quiet HEAD FETCH_HEAD -- changes.json; then
+                  printf 'NCBI checkpoint already present remotely.\n'
+                  return 0
+                fi
+                if ! git diff --quiet HEAD^ FETCH_HEAD -- changes.json; then
+                  printf '::error::Remote NCBI checkpoint changed concurrently. Existing remote checkpoint preserved.\n'
+                  return 1
+                fi
+                if ! git rebase FETCH_HEAD >/dev/null 2>&1; then
+                  git rebase --abort >/dev/null 2>&1 || true
+                  printf '::error::NCBI checkpoint rebase failed. Existing remote checkpoint preserved.\n'
+                  return 1
+                fi
+              else
+                code=$?
+                printf '::warning::NCBI fetch before retry failed (%s).\n' "$(git_failure_category "$code" "$diagnostic")"
+              fi
+              delay=$((delay * 2))
+            done
+          }
           if ! git diff --cached --quiet; then
             git commit -m 'Record NCBI checkpoint'
-            git push origin HEAD:main
+            export GIT_TERMINAL_PROMPT=0
+            publish_checkpoint
           fi
   owner-review:
     if: github.ref == 'refs/heads/main' && github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.default_branch == 'main' && github.event.repository.private == false && inputs.mode != 'ui_only'
@@ -250,17 +319,22 @@ jobs:
     runs-on: ubuntu-latest
     environment: marine-owner-review
     timeout-minutes: 12
+    outputs:
+      review_status: ${{ steps.result.outputs.review_status }}
     env:
       REVIEW_SHA: '7fb78a0c2176dc2a3e16cad0a3956f8422a366f65aac216af3bf2361225bde82'
       TAG: 'marine-bf20a259a898'
     steps:
       - name: Verify isolated check
+        id: verify
         run: |
           set -euo pipefail
+          trap 'printf "%s\n" "::error::Private review incomplete. Stage=isolated-check; category=verification. No data exported."; exit 1' ERR
           curl --retry 2 --fail --silent --show-error --location --max-time 90 "https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/review.zip" -o review.zip
           echo "$REVIEW_SHA  review.zip" | sha256sum --check
           unzip -q review.zip ownercheck.py sync.py
       - name: Check unresolved names without exporting data
+        id: review
         env:
           PENDING_TARGETS_V1: ${{ secrets.PENDING_TARGETS_V1 }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
@@ -270,18 +344,10 @@ jobs:
           python3 -B - <<'PY'
           # Keep the original signed-off input and its decoder isolated. Apply the
           # public checklist delta only in memory. Never export IDs or responses.
-          import os, json, gzip, binascii, urllib.error, sync as s
+          import os, json, gzip, binascii, urllib.error
           from xml.etree import ElementTree as ET
           stage = 'setup'
-          _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
-          if _ncbi_key:
-              _orig_api = s.api
-              def _keyed_api(*args, **kwargs):
-                  kwargs.setdefault('api_key', _ncbi_key)
-                  return _orig_api(*args, **kwargs)
-              s.api = _keyed_api
-          import ownercheck as review
-          original = review.decode
+          s = None
           def current(value):
               global stage
               stage = 'input-decode-and-validation'
@@ -294,8 +360,6 @@ jobs:
               if len(names) != 176 or len(ids) + len(names) + 758 != 950:
                   raise ValueError()
               return ids, names
-          review.decode = current
-
           def checked_call(method, *args, **kwargs):
               global stage
               endpoint = method if method in ('elink', 'esearch', 'efetch') else 'other'
@@ -307,15 +371,32 @@ jobs:
           # Log only fixed stage/category labels and numeric HTTP status. Never
           # print exception messages, tracebacks, request arguments or responses.
           try:
+              import sync as s
+              import ownercheck as review
+              _ncbi_key = os.environ.pop('NCBI_API_KEY', '').strip()
+              if _ncbi_key:
+                  _orig_api = s.api
+                  def _keyed_api(*args, **kwargs):
+                      kwargs.setdefault('api_key', _ncbi_key)
+                      return _orig_api(*args, **kwargs)
+                  s.api = _keyed_api
+              original = review.decode
+              review.decode = current
               stage = 'input-presence'
               value = os.environ.pop('PENDING_TARGETS_V1')
               count = review.review(value, call=checked_call)
+              # The isolated function returns a candidate count, not an exit code.
+              if type(count) is not int or not 0 <= count <= 192:
+                  stage = 'review-result-validation'
+                  raise ValueError()
           except Exception as exc:
               if isinstance(exc, urllib.error.HTTPError):
                   category = 'http-' + str(exc.code)
-              elif isinstance(exc, s.Limit):
+              elif isinstance(exc, getattr(s, 'Limit', ())):
                   category = 'request-limit-or-access-block'
-              elif isinstance(exc, urllib.error.URLError):
+              elif isinstance(exc, TimeoutError):
+                  category = 'network-timeout'
+              elif isinstance(exc, (urllib.error.URLError, ConnectionError)):
                   category = 'network'
               elif isinstance(exc, ET.ParseError):
                   category = 'xml-parse'
@@ -332,9 +413,41 @@ jobs:
               else:
                   category = 'other-error'
               print(f'::error::Private review incomplete. Stage={stage}; category={category}. No data exported.')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('review_status=error', file=out)
               raise SystemExit(1) from None
           if count:
-              print('::warning::A private name or link needs owner review. No automatic additions.')
-              raise SystemExit(2)
-          print('Private review complete. No candidates for owner review.')
+              print('::warning::Owner review candidate detected for unresolved species. No automatic additions; verified 758-species sync proceeds safely.')
+              status = 'hold'
+          else:
+              print('Private review complete. No candidates for owner review.')
+              status = 'clear'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('review_status=' + status, file=out)
           PY
+      - name: Report private review status
+        id: result
+        if: always()
+        env:
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          REVIEW_OUTCOME: ${{ steps.review.outcome }}
+          REVIEW_STATUS: ${{ steps.review.outputs.review_status }}
+        run: |
+          set -euo pipefail
+          status=error
+          if [[ "$VERIFY_OUTCOME" == success && "$REVIEW_OUTCOME" == success ]]; then
+            case "$REVIEW_STATUS" in
+              clear|hold) status="$REVIEW_STATUS" ;;
+            esac
+          fi
+          printf 'review_status=%s\n' "$status" >> "$GITHUB_OUTPUT"
+          case "$status" in
+            clear) summary='Owner review: clear. Verified 758-species sync may proceed.' ;;
+            hold) summary='Owner review: hold. No automatic additions; verified 758-species sync may proceed.' ;;
+            error) summary='Owner review: error. NCBI sync blocked. No data exported.' ;;
+          esac
+          printf '%s\n' "$summary" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$summary"
+          if [[ "$status" == error ]]; then
+            exit 1
+          fi
