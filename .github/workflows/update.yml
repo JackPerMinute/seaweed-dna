@@ -39,6 +39,8 @@ jobs:
         run: |
           printf '%s\n' '소유자 검토 대기 후보 존재 — 미확인 종 자동 추가 없이 검증된 758종만 수집 진행' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout@v6
+      - name: Block stale checkpoint replay before updating Pages
+        run: python3 -B workflowSupport.py preflight
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # actions/cache@v4
         id: baseline
         with:
@@ -60,7 +62,7 @@ jobs:
         env:
           DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           MODE: ${{ inputs.mode || 'full' }}
-          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_API_KEY: ${{ inputs.mode != 'ui_only' && secrets.NCBI_API_KEY || '' }}
         working-directory: rollout
         run: |
           python3 - <<'PY'
@@ -242,6 +244,16 @@ jobs:
           except Exception:
               raise SystemExit('Inconsistent public status data. Retaining the last successful release.') from None
           PY
+      - name: Render Dataset metadata and identify the final release
+        id: snapshot
+        if: steps.update.outputs.publish == 'true'
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+        run: |
+          set -euo pipefail
+          checkpoint=rollout/changes.pending
+          if [[ "$MODE" == ui_only ]]; then checkpoint=rollout/changes.json; fi
+          python3 -B workflowSupport.py render --site rollout/site --checkpoint "$checkpoint"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # actions/upload-pages-artifact@v4
         id: upload_pages
         if: steps.update.outputs.publish == 'true'
@@ -270,8 +282,25 @@ jobs:
           if token:
               headers['Authorization'] = f'Bearer {token}'
 
-          if not expected_id:
-              print('::warning::UPLOADED_ARTIFACT_ID is empty; falling back to name-based artifact matching.', flush=True)
+          if not expected_id.isascii() or not expected_id.isdecimal() or int(expected_id) <= 0:
+              raise SystemExit('::error::Missing or invalid uploaded artifact ID.')
+
+          def visible(payload: object, expected: str) -> bool:
+              if not isinstance(payload, dict) or type(payload.get('total_count')) is not int:
+                  raise ValueError('Invalid artifact response')
+              items = payload.get('artifacts')
+              if not isinstance(items, list) or payload['total_count'] != len(items):
+                  raise ValueError('Incomplete artifact list')
+              ids: list[int] = []
+              for item in items:
+                  if (not isinstance(item, dict) or type(item.get('id')) is not int or item['id'] <= 0
+                          or type(item.get('expired')) is not bool or not isinstance(item.get('name'), str)):
+                      raise ValueError('Invalid artifact entry')
+                  if item['name'] == 'github-pages' and not item['expired']:
+                      ids.append(item['id'])
+              if len(ids) > 1:
+                  raise SystemExit('::error::Multiple active github-pages artifacts. Deployment blocked.')
+              return len(ids) == 1 and str(ids[0]) == expected
 
           delays = (2, 3, 5, 8, 10, 15, 15, 20, 20)
           max_attempts = len(delays) + 1
@@ -280,16 +309,8 @@ jobs:
                   req = urllib.request.Request(url, headers=headers)
                   with urllib.request.urlopen(req, timeout=20) as res:
                       payload = json.loads(res.read().decode('utf-8'))
-                  artifacts = [
-                      item for item in payload.get('artifacts', [])
-                      if item.get('name') == 'github-pages' and not item.get('expired', False)
-                  ]
-                  if expected_id:
-                      matched = [item for item in artifacts if str(item.get('id', '')) == expected_id]
-                  else:
-                      matched = artifacts
-                  if matched:
-                      print(f'github-pages artifact visible (attempt {attempt}/{max_attempts}, count={len(matched)}).', flush=True)
+                  if visible(payload, expected_id):
+                      print(f'github-pages artifact visible (attempt {attempt}/{max_attempts}, count=1).', flush=True)
                       raise SystemExit(0)
                   reason = 'not-indexed-yet'
               except urllib.error.HTTPError as exc:
@@ -313,8 +334,23 @@ jobs:
         id: publish
       - name: Advance successful checkpoint
         if: inputs.mode != 'ui_only'
+        env:
+          PUBLISHED: ${{ steps.update.outputs.publish }}
+          SNAPSHOT_ID: ${{ steps.snapshot.outputs.snapshot_id }}
         run: |
           set -euo pipefail
+          report_mismatch() {
+            local result=$?
+            if [[ "$result" != 0 && "${PUBLISHED:-false}" == true ]]; then
+              local msg="Possible Pages/checkpoint mismatch. Published feed SHA-256 ${SNAPSHOT_ID:-unknown}. Verify changes.json before retrying."
+              printf '::error::%s\n' "$msg"
+              if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+                printf '%s\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
+              fi
+            fi
+            return "$result"
+          }
+          trap report_mismatch EXIT
           cp rollout/changes.pending changes.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -6,6 +6,7 @@ must contain the exact same sequence body. Decisions default to public.
 Publish the latest decision per versioned accession and its prior history
 (at, then id), filtering private decisions before grouping.
 Use --site for rebuilt shards or --published-site for the public Pages snapshot.
+Public workflows require --require-approval. Offline drafts may omit approval fields.
 """
 from __future__ import annotations
 
@@ -46,6 +47,18 @@ class CurationPolicy:
     group: str
     gene: str
 
+    def validate_approval(self, submitted: dt.datetime, *, required: bool) -> None:
+        """Validate declared evidence. Repository rules must enforce reviewer identity."""
+        if required and self.visibility == "public" and not (self.approved_by and self.approved_at):
+            raise ValueError("Public curation requires approved_by and approved_at")
+        if self.approved_at:
+            if not self.approved_by or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", self.approved_at):
+                raise ValueError("Expected approved_by and ISO approval date")
+            approved = dt.date.fromisoformat(self.approved_at)
+            kst = dt.timezone(dt.timedelta(hours=9))
+            if not submitted.astimezone(kst).date() <= approved <= dt.datetime.now(kst).date():
+                raise ValueError("Approval date outside submission and current date (KST)")
+
     @classmethod
     def parse(cls, value: object, source: str) -> CurationPolicy:
         if not isinstance(value, dict):
@@ -76,8 +89,14 @@ class CurationPolicy:
                 raise ValueError(f"{source}: invalid curation.group")
         elif species or group or gene:
             raise ValueError(f"{source}: name corrections require taxonomy")
+        reviewer, date = text("approved_by"), text("approved_at")
+        for key, item in (("approved_by", reviewer), ("approved_at", date)):
+            if key in value and (not item or value[key] != item):
+                raise ValueError(f"{source}: invalid curation.{key}")
+        if len(reviewer) > 100 or re.search(r"[<>\u2028\u2029\u200b-\u200f\u202a-\u202e\ufeff]", reviewer):
+            raise ValueError(f"{source}: invalid curation.approved_by")
         return cls(cast(CurationKind, kind), cast(Visibility, visibility),
-                   text("approved_by"), text("approved_at"), species, group, gene)
+                   reviewer, date, species, group, gene)
 
 
 @dataclass(frozen=True)
@@ -250,8 +269,9 @@ class CurationValidator:
         "acc", "name", "reason", "at", "snapshot", "originalHash", "copyHash", "id"
     )
 
-    def __init__(self, parser: FastaParser | None = None) -> None:
+    def __init__(self, parser: FastaParser | None = None, *, require_approval: bool = False) -> None:
         self._parser = parser or FastaParser()
+        self._require_approval = require_approval
 
     def validate_file(self, path: Path) -> CurationEntry:
         if path.is_symlink():
@@ -284,6 +304,7 @@ class CurationValidator:
         at = dt.datetime.fromisoformat(str(meta["at"]).replace("Z", "+00:00"))
         if at.tzinfo is None:
             raise ValueError(f"{source_name}: meta.at must include a time zone")
+        policy.validate_approval(at, required=self._require_approval)
         return CurationEntry(
             id=str(meta["id"]),
             acc=acc,
@@ -504,9 +525,10 @@ def build(
     site_dir: Path | None,
     check_only: bool,
     *, published_site: bool = False,
+    require_approval: bool = False,
 ) -> dict[str, object]:
     """Backward-compatible facade for scripts and CLI callers."""
-    builder = CurationIndexBuilder()
+    builder = CurationIndexBuilder(validator=CurationValidator(require_approval=require_approval))
     manifest, total_files = builder.build_manifest(curations_dir, visibility_mode, site_dir, published_site=published_site)
     if not check_only:
         builder.write_atomic(manifest, output_path)
@@ -530,8 +552,10 @@ def main() -> None:
     sites.add_argument("--published-site", action="store_true", help="Compare public records to Pages shards")
     sites.add_argument("--site", type=Path, help="Optional rebuilt site/ directory to detect NCBI raw drift")
     parser.add_argument("--check-only", action="store_true", help="Validate files without writing output")
+    parser.add_argument("--require-approval", action="store_true", help="Require public reviewer and approval date")
     args = parser.parse_args()
-    build(args.curations_dir, args.output, args.visibility, args.site, args.check_only, published_site=args.published_site)
+    build(args.curations_dir, args.output, args.visibility, args.site, args.check_only,
+          published_site=args.published_site, require_approval=args.require_approval or args.published_site)
 
 
 if __name__ == "__main__":

@@ -2,3 +2,8 @@
 /curations/ @JackPerMinute
 /curations-index.json @JackPerMinute
 /gold_species.json @JackPerMinute
+/.github/CODEOWNERS @JackPerMinute
+/.github/workflows/* @JackPerMinute
+/*.py @JackPerMinute
+/site/*.py @JackPerMinute
+/site/index.html @JackPerMinute

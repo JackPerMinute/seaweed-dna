@@ -5,6 +5,7 @@ on:
     paths:
       - 'curations/**'
       - 'curations_build.py'
+      - 'workflowSupport.py'
       - 'curations-index.json'
       - '.github/workflows/curations.yml'
       - 'gold_species.json'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'curations/**'
       - 'curations_build.py'
+      - 'workflowSupport.py'
       - 'curations-index.json'
       - '.github/workflows/curations.yml'
   workflow_dispatch:
@@ -30,12 +32,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Validate submissions without writing an index
-        run: python3 -B curations_build.py --visibility public --published-site --check-only
+        run: python3 -B curations_build.py --visibility public --published-site --require-approval --check-only
 
-  # CODEOWNERS approval is enforced at merge by the repository's main branch rules.
+  # Required CODEOWNERS reviews must also be configured in the repository rules.
   publish-index:
     needs: validate
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'JackPerMinute/seaweed-dna' && github.event.repository.private == false && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
     concurrency:
@@ -47,8 +49,10 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: main
+      - name: Record curation input blobs
+        run: python3 -B workflowSupport.py capture curations
       - name: Build the public index from current main and the published snapshot
-        run: python3 -B curations_build.py --visibility public --published-site --output curations-index.json
+        run: python3 -B curations_build.py --visibility public --published-site --require-approval --output curations-index.json
       - name: Commit only a changed public index
         run: |
           set -eu
@@ -60,38 +64,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh public curation index" -- curations-index.json
-          export GIT_TERMINAL_PROMPT=0
-          git_failure_category() {
-            code="$1"; message="$2"
-            if [ "$code" = 124 ] || [ "$code" = 137 ]; then printf 'timeout'; return; fi
-            case "$message" in
-              *"Failed to connect"*|*"Could not connect"*|*"Could not resolve host"*|*"Connection timed out"*|*"Connection reset"*|*"Operation timed out"*|*"returned error: 502"*|*"returned error: 503"*|*"returned error: 504"*) printf 'network' ;;
-              *"non-fast-forward"*|*"fetch first"*) printf 'remote-advanced' ;;
-              *"Authentication failed"*|*"Permission denied"*|*"returned error: 401"*|*"returned error: 403"*) printf 'authorization' ;;
-              *) printf 'git-error' ;;
-            esac
-          }
-          delay=5
-          for attempt in 1 2 3 4; do
-            if diagnostic=$(timeout 30s git push origin HEAD:refs/heads/main 2>&1); then
-              printf 'Curation index published (attempt %s/4).\n' "$attempt"
-              exit 0
-            else
-              code=$?
-            fi
-            category=$(git_failure_category "$code" "$diagnostic")
-            printf '::warning::Curation index push attempt %s/4 failed (%s).\n' "$attempt" "$category"
-            if [ "$attempt" = 4 ] || [ "$category" = authorization ]; then
-              printf '::error::Curation index publication could not be confirmed (%s).\n' "$category"
-              exit 1
-            fi
-            sleep "$delay"
-            if timeout 30s git fetch origin main >/dev/null 2>&1; then
-              if ! git rebase FETCH_HEAD >/dev/null 2>&1; then
-                git rebase --abort >/dev/null 2>&1 || true
-                printf '::error::Curation index rebase failed. Existing remote index preserved.\n'
-                exit 1
-              fi
-            fi
-            delay=$((delay * 2))
-          done
+          python3 -B workflowSupport.py publish curations
