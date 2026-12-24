@@ -146,9 +146,9 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
  #recentPanel .upActions button{font-size:14px;padding:8px;white-space:normal}
  #compare #feedKind{width:100%}
 }
-.fields>label,.fields>.geneField{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px;align-items:center;gap:5px;min-width:0;color:#475368;font-size:13px;line-height:20px}
+.fields>label,.fields>.geneField,#lengthRange>label{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px;align-items:center;gap:5px;min-width:0;color:#475368;font-size:13px;line-height:20px}
 .fields select:not([hidden]),.fields #gOpen{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;color:#293446;padding:0 36px 0 12px;font:inherit;font-size:14px;font-weight:550;line-height:normal;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fields>label::after,.fields>.geneField::after{content:"";position:absolute;right:16px;bottom:20px;width:7px;height:7px;box-sizing:border-box;border:solid var(--blue);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.fields>label::after,.fields>.geneField::after,#lengthRange>label::after{content:"";position:absolute;right:16px;bottom:20px;width:7px;height:7px;box-sizing:border-box;border:solid var(--blue);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
 @media(max-width:620px){.fields select:not([hidden]),.fields #gOpen{font-size:16px}}
 #periodBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 #periodBar label{display:flex;gap:8px;color:#43536a;font-size:14px;min-width:0}
@@ -758,9 +758,13 @@ header .preferences{gap:16px;margin-left:auto}
  #citationInfo .citationBlock{padding:12px}
 }
 /* Responsive length, export and marker controls. */
-#lengthRange{display:grid;min-width:0;gap:5px;grid-template-rows:auto 44px;color:#475368;font-size:13px}
+.filterHead .fields{align-items:start}
+#lengthRange{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px}
+#active .lengthChip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:20px;background:#e4efff;color:#104f9c;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#active .lengthChip::after{content:"×";font-size:18px;line-height:1}
+#active .lengthChip:hover{background:#d5e6ff}
 #lengthLabel{padding-inline-start:13px;font-weight:500}
-#lengthRange>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:center}
+#customLength{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:center}
 #lengthRange input{min-width:0;width:100%;height:44px;padding:0 9px;border:1px solid #d0d9e5;border-radius:12px;background:white;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
 #lengthRange input[aria-invalid=true]{border-color:#b21d2d}
 #lengthRange input::placeholder{color:#606f82;font-size:14px}
@@ -1057,8 +1061,19 @@ header .preferences{gap:16px;margin-left:auto}
 <p data-en="Searches are limited to downloadable records in this index. Full text, live NCBI searches and automatic term translation are unavailable.">이 사이트에서 내려받을 수 있는 공개 서열만 검색합니다. 표제·본문 검색, NCBI 실시간 조회 및 자동 용어 번역은 제공하지 않습니다.</p>
 </div><div class="filterHead"><button data-en="Reset" title="검색어와 필터 초기화" data-en-title="Clear search and filters" id="reset" aria-label="검색어와 필터 초기화" data-en-aria-label="Clear search and filters"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg>초기화</button><details id="filters"><summary data-en="Search filters"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>검색 필터<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span data-en="Group · Genus · Species · Gene · Length">분류군 · 속 · 종 · 유전자 · 길이</span></summary><div class="fields"><label><span data-en="Group">분류군</span><select id="group"></select></label><label><span data-en="Genus">속</span><select id="genus"></select></label><label><span data-en="Species">종</span><select id="species"></select></label><div class="geneField"><span data-en="Gene" id="gLabel">유전자</span><select hidden id="gene"><option data-en="All genes" value="">전체 유전자</option></select><button data-en="All genes" type="button" id="gOpen" aria-haspopup="dialog" aria-controls="genePicker" aria-labelledby="gLabel gOpen">전체 유전자</button></div>
  <div id="lengthRange" role="group" aria-labelledby="lengthLabel">
-  <span id="lengthLabel" data-en="Length (bp)">길이 (bp)</span>
-  <div><input type="text" inputmode="numeric" maxlength="15" id="minBp" aria-label="최소 길이 (bp)" data-en-aria-label="Minimum length (bp)" placeholder="최소" data-en-placeholder="Min" autocomplete="off">
+  <label for="lengthPreset"><span id="lengthLabel" data-en="Length (bp)">길이 (bp)</span>
+   <select id="lengthPreset" aria-controls="customLength">
+    <option value="" data-en="All lengths">전체 길이</option>
+    <option value="short" data-min="1" data-max="499" data-en="&lt; 500 bp · Short fragment">500 bp 미만 · 짧은 단편</option>
+    <option value="barcode" data-min="500" data-max="1999" data-en="500 bp – 2 kb · Barcode / marker">500 bp – 2 kb · 바코드/표준 마커</option>
+    <option value="long" data-min="2000" data-max="9999" data-en="2 – 10 kb · Long gene / LSU">2 – 10 kb · 긴 유전자/LSU</option>
+    <option value="mito" data-min="10000" data-max="99999" data-en="10 – 100 kb · Mitogenome scale">10 – 100 kb · 미토콘드리아급</option>
+    <option value="plastid" data-min="100000" data-max="999999" data-en="100 kb – 1 Mb · Plastid scale">100 kb – 1 Mb · 엽록체급</option>
+    <option value="mega" data-min="1000000" data-en="≥ 1 Mb · Chromosome / mega-scaffold">1 Mb 이상 · 염색체/초대형</option>
+    <option value="custom" data-en="Custom range...">직접 입력...</option>
+   </select>
+  </label>
+  <div id="customLength" hidden><input type="text" inputmode="numeric" maxlength="15" id="minBp" aria-label="최소 길이 (bp)" data-en-aria-label="Minimum length (bp)" placeholder="최소" data-en-placeholder="Min" autocomplete="off">
   <span aria-hidden="true">–</span>
   <input type="text" inputmode="numeric" maxlength="15" id="maxBp" aria-label="최대 길이 (bp)" data-en-aria-label="Maximum length (bp)" placeholder="최대" data-en-placeholder="Max" autocomplete="off"></div>
  </div>
@@ -2512,8 +2527,12 @@ function speciesLabel(name){
  return pair?name+' · '+pair[0]:name
 }
 function updateFilterLabel(f){
- const label=labelQuery({...f,group:groupLabel(f.group),genus:filterName('genus',f.genus),species:speciesLabel(f.species)})
- el('active').textContent=label==='전체'?'':label
+ LengthPicker.sync(f)
+ const {minBp,maxBp,...rest}=f
+ const label=labelQuery({...rest,group:groupLabel(f.group),genus:filterName('genus',f.genus),species:speciesLabel(f.species)})
+ const active=el('active'),length=new SequenceRange({minBp,maxBp}).label()
+ active.textContent=label==='전체'?'':label+(length?' · ':'')
+ if(length)active.append(LengthPicker.chip(length))
 }
 function showKorean(on){
  koVisible=on
@@ -2862,13 +2881,55 @@ class SequenceRange{
  }
  /** @param {object} filters @returns {void} */
  static restore(filters){
-  for(const id of ['minBp','maxBp'])el(id).value=filters[id]||''
+  for(const id of ['minBp','maxBp'])el(id).value=filters[id]??''
+  LengthPicker.sync(filters,true)
  }
  /** @param {object} filters @returns {string} */
  static validate(filters){
   const range=new SequenceRange(filters)
   for(const id of ['minBp','maxBp'])el(id).setAttribute('aria-invalid',String(!range.valid))
   return range.valid?'':tr('길이는 0 이상의 정수로 입력하고 최소값을 최대값 이하로 지정하세요.','Use whole numbers from zero. The minimum cannot exceed the maximum.')
+ }
+}
+
+/** The two bounds are the only length values stored in SWDB1. */
+class LengthPicker{
+ static bind(){
+  const select=el('lengthPreset')
+  select.onchange=()=>{
+   const {min='',max=''}=select.selectedOptions[0].dataset
+   el('minBp').value=min
+   el('maxBp').value=max
+   render()
+  }
+  for(const id of ['minBp','maxBp'])el(id).oninput=render
+ }
+ /** @param {{minBp?:string,maxBp?:string}} filters @param {boolean} restoring */
+ static sync({minBp='',maxBp=''},restoring=false){
+  const select=el('lengthPreset')
+  // Keep custom editing open even at an exact preset or with both bounds cleared.
+  if(restoring||select.value!=='custom'){
+   const match=[...select.options].find(({dataset,value})=>value!=='custom'&&
+    (dataset.min??'')===minBp&&(dataset.max??'')===maxBp)
+   select.value=match?.value??'custom'
+  }
+  el('customLength').hidden=select.value!=='custom'
+  select.title=select.selectedOptions[0].text
+ }
+ /** @param {string} label @returns {HTMLButtonElement} */
+ static chip(label){
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='lengthChip'
+  button.textContent=label
+  button.setAttribute('aria-label',tr('길이 필터 해제','Clear length filter')+' · '+label)
+  button.onclick=()=>{
+   SequenceRange.restore({})
+   render()
+   const panel=el('filters')
+   ;(panel.open?el('lengthPreset'):panel.querySelector('summary')).focus({preventScroll:true})
+  }
+  return button
  }
 }
 
@@ -4569,7 +4630,7 @@ class Typeahead{
  }
 }
 const typeahead=new Typeahead(el('q'),el('suggestions'))
-for(const id of ['minBp','maxBp'])el(id).oninput=render
+LengthPicker.bind()
 for(const id of ['group','genus','species'])el(id).oninput=()=>{cascade();render()}
 function clearFilters(){
  originMode='all'
@@ -5267,6 +5328,7 @@ function restore(f){
  originMode=f.source||'ncbi'
  el('q').value=f.keyword
  SequenceRange.restore(f)
+ if(!el('customLength').hidden)el('filters').open=true
  cascade(f)
  render()
 }
@@ -6316,7 +6378,7 @@ const guideChapters=()=>[
   ['gene','#gSearch,#gModes,#extraGene',tr('유전자 찾기','Find a gene'),
    tr('유전자 이름만으로도 검색할 수 있습니다. 주석 유무는 ‘주석 상태’에서, 식별자와 ORF는 ‘고급 검색’에서 찾습니다.','Search by gene name, filter by annotation status, or use Advanced search for identifiers and ORFs.')],
   ['length','#lengthRange',tr('원하는 길이만 남기세요','Limit by length'),
-   tr('최소와 최대 길이(bp)를 포함해 바로 걸러냅니다. 한쪽만 입력하거나 둘 다 비워도 됩니다. 초기화하면 길이도 지워집니다.','Both limits are inclusive. Enter either bound or leave both blank. Reset clears both limits.')],
+   tr('길이에서 6개 구간 중 하나를 고르거나 ‘직접 입력...’으로 최소·최대(bp)를 입력하세요. 한쪽만 입력해도 되며 경계값을 포함합니다. ×로 길이만 해제합니다.','Choose one of six length ranges or select “Custom range...” to enter either or both limits in bp. Custom limits are inclusive. Use × to clear just the length filter.')],
   ['species','#reset',tr('조건을 처음으로','Clear the search'),
    tr('초기화를 누르면 검색어와 필터가 지워지고 전체 검색으로 돌아갑니다.','Reset clears the search terms and filters.')]
  ]],
@@ -6582,8 +6644,11 @@ function renderSample(run,scene){
   if(scene==='fields'){$('fieldHelp').hidden=false;$('helpControl').setAttribute('aria-expanded','true')}
   const opts={keyword,tab:'전체',species:specific?'Pyropia tenera':'',group:red?'홍조류':''}
   if(scene==='length'){
+   $('lengthPreset').value='custom'
+   $('customLength').hidden=false
    opts.minBp=$('minBp').value='500'
    opts.maxBp=$('maxBp').value='1500'
+   $('active').append(LengthPicker.chip(new SequenceRange(opts).label()))
   }
   const key=JSON.stringify(opts)
   if(!run.results.has(key)){
