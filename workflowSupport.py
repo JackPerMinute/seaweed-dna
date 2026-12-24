@@ -57,6 +57,8 @@ class PublicationGuard:
     INPUTS = {
         "curations": ("curations", "curations_build.py", ".github/CODEOWNERS", "curations-index.json"),
         "silva": ("silva_release.py", "bold_index.py", "bold-index.json", "silva-index.json", "silva-data"),
+        "pr2": ("pr2_release.py", "silva_release.py", "bold_index.py", "bold-index.json",
+                "external/pr2.json", "external/pr2.sha256", "external/pr2.LICENSE.md"),
     }
 
     def __init__(self, scope: str) -> None:
@@ -178,6 +180,8 @@ class DatasetMetadata:
         table = silva_release.verify(json.loads((root / "silva-index.json").read_bytes()))
         regions = table["SSU"] + table["LSU"]
         union = active | {row[2] for row in rows} | {row[1] for row in regions}
+        import pr2_release
+        union.update(row[1] for row in pr2_release.verify()["rows"])
         if len(active) != 758 or not union <= set(index["covered"]):
             raise ValueError("Dataset species disagree with the approved checklist")
         return cls(db["success"], db["counts"], len(rows), len(regions), len(union))

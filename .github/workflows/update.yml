@@ -244,6 +244,9 @@ jobs:
           except Exception:
               raise SystemExit('Inconsistent public status data. Retaining the last successful release.') from None
           PY
+      - name: Verify PR2 provenance and taxonomy against the completed NCBI index
+        if: steps.update.outputs.publish == 'true'
+        run: python3 -B pr2_release.py verify --site rollout/site
       - name: Render Dataset metadata and identify the final release
         id: snapshot
         if: steps.update.outputs.publish == 'true'
