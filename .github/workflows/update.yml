@@ -20,6 +20,7 @@ jobs:
   sync:
     needs: owner-review
     permissions:
+      actions: read
       contents: write
       pages: write
       id-token: write
@@ -242,10 +243,71 @@ jobs:
               raise SystemExit('Inconsistent public status data. Retaining the last successful release.') from None
           PY
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # actions/upload-pages-artifact@v4
+        id: upload_pages
         if: steps.update.outputs.publish == 'true'
         with:
           path: rollout/site
           retention-days: 1
+      - name: Wait for github-pages artifact visibility
+        if: steps.update.outputs.publish == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload_pages.outputs.artifact_id }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, time, urllib.error, urllib.request
+
+          token = os.environ.pop('GITHUB_TOKEN', '').strip()
+          repo = os.environ['GITHUB_REPOSITORY']
+          run_id = os.environ['GITHUB_RUN_ID']
+          expected_id = os.environ.get('UPLOADED_ARTIFACT_ID', '').strip()
+          url = f'https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts?name=github-pages&per_page=10'
+          headers = {
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'seaweed-dna-pages-wait',
+          }
+          if token:
+              headers['Authorization'] = f'Bearer {token}'
+
+          if not expected_id:
+              print('::warning::UPLOADED_ARTIFACT_ID is empty; falling back to name-based artifact matching.', flush=True)
+
+          delays = (2, 3, 5, 8, 10, 15, 15, 20, 20)
+          max_attempts = len(delays) + 1
+          for attempt in range(1, max_attempts + 1):
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=20) as res:
+                      payload = json.loads(res.read().decode('utf-8'))
+                  artifacts = [
+                      item for item in payload.get('artifacts', [])
+                      if item.get('name') == 'github-pages' and not item.get('expired', False)
+                  ]
+                  if expected_id:
+                      matched = [item for item in artifacts if str(item.get('id', '')) == expected_id]
+                  else:
+                      matched = artifacts
+                  if matched:
+                      print(f'github-pages artifact visible (attempt {attempt}/{max_attempts}, count={len(matched)}).', flush=True)
+                      raise SystemExit(0)
+                  reason = 'not-indexed-yet'
+              except urllib.error.HTTPError as exc:
+                  reason = f'http-{exc.code}'
+                  if exc.code in (401, 403):
+                      print(f'::error::github-pages artifact check denied ({reason}).', flush=True)
+                      raise SystemExit(1) from None
+              except (urllib.error.URLError, TimeoutError, OSError):
+                  reason = 'network'
+              except (json.JSONDecodeError, ValueError, KeyError):
+                  reason = 'parse'
+              if attempt < max_attempts:
+                  wait_s = delays[attempt - 1]
+                  print(f'::warning::Waiting for github-pages artifact visibility (attempt {attempt}/{max_attempts}, {reason}); retrying in {wait_s}s.', flush=True)
+                  time.sleep(wait_s)
+          print('::error::github-pages artifact did not become visible in Actions API before deploy-pages.', flush=True)
+          raise SystemExit(1)
+          PY
       - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # actions/deploy-pages@v4
         if: steps.update.outputs.publish == 'true'
         id: publish
