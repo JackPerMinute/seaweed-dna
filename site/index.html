@@ -759,6 +759,30 @@ header .preferences{gap:16px;margin-left:auto}
 }
 /* Responsive length, export and marker controls. */
 .filterHead .fields{align-items:start}
+#qcOption{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:40px;margin-top:6px;color:#354963;font-size:14px;cursor:pointer}
+#qcOption input{flex:none;width:18px;height:18px;accent-color:var(--blue);margin:0}
+#active .lengthChip+.lengthChip{margin-inline-start:4px}
+#coverageSummary{padding:16px 0 20px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#coverageSummary strong{display:block;font-size:clamp(20px,3vw,26px);color:var(--blue);letter-spacing:-.025em;margin-top:3px}
+#coverageSummary .coverageBars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:16px}
+.coverageBars label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;font-size:14px;color:var(--sub)}
+.coverageBars b{font-weight:600;color:var(--ink)}
+.coverageBars progress{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:8px;background:#e9eef4;overflow:hidden;margin-top:4px}
+.coverageBars progress::-webkit-progress-bar{background:#e9eef4}
+.coverageBars progress::-webkit-progress-value{background:var(--bar);border-radius:8px}
+.coverageBars progress::-moz-progress-bar{background:var(--bar);border-radius:8px}
+.coverageBars label:nth-child(1){--bar:#bc4e63}
+.coverageBars label:nth-child(2){--bar:#188269}
+.coverageBars label:nth-child(3){--bar:#9f6a32}
+@media(max-width:810px){#coverageSummary .coverageBars{grid-template-columns:1fr;gap:10px}}
+#ednaTools{min-width:0;max-width:100%}
+#ednaTools summary{width:fit-content;cursor:pointer;border-radius:12px;line-height:22px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--blue);background:#f5f8fc;border:1px solid #dbe4f0}
+#ednaTools[open]{flex-basis:100%}
+#ednaTools p,#ednaStatus{margin:6px 0;font-size:13px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
+#ednaTools button{white-space:normal;min-height:42px;font-size:14px}
+#ednaTools>div{display:flex;flex-wrap:wrap;gap:6px}
+#ednaStatus:empty{display:none}
+@media(max-width:520px){#ednaTools,#ednaTools summary{width:100%;text-align:center;box-sizing:border-box}}
 #lengthRange{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px}
 #active .lengthChip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:20px;background:#e4efff;color:#104f9c;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #active .lengthChip::after{content:"×";font-size:18px;line-height:1}
@@ -871,6 +895,7 @@ header .preferences{gap:16px;margin-left:auto}
  <div id="checkOverview">
   <div class="sheet" role="region" aria-labelledby="dbTitle">
    <h2 data-en="Database status" id="dbTitle">데이터베이스 현황</h2>
+   <div id="coverageSummary" role="status" data-en="Checking species coverage…">통합 확보율 확인 중…</div>
    <dl class="dbMetrics">
     <div><dt data-en="Downloadable NCBI sequences">NCBI 다운로드 가능 서열</dt><dd data-en="Checking…" id="summary">확인 중</dd></div>
     <div><dt data-en="Last update (KST)">최근 반영 시각 (KST)</dt><dd><time data-stamp="success"></time></dd></div>
@@ -1077,11 +1102,17 @@ header .preferences{gap:16px;margin-left:auto}
   <span aria-hidden="true">–</span>
   <input type="text" inputmode="numeric" maxlength="15" id="maxBp" aria-label="최대 길이 (bp)" data-en-aria-label="Maximum length (bp)" placeholder="최대" data-en-placeholder="Max" autocomplete="off"></div>
  </div>
-</div><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
+</div><label id="qcOption"><input type="checkbox" id="excludeQc"><span data-en="Exclude UNVERIFIED &amp; environmental">미검증·환경표현 제외</span></label><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
 <div id="curationTrace" role="status" hidden></div>
 <div id="archiveNote" hidden role="status"><span data-en="The relationship between">2025년판의 </span><i>Hildenbrandia dawsonii</i><span data-en="and the 2026 name"> 기록은 2026년판 </span><i>Hildenbrandia ardreae</i><span data-en=" is under review. The 2025 record is excluded from searches and download totals.">와의 관계를 검토 중입니다. 현재 검색·다운로드 집계에서 제외했습니다. </span><a data-en="View AF534413.1" href="https://www.ncbi.nlm.nih.gov/nuccore/AF534413.1" target="_blank" rel="noopener noreferrer">AF534413.1 원문 보기</a></div>
 <div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p data-en="Project records contain no sequence. Follow the link to download their components.">이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a data-en="View component sequences ↗" target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label data-en="Select all available"><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button data-en="Download all results" id="bulk" disabled>검색 결과 전체 다운로드</button><button data-en="Download selected (0)" id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p data-en="sequences are saved as FASTA in TXT files. Each header identifies its source. The first also contains your search terms, which will be shared with the file." class="fileNote"><span id="sourceInfo">NCBI · BOLD · SILVA · PR2</span> 서열을 FASTA 형식의 TXT로 받습니다. 각 헤더 끝에 출처가, 첫 헤더에 검색 조건이 표시됩니다. 공유 시 검색어도 전달됩니다. <span data-en="BOLD data are provided after release verification." id="originNote">BOLD는 공개 배포본을 확인한 뒤 제공합니다.</span></p><p id="historyMsg" role="status"></p>
-<p id="availability"></p><div id="selectedTools"><button type="button" id="exportCsv" disabled data-en="Results metadata (.csv)">결과 메타데이터 (.csv)</button><span id="csvStatus" role="status"></span><p id="chosenSize" hidden></p><button data-en="Copy selected citations" id="citeSelected" aria-live="polite" hidden>선택 인용 정보 복사</button></div><nav class="paging"><button data-en="Previous" id="prev">이전</button><span id="page" role="status"></span><button data-en="Next" id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
+<p id="availability"></p><div id="selectedTools"><button type="button" id="exportCsv" disabled data-en="Results metadata (.csv)">결과 메타데이터 (.csv)</button><span id="csvStatus" role="status"></span>
+<details id="ednaTools">
+ <summary data-en="eDNA reference">eDNA 레퍼런스</summary>
+ <p data-en="Export selected records, or all results if none are selected. Original bases, including U and gaps, are preserved.">선택 항목이 없으면 검색 결과 전체를 받습니다. U와 갭을 포함한 원본 서열을 유지합니다.</p>
+ <div><button type="button" id="ednaDada" disabled>DADA2 FASTA</button><button type="button" id="ednaQiime" disabled>QIIME2 TSV + FASTA (.zip)</button></div>
+ <span role="status" id="ednaStatus"></span>
+</details><p id="chosenSize" hidden></p><button data-en="Copy selected citations" id="citeSelected" aria-live="polite" hidden>선택 인용 정보 복사</button></div><nav class="paging"><button data-en="Previous" id="prev">이전</button><span id="page" role="status"></span><button data-en="Next" id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
 <p data-en="NCBI last updated" id="updateStamp">NCBI 최근 반영 <time data-stamp="success" data-precision="minute"></time></p>
 <div class="upModes" role="group" aria-label="업데이트 보기" data-en-aria-label="View updates">
 <button data-en="Sequence changes" id="showNew" aria-pressed="true" aria-controls="recentPanel">서열 변경 내역</button><button data-en="Compare previous file" id="showPast" aria-pressed="false" aria-controls="pastPanel">이전 파일 비교</button></div>
@@ -2456,6 +2487,7 @@ class CitationInfoView{
 const datasetSchema=new MetadataSchema(el('seaweed-dataset-jsonld'))
 const citationInfo=new CitationInfoView(el('citationInfo'),datasetSchema)
 function updateMetadata(){
+ SpeciesCoverage.render()
  const both=!boldMissing()&&!svMissing()&&!prMissing()
  datasetSchema.update(db,{
   bold:boldMissing()?undefined:boldRecords.length,
@@ -2526,13 +2558,26 @@ function speciesLabel(name){
  const pair=koVisible&&koreanFor(name)
  return pair?name+' · '+pair[0]:name
 }
+const qcLabel=()=>tr('미검증·환경표현 제외','Exclude UNVERIFIED & environmental')
 function updateFilterLabel(f){
  LengthPicker.sync(f)
- const {minBp,maxBp,...rest}=f
+ const {minBp,maxBp,qc,...rest}=f
  const label=labelQuery({...rest,group:groupLabel(f.group),genus:filterName('genus',f.genus),species:speciesLabel(f.species)})
  const active=el('active'),length=new SequenceRange({minBp,maxBp}).label()
- active.textContent=label==='전체'?'':label+(length?' · ':'')
+ active.textContent=label==='전체'?'':label+(length||qc?' · ':'')
  if(length)active.append(LengthPicker.chip(length))
+ if(qc){
+  const chip=document.createElement('button')
+  chip.type='button';chip.className='lengthChip';chip.textContent=qcLabel()
+  chip.setAttribute('aria-label',tr('필터 해제','Clear filter')+' · '+qcLabel())
+  chip.onclick=()=>{
+   el('excludeQc').checked=false
+   render()
+   const panel=el('filters')
+   ;(panel.open?el('excludeQc'):panel.querySelector('summary')).focus({preventScroll:true})
+  }
+  active.append(chip)
+ }
 }
 function showKorean(on){
  koVisible=on
@@ -2804,6 +2849,49 @@ function setupStatusLists(lists){
  }
 }
 
+class SpeciesCoverage{
+ // Checklist groups for the names without an NCBI taxon. MBRIS 2026, PDF checklist A2:B951.
+ static inactive={"홍조류":["Acanthophora muscoides","Acrochaetium canariense","Acrochaetium inkyui","Acrochaetium microscopicum","Acrochaetium pacificum","Acrochaetium phacelorhizum","Acrochaetium sancti-thomae","Acrochaetium scapae","Acrochaetium terminale","Acrosorium minus","Amphiroa echigoensis","Amphiroa galapagensis","Amphiroa itonoi","Amphiroa misakiensis","Amphiroa pusilla","Antithamnion secundum","Antithamnionella breviramosa","Apoglossum minimum","Ardissonula regularis","Balliella amphiglanda","Balliella subcorticata","Callithamniella pacifica","Callithamnion pinnatum","Callophyllis mageshimensis","Callophyllis palmata","Centroceras distichum","Ceramium borneense","Chondria chejuensis","Chondria lanceolata","Chondria lancifolia","Chondria pellucida","Chondria stolonifera","Chrysymenia barimifolia","Colaconema attenuatum","Colaconema bisporum","Colaconema comptum","Colaconema dictyotae","Colaconema elegans","Colaconema formosanum","Colaconema hyalosiphoniae","Colaconema robustum","Colaconema thuretii","Cryptonemia tuniformis","Dasya scoparia","Erythrotrichia biseriata","Erythrotrichia parietalis","Erythrotrichia reflexa","Erythrotrichia tetraseriata","Eutrichosiphonia sabulosia","Galene scutae","Gelidium microphysa","Gloeophycus koreanus","Grateloupia latissima","Grateloupia prolongata","Griffithsia coacta","Griffithsia heteroclada","Haematocelis zonalis","Helminthocladia yendoana","Herpochondria dentata","Herpochondria pygmaea","Hideophyllum yezoense","Hildenbrandia ardreae","Hydrolithon farinosum","Hydrolithon sargassi","Hypnea esperi","Hypoglossum barbatum","Hypoglossum caloglossoides","Hypoglossum minimum","Hypoglossum simulans","Jania arborescens","Jania nipponica","Jania radiata","Jania yenoshimensis","Kallymenia callophylloides","Kallymenia crassiuscula","Kallymenia oligonema","Kapraunia amplacapilli","Kapraunia morroides","Laurencia composita","Laurencia hamata","Laurencia intercalaris","Laurencia morimotoi","Laurencia pinnata","Laurencia succulenta","Laurencia tropica","Leptofauchea rhodymenioides","Lithophyllum canescens","Lithophyllum dispar","Lithophyllum tumidulum","Lomentaria flaccida","Lomentaria lubrica","Magnephycus simulans","Martensia flammifolia","Melanothamnus notoensis","Melanothamnus porrectus","Mesophyllum crassiusculum","Monosporus inkyui","Neogoniolithon setchellii","Nitophyllum stellatocorticatum","Orthocarpa chejuense","Pachymeniopsis volvita","Palisada amabilis","Palisada capituliformis","Palisada robusta","Phycodrys australasica","Pleonosporium pusillum","Pleonosporium segawae","Pleonosporium tohyamanum","Pneophyllum zostericola","Polysiphonia crassa","Porphyra angusta","Porphyra irregularis","Porphyra okamurae","Porphyra suborbiculata f. latifolia","Predaea bisporifera","Predaea tokidae","Psaromenia stipitata","Pseudopolyneura koreana","Pterothamnion intermedium","Ptilonia okadae","Pyropia crassa","Rhodymenia coacta","Schizoseris bombayensis","Schizoseris subdichotoma","Scinaia flabellata","Scinaia johnstoniae","Scinaia okiensis","Sorella pulchra","Spongites colliculosum","Spongoclonium yagii","Symphyocolax koreanus","Tiffaniella codicola","Tiffaniella suyehiroi","Tsengia nakamurae"],"갈조류":["Agarum clathratum subsp. yakishiriense","Botrytella pacifica","Botrytella parva","Chordaria gracilis","Compsonema sporangiiferum","Corynophlaea globulifera","Corynophlaea verruculiformis","Ectocarpus acutus","Ectocarpus corticulatus","Ectocarpus flagelliferus","Ectocarpus flagelliformis","Ectocarpus penicillatus","Ectocarpus siliculosus var. dasycarpus","Elachista falcata","Eudesme qingdaoensis","Feldmannia indica","Feldmannia rhizoidea","Hincksia onslowensis","Hincksia ovata","Hincksia secunda","Mikrosyphar polysiphoniae","Punctaria projecta","Ralfsia confusa","Ralfsia integra","Saccharina japonica var. ochotensis","Sargassum angii","Sargassum nipponicum","Sargassum pinnatifidum","Sargassum tenuifolium","Spatoglossum latum","Sphacelaria lutea","Stragularia clavata"],"녹조류":["Bryopsis australis","Bryopsis caespitosa","Bryopsis indica","Bryopsis minor","Bryopsis ryukyuensis","Bryopsis stolonifera","Bryopsis triploramosa","Chaetomorpha macrotona","Cladophora oligoclada","Cladophora wrightiana var. minor","Codium spinulosum","Collinsiella cava","Collinsiella japonica","Derbesia indica","Derbesia minima","Derbesia rhizophora","Lychaete japonica var. kajimurae","Microdictyon nigrescens","Monostroma alitorale","Monostroma crassidermum","Monostroma crassissimum","Monostroma grevillei var. arcticum","Monostroma pacificum","Ulothrix implexa","Ulva polyclada","Ulva sublitoralis"]}
+ static compute(roster,sources){
+  const covered=new Set()
+  for(const source of sources)for(const name of source)covered.add(name)
+  const byGroup=new Map()
+  let count=0
+  for(const [name,group] of roster){
+   if(!byGroup.has(group))byGroup.set(group,{count:0,total:0})
+   const item=byGroup.get(group)
+   item.total++
+   if(covered.has(name)){item.count++;count++}
+  }
+  return {count,total:roster.size,byGroup}
+ }
+ static percent(count,total){return total?(100*count/total).toFixed(1)+'%':'—'}
+ static render(){
+  const node=el('coverageSummary')
+  if(!ready||boldMissing()||svMissing()||prMissing()){
+   const failed=[boldStatus,svStatus,prStatus].includes('error')||!ready&&!loadingIndex
+   node.textContent=failed?tr('일부 출처를 확인할 수 없어 통합 확보율을 보류합니다.','Coverage unavailable until all sources are verified.'):tr('통합 확보율 확인 중…','Checking species coverage…')
+   return
+  }
+  const roster=new Map(data.map(d=>[d.query,d.group]))
+  const lists=statusGroups()
+  const fallback=new Map(Object.entries(this.inactive).flatMap(([g,names])=>names.map(n=>[n,g])))
+  for(const [,names] of lists||[])for(const n of names)roster.set(n,fallback.get(n))
+  if(!lists||roster.size!==950||[...roster.values()].some(g=>!groups.includes(g))){
+   node.textContent=tr('종목록과 분류군을 확인할 수 없습니다.','Checklist groups could not be verified.')
+   return
+  }
+  const out=this.compute(roster,[[...pools.keys()].map(d=>d.query),boldBySpecies.keys(),svCounts.keys(),prCounts.keys()])
+  const labels=[['홍조류','Red algae'],['녹조류','Green algae'],['갈조류','Brown algae']]
+  const bars=labels.map(([ko,en])=>{
+   const {count,total}=out.byGroup.get(ko)
+   return '<label><b>'+tr(ko,en)+'</b><span>'+count+' / '+total+' · '+this.percent(count,total)+'</span>'+
+    '<progress value="'+count+'" max="'+total+'"></progress></label>'
+  })
+  node.innerHTML=tr('통합 확보율 · 출처 간 중복 종 제외','Species coverage · unique across sources')+
+   '<strong>'+out.count+' / '+out.total+speciesUnit()+' · '+this.percent(out.count,out.total)+'</strong><div class="coverageBars">'+bars.join('')+'</div>'
+ }
+}
 function renderNCBIStatus(){
  const c=db.counts
  el('scopeBadge').textContent=tr('2026년판 · 950종 중 '+c.verified+'종 일치','2026 checklist · '+c.verified+' of 950 species matched')
@@ -2858,6 +2946,7 @@ async function init(){
  }catch{el('rows').textContent=indexFailure();ready=false}
  loadingIndex=false
  if(ready)startLibrary()
+ SpeciesCoverage.render()
  jobLabels()
  if(!el('checkPanel').hidden)showChecks()
  if(el('revisionSheet').open)curationForm.check()
@@ -2935,13 +3024,14 @@ class LengthPicker{
 
 /** Match explicit gene labels and marker aliases, never arbitrary substrings. */
 class MarkerCatalog{
- static order=['rbcL','COI','ITS','SSU','LSU']
+ static order=['rbcL','COI','psbA','ITS','SSU','LSU']
  static index=new Map()
  /** @param {string} gene @returns {string} */
  static family(gene){
   const key=gene.trim().toUpperCase()
   if(/^RBCL(?:[-_](?:3P|5P|A|B))?$/.test(key))return 'rbcL'
   if(/^COX?[1I](?:[-_](?:3P|5P))?$/.test(key))return 'COI'
+  if(/^PSBA(?:_[12])?$/.test(key))return 'psbA'
   if(/^ITS(?:[12]|1-2)?$/.test(key))return 'ITS'
   if(/^(?:SSU|1[68]S)(?:[ -]?R[DR]NA)?$/.test(key))return 'SSU'
   if(/^(?:LSU|2[368]S)(?:[ -]?R[DR]NA)?$/.test(key))return 'LSU'
@@ -3690,6 +3780,137 @@ class MetadataCsv{
 }
 el('exportCsv').onclick=()=>MetadataCsv.save()
 
+// Two stored ZIP entries avoid multiple-download prompts. CRC is computed in bounded chunks.
+class ReferenceZip{
+ static table=Uint32Array.from({length:256},(_,v)=>{
+  for(let bit=0;bit<8;bit++)v=(v>>>1)^((v&1)?0xedb88320:0)
+  return v
+ })
+ static async crc(file){
+  let value=0xffffffff
+  const reader=file.stream().getReader()
+  try{
+   for(;;){
+    const chunk=await reader.read()
+    if(chunk.done)break
+    for(const b of chunk.value)value=(value>>>8)^this.table[(value^b)&255]
+   }
+  }finally{reader.releaseLock()}
+  return (value^0xffffffff)>>>0
+ }
+ static async pair(fasta,taxonomy){
+  const contents=[],directory=[]
+  let offset=0
+  for(const [name,file] of [['sequences.fasta',fasta],['taxonomy.tsv',taxonomy]]){
+   const local=new DataView(new ArrayBuffer(30)),central=new DataView(new ArrayBuffer(46))
+   local.setUint32(0,0x04034b50,true)
+   local.setUint16(4,20,true)
+   local.setUint16(12,33,true) // 1980-01-01, earliest DOS file date
+   local.setUint32(14,await this.crc(file),true)
+   local.setUint32(18,file.size,true);local.setUint32(22,file.size,true)
+   local.setUint16(26,name.length,true)
+   central.setUint32(0,0x02014b50,true);central.setUint16(4,20,true)
+   new Uint8Array(central.buffer,6,26).set(new Uint8Array(local.buffer,4))
+   central.setUint32(42,offset,true)
+   contents.push(local,name,file);directory.push(central,name)
+   offset+=local.byteLength+name.length+file.size
+  }
+  const index=new Blob(directory),end=new DataView(new ArrayBuffer(22))
+  end.setUint32(0,0x06054b50,true)
+  end.setUint16(8,2,true);end.setUint16(10,2,true)
+  end.setUint32(12,index.size,true);end.setUint32(16,offset,true)
+  return new Blob([...contents,index,end],{type:'application/zip'})
+ }
+}
+class EdnaExport{
+ static rows(matches,selection){
+  return MetadataCsv.rows(matches,selection).filter(downloadable)
+ }
+ static clean(value){
+  return String(value??'').replace(/[;<>\x00-\x1f\x7f\u2028\u2029]+/g,' ').replace(/\s+/g,' ').trim()
+ }
+ static phylum(taxon){
+  if(taxon.group==='갈조류')return 'Ochrophyta'
+  if(taxon.query==='Palmophyllum crassum')return 'Prasinodermophyta'
+  return groupLatin(taxon.group,taxon.query)
+ }
+ static fields(r){
+  const taxon=details(r),species=this.clean(taxon.query)
+  const genus=species.split(' ')[0],phylum=this.clean(this.phylum(taxon))
+  // Keep source prefixes and region identifiers. Escape unsafe ID bytes reversibly.
+  const id=encodeURIComponent(r[0]).replaceAll('%3A',':')
+  if(!id||!genus||!phylum)throw Error()
+  return {id,phylum,genus,species}
+ }
+ static format(r,qiime){
+  const {id,phylum,genus,species}=this.fields(r)
+  if(!qiime)return {id,header:'>Eukaryota;'+[phylum,genus,species,id].join(';'),line:''}
+  return {id,header:'>'+id,line:id+'\tk__Eukaryota; p__'+phylum+'; g__'+genus+'; s__'+species+'\n'}
+ }
+ static estimate(rows,format){
+  const qiime=format==='qiime2'
+  let bytes=qiime?256:0
+  for(const r of rows){
+   const n=r.bold?.length||r[2]
+   bytes+=n+Math.ceil(n/70)+1
+   if(bytes>BYTE_LIMIT)return bytes
+   const {header,line}=this.format(r,qiime)
+   bytes+=enc.encode(header+line).length
+  }
+  return bytes
+ }
+ static async build(rows,format,notice){
+  const qiime=format==='qiime2',seen=new Set(),files=[],taxonomy=['Feature ID\tTaxon\n']
+  let bytes=qiime?256:0
+  for await(const {batch,pack} of sequenceBatches(rows,notice)){
+   const records=[],lines=[]
+   for(const r of batch){
+    const [,seq]=await verifiedEntry(r,pack)
+    const {id,header,line}=this.format(r,qiime)
+    if(seen.has(id))throw Error()
+    seen.add(id)
+    records.push(fas({header,seq}))
+    if(qiime)lines.push(line)
+   }
+   const chunk=new Blob(records),tsv=new Blob(lines)
+   bytes+=chunk.size+tsv.size
+   if(bytes>BYTE_LIMIT)throw Error()
+   files.push(chunk)
+   if(qiime)taxonomy.push(tsv)
+  }
+  const fasta=new Blob(files,{type:'text/plain;charset=utf-8'})
+  return qiime?ReferenceZip.pair(fasta,new Blob(taxonomy)):fasta
+ }
+ static refresh(reset=false){
+  if(reset&&!this.saving)el('ednaStatus').textContent=''
+  el('ednaDada').disabled=el('ednaQiime').disabled=!available||!!this.saving
+ }
+ static async save(format){
+  if(busy||choosing||!available)return
+  const notice=el('ednaStatus')
+  busy=true;this.saving=true;this.refresh()
+  notice.textContent=''
+  try{
+   const rows=this.rows(shown,selected)
+   if(!rows.length)return
+   const bytes=this.estimate(rows,format)
+   if(bytes>BYTE_LIMIT){
+    notice.textContent=tr('1 GB를 초과합니다. 종이나 마커로 범위를 좁히거나 일부 항목을 선택하세요.','Over 1 GB. Filter by species or marker, or select fewer records.')
+    return
+   }
+   if(!await confirmLarge(rows.length,bytes,rows.some(r=>!r[6])))return
+   const file=await this.build(rows,format,notice)
+   if(file.size>BYTE_LIMIT)throw Error()
+   receiveFile(file,format==='qiime2'?'qiime2-reference.zip':'dada2-reference.fasta')
+   notice.textContent=tr('저장 요청 · '+fmt(rows.length)+'건','Download requested · '+fmt(rows.length)+(rows.length===1?' record':' records'))
+  }catch{
+   notice.textContent=tr('서열이나 파일을 검증할 수 없어 저장하지 않았습니다. 범위를 좁혀 다시 시도하세요.','Verification failed. No file saved. Try fewer records.')
+  }finally{busy=false;this.saving=false;this.refresh()}
+ }
+}
+el('ednaDada').onclick=()=>EdnaExport.save('dada2')
+el('ednaQiime').onclick=()=>EdnaExport.save('qiime2')
+
 /** Use the single-record TXT assembly path, including original bases and source attribution. */
 class FastaCopy{
  /** @param {Array} row @param {object} filters @returns {Promise<Blob>} */
@@ -4351,7 +4572,7 @@ function compile(f,parsed=parseFields(f.keyword)){
   return [i]
  })):null
  return r=>{
-  if(!range.includes(r[2]))return false
+  if(!range.includes(r[2])||f.qc&&excludedTitle(r))return false
   if(f.tab==='일치'&&r[9]||f.tab==='바로 받기'&&!r[6]||f.tab==='검토 필요'&&!r[9]||g&&!g.has(curations.geneId(r)))return false
   if(curations.excludedRow(r))return false
   const need=taxa.get(details(r));if(!need)return false
@@ -4359,6 +4580,11 @@ function compile(f,parsed=parseFields(f.keyword)){
   const lc=r.lc||(r.lc=r[0].toLowerCase())
   return need.every(({t,isAcc,isKnownGene})=>isAcc?lc===t||(isKnownGene&&geneSets[curations.geneId(r)].some(v=>v.toLowerCase()===t)):lc.includes(t)||genes[curations.geneId(r)].includes(t))
  }
+}
+// Restrict this opt-in filter to the two audited NCBI title categories.
+function excludedTitle(r){
+ const reason=r[9]&&r[5]<1000?titleFlags.get(r[0]):null
+ return reason==='unverified'||reason==='environmental'
 }
 function filterNCBI(f,parsed){
  if(parsed?.error)return []
@@ -4386,6 +4612,7 @@ const downloadLabel=(n,all=false)=>tr((all?'검색 결과 전체 다운로드':'
 function count(){
  const n=selected.size
  MetadataCsv.refresh()
+ EdnaExport.refresh(true)
  el('total').textContent=searchIssue?tr('검색 조건 확인 필요','Check search settings'):resultTally(shown.length,n)
  const partial=n>0&&n<available
  const bulk=el('bulk'),save=el('save')
@@ -4624,15 +4851,17 @@ class Typeahead{
   const item=this.items[index]
   if(!item)return
   this.close()
-  restore({keyword:'',source:originMode,tab:'전체',species:'',genus:'',group:'',gene:'',...item.filters})
+  restore({keyword:'',source:originMode,qc:filtersNow().qc,tab:'전체',species:'',genus:'',group:'',gene:'',...item.filters})
   el('filters').open=true
   this.input.focus({preventScroll:true})
  }
 }
 const typeahead=new Typeahead(el('q'),el('suggestions'))
 LengthPicker.bind()
+el('excludeQc').onchange=render
 for(const id of ['group','genus','species'])el(id).oninput=()=>{cascade();render()}
 function clearFilters(){
+ if(el('excludeQc'))el('excludeQc').checked=false
  originMode='all'
  el('q').value=''
  SequenceRange.restore({})
@@ -4676,13 +4905,14 @@ function decodeMeta(token){
  if(!/^[\w-]{1,2400}$/.test(token))throw Error()
  const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
  const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
- if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab','p','feed','span','src','dedup','sv','pr',...filterKeys].includes(k)))throw Error()
+ if(!v||typeof v!=='object'||Array.isArray(v)||encodeMeta(v)!==token||!Object.keys(v).every(k=>['s','d','tab','p','feed','span','src','dedup','sv','pr','qc',...filterKeys].includes(k)))throw Error()
  if(!scopeKeys.includes(v.s)||('tab' in v&&!['일치','바로 받기','검토 필요'].includes(v.tab)))throw Error()
  if(typeof v.d!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(v.d)||new Date(v.d.replace(' ','T')+'Z').toISOString().slice(0,19)!==v.d.replace(' ','T'))throw Error()
  if('src' in v&&!['ncbi','refseq','pr2','bold','silva','all'].includes(v.src)||'dedup' in v&&(v.dedup!==1||v.src!=='all')||'feed' in v&&v.src&&v.src!=='ncbi')throw Error()
  if('sv' in v&&(!['dna','rna'].includes(v.sv)||!['silva','all'].includes(v.src))||v.src==='silva'&&!v.sv)throw Error()
  if('pr' in v&&(v.pr!==1||v.src!=='all'||!v.sv))throw Error()
- const filters={tab:v.tab??'전체',source:v.src||'ncbi',unique:!!v.dedup,svMode:v.sv||'dna',legacyTriple:v.src==='all'&&!v.pr,legacyPair:v.src==='all'&&!v.sv}
+ if('qc' in v&&v.qc!==1)throw Error()
+ const filters={tab:v.tab??'전체',source:v.src||'ncbi',qc:v.qc===1,unique:!!v.dedup,svMode:v.sv||'dna',legacyTriple:v.src==='all'&&!v.pr,legacyPair:v.src==='all'&&!v.sv}
  if('span' in v){
   if(!v.feed||v.span!=='30'&&!isoDay(v.span))throw Error()
   filters.span=v.span
@@ -4707,6 +4937,7 @@ async function attachSettings(raw,scope,f,d){
  if(useSV(f))v.sv='rna'
  if(f.source==='all'&&!f.legacyPair&&!f.legacyTriple&&typeof prStatus!=='undefined'&&prStatus==='ready')v.pr=1
  if(f.unique&&f.source==='all')v.dedup=1
+ if(f.qc)v.qc=1
  if(f.tab!=='전체')v.tab=f.tab
  if(f.feed)v.feed=f.feed
  if(f.span)v.span=f.span
@@ -4763,6 +4994,7 @@ function settingsToken(scope,f,d,part){
  if(useSV(f))v.sv='rna'
  if(f.source==='all'&&!f.legacyPair&&!f.legacyTriple&&typeof prStatus!=='undefined'&&prStatus==='ready')v.pr=1
  if(f.unique&&f.source==='all')v.dedup=1
+ if(f.qc)v.qc=1
  if(part)v.p=part
  if(f.tab!=='전체')v.tab=f.tab
  if(f.feed)v.feed=f.feed
@@ -4881,19 +5113,8 @@ async function* chunksFor(rows,job){
  }
  if(batch.length)yield batch
 }
-async function assemble(rows,token,notice,job){
- const signature=shaStream(),fingerprint=shaStream()
- if(token)signature.update(enc.encode('SWDB1.'+token+'\n'))
- const files=[]
- let firstHeader='',pageID=-1,pack=null,strings=[],index=0
- function flush(last){
-  if(!strings.length)return
-  const bytes=enc.encode(strings.join('')),norm=last?bytes.subarray(0,bytes.length-1):bytes
-  if(token)signature.update(norm)
-  fingerprint.update(norm)
-  files.push(new Blob([files.length?bytes:bytes.slice(enc.encode(firstHeader).length)]))
-  strings=[]
- }
+async function* sequenceBatches(rows,notice,job){
+ let index=0
  const savedChunks=new Map()
  async function obtain(batch){
   if(batch[0].pr2)return Pr2Index.pack(batch)
@@ -4909,20 +5130,41 @@ async function assemble(rows,token,notice,job){
  }
  for await(const batch of chunksFor(rows,job)){
   if(job?.stop)throw Error()
+  notice.textContent=(typeof tr==='function'?tr('서열 확인 중 · ','Checking sequences · '):'')+fmt(index)+' / '+fmt(rows.length)
+  const pack=await obtain(batch)
+  yield {batch,pack}
+  index+=batch.length
+ }
+}
+async function verifiedEntry(r,pack,job){
+ const cur=!job?.rawOriginal?activeCuration(r):null
+ const [original,seq]=cur?await CurationExport.apply(cur,r,pack[r[0]]):pack[r[0]]
+ if(remoteId(original)!==r[0]||(r.bold?seq.replaceAll('-',''):seq).length!==r[2]||r.linked&&r.proof!==seq)throw Error()
+ return [original,seq]
+}
+async function assemble(rows,token,notice,job){
+ const signature=shaStream(),fingerprint=shaStream()
+ if(token)signature.update(enc.encode('SWDB1.'+token+'\n'))
+ const files=[]
+ let firstHeader='',strings=[],index=0
+ function flush(last){
+  if(!strings.length)return
+  const bytes=enc.encode(strings.join('')),norm=last?bytes.subarray(0,bytes.length-1):bytes
+  if(token)signature.update(norm)
+  fingerprint.update(norm)
+  files.push(new Blob([files.length?bytes:bytes.slice(enc.encode(firstHeader).length)]))
+  strings=[]
+ }
+ for await(const {batch,pack} of sequenceBatches(rows,notice,job)){
   if(index)flush(false)
-  notice.textContent='서열 확인 중 · '+fmt(index)+' / '+fmt(rows.length)+'건'
-  pack=await obtain(batch)
   for(const r of batch){
-   const cur=!job?.rawOriginal?activeCuration(r):null
-   const [original,seq]=cur?await CurationExport.apply(cur,r,pack[r[0]]):pack[r[0]]
-   if(remoteId(original)!==r[0]||(r.bold?seq.replaceAll('-',''):seq).length!==r[2]||r.linked&&r.proof!==seq)throw Error()
+   const [original,seq]=await verifiedEntry(r,pack,job)
    const header=original+(r.linked?linkedCredit(r.linked):'')+(r.pr2?' | PR2':r.sv?' | SILVA':r.bold?' | BOLD':' | NCBI')
    if(!index)firstHeader=header
    // One extra LF between records, including across cached and remote chunks.
    if(index)strings.push('\n')
    strings.push(fas({header,seq}));index++
   }
-  pack=null
  }
  flush(true)
  const tag=token?' SWDB1.'+token+'.'+signature.end().slice(0,32):''
@@ -5132,10 +5374,11 @@ function downloadOriginal(r){
 }
 const pilot='출처별 원본 등록 기록'
 const filtersNow=()=>({tab:'전체',source:originMode,keyword:el('q').value,
+ qc:!!el('excludeQc')?.checked,
  minBp:el('minBp').value.trim(),maxBp:el('maxBp').value.trim(),
  ...Object.fromEntries(Object.keys(fields).map(k=>[k,el(k).value]))})
 function labelQuery(f){
- return [f.feed?spanLabel(f.span)+' · '+feedTitle(f.feed):'',f.tab==='전체'?'':'이전 범위 '+f.tab,f.keyword,new SequenceRange(f).label(),...Object.keys(fields).map(k=>f[k]&&fieldLabel(k)+' '+(k==='gene'&&MarkerCatalog.selected(f[k])?geneLabel(f[k]):f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')||'전체'
+ return [f.feed?spanLabel(f.span)+' · '+feedTitle(f.feed):'',f.tab==='전체'?'':'이전 범위 '+f.tab,f.keyword,f.qc?qcLabel():'',new SequenceRange(f).label(),...Object.keys(fields).map(k=>f[k]&&fieldLabel(k)+' '+(k==='gene'&&MarkerCatalog.selected(f[k])?geneLabel(f[k]):f[k]==='unknown'?'주석 없음':f[k]))].filter(Boolean).join(' · ')||'전체'
 }
 function tag(h,k){return (h.match(new RegExp('\\['+k+'=([^\\]]+)\\]','i'))||[])[1]||''}
 function describe(r){
@@ -5325,6 +5568,7 @@ function currentFilters(f){
  return {...f,species:taxon.query,genus:f.genus?taxon.genus:''}
 }
 function restore(f){
+ if(el('excludeQc'))el('excludeQc').checked=!!f.qc
  originMode=f.source||'ncbi'
  el('q').value=f.keyword
  SequenceRange.restore(f)
@@ -5707,7 +5951,7 @@ el('nextTaxa').onclick=()=>{taxaLimit+=30;drawDirectory()}
 function goSearch(t,gene='',keyword='',source='ncbi'){
  if(el('speciesSheet').open)el('speciesSheet').close()
  activate(0)
- restore({keyword,source,tab:'전체',species:t?.name||'',genus:'',group:'',gene})
+ restore({keyword,source,qc:filtersNow().qc,tab:'전체',species:t?.name||'',genus:'',group:'',gene})
  el('filters').open=!!t
  el('q').focus({preventScroll:true})
  el('lookup').scrollIntoView({block:'start'})
@@ -6116,13 +6360,18 @@ class DraftStore{
  }
 }
 class DraftPacket{
- static async create({acc,name,reason,at,snapshot},curation,original){
+ static async create(input,curation,original){
+  const {acc,name,reason,at,snapshot}=input
   if(!CurationPolicy.valid(curation)||curation.visibility!=='public'||!reason.trim()||reason.length>1200||
      !name||name.length>160||remoteId(original.split('\n',1)[0])!==acc)throw Error()
   const hash=await digest(original)
   // Keep the SWDB-LAB-1 hash envelope while deriving both files from one source.
   const id=await digest(JSON.stringify([acc,name,reason,at,snapshot,hash,hash]))
   const meta={acc,name,reason,at,snapshot,originalHash:hash,copyHash:hash,id}
+  // Optional sampling context stays local and outside the existing identity hash.
+  for(const key of ['site','depth_m','collected_at','voucher_id']){
+   if(Object.hasOwn(input,key))meta[key]=input[key]
+  }
   return {format:'SWDB-LAB-1',meta,curation,files:{original,copy:original}}
  }
  static async fromSource(r,curation,reason){
@@ -6379,6 +6628,8 @@ const guideChapters=()=>[
    tr('유전자 이름만으로도 검색할 수 있습니다. 주석 유무는 ‘주석 상태’에서, 식별자와 ORF는 ‘고급 검색’에서 찾습니다.','Search by gene name, filter by annotation status, or use Advanced search for identifiers and ORFs.')],
   ['length','#lengthRange',tr('원하는 길이만 남기세요','Limit by length'),
    tr('길이에서 6개 구간 중 하나를 고르거나 ‘직접 입력...’으로 최소·최대(bp)를 입력하세요. 한쪽만 입력해도 되며 경계값을 포함합니다. ×로 길이만 해제합니다.','Choose one of six length ranges or select “Custom range...” to enter either or both limits in bp. Custom limits are inclusive. Use × to clear just the length filter.')],
+  ['qc','#excludeQc',tr('미검증·환경표현 제외','Exclude UNVERIFIED & environmental'),
+   tr('표제에 UNVERIFIED 또는 environmental이 표시된 검토 기록을 결과와 모든 내보내기에서 뺍니다. 환경 변화 표현만으로 오동정을 판단할 수 없습니다. ×로 해제하며 TXT 비교 시 조건을 복원합니다.','Hide records flagged for UNVERIFIED or environmental in NCBI titles from results and exports. Environmental wording alone does not imply misidentification. Clear with ×. TXT comparison restores this filter.')],
   ['species','#reset',tr('조건을 처음으로','Clear the search'),
    tr('초기화를 누르면 검색어와 필터가 지워지고 전체 검색으로 돌아갑니다.','Reset clears the search terms and filters.')]
  ]],
@@ -6397,6 +6648,8 @@ const guideChapters=()=>[
    tr('헤더와 원본 서열을 복사합니다. 원격 NCBI 서열은 확인 후 복사됩니다. 복사가 차단되면 선택된 내용을 직접 복사하세요.','Copy the header and original sequence. On-demand NCBI records are fetched first. If blocked, copy the selected text manually.')],
   ['selected','#exportCsv',tr('메타데이터 표 받기','Download metadata'),
    tr('선택한 기록이 있으면 선택 항목만, 없으면 모든 페이지의 결과를 CSV로 받습니다. 서열은 TXT로 받으세요. 원문 제목이 없으면 해당 칸은 비어 있습니다.','CSV includes selected records or all matching pages when nothing is selected. Missing titles stay blank. Use TXT for sequences.')],
+  ['edna','#ednaTools',tr('eDNA 레퍼런스 받기','Export eDNA references'),
+   tr('선택 항목 또는 전체 검색 결과를 DADA2 FASTA로 받거나 QIIME2 ZIP에서 ID가 같은 taxonomy.tsv와 sequences.fasta를 꺼내세요. 원본 U와 갭은 유지됩니다. 프로젝트 대표 기록은 제외합니다.','Download DADA2 FASTA or unzip QIIME2 taxonomy.tsv and sequences.fasta with matching IDs. Select records or use all results. Original U and gaps are kept. Project records are skipped.')],
   ['selected','#save',tr('선택한 서열만 받기','Download selected records'),
    tr('결과 왼쪽에 체크하면 이 버튼으로 선택한 서열만 모아 받을 수 있습니다.','Select the checkboxes on the left, then download the selected sequences.')],
   ['all','#bulk,#availability',tr('검색 결과 전체 받기','Download all matches'),
@@ -6412,7 +6665,7 @@ const guideChapters=()=>[
   ['directory','#taxaQuery',tr('종 정보에서 찾기','Find a species'),
    tr('학명, 국명 또는 이명으로 원하는 종을 찾아보세요. 종 이름을 누르면 상세 정보가 열립니다.','Search by scientific name, Korean name or synonym. Select a name to open the species profile.')],
   ['directory','#directory .markerBadges',tr('마커로 서열 바로 찾기','Search by marker'),
-   tr('확인된 rbcL, COI, ITS, SSU, LSU를 표시합니다. 배지를 누르면 모든 출처에서 해당 종과 마커의 서열을 찾습니다.','Badges show verified rbcL, COI, ITS, SSU and LSU annotations. Select a badge to search that species and marker across sources.')],
+   tr('확인된 rbcL, COI, psbA, ITS, SSU, LSU를 표시합니다. 배지를 누르면 모든 출처에서 해당 종과 마커의 서열을 찾습니다.','Badges show verified rbcL, COI, psbA, ITS, SSU and LSU annotations. Select a badge to search that species and marker across sources.')],
   ['detail','#taxaFacts dt:nth-of-type(-n+4),#taxaFacts dd:nth-of-type(-n+4)',tr('종 이름과 분류 확인하기','Verify the taxon'),
    tr('기준 학명, 속, NCBI 학명과 확인된 이명을 살펴볼 수 있습니다.','Check the checklist name, genus, NCBI name and verified synonyms.')],
   ['detail','#speciesLinks',tr('공식 사이트에서 학명 확인','Look up a name'),
@@ -6467,6 +6720,8 @@ const guideChapters=()=>[
    tr('SWDB-LAB-1 JSON을 내려받아 별도로 검토를 요청하세요. 저장이나 백업만으로 공개되지는 않습니다.','Download the SWDB-LAB-1 JSON for separate review. Saving or exporting a draft does not publish it.')]
  ]],
  [tr('데이터베이스 현황 확인하기','Database status'),'database',[
+  ['status','#coverageSummary',tr('통합 확보율과 분류군별 막대','Overall and group coverage'),
+   tr('950종 중 한 출처 이상에서 서열을 확보한 종을 한 번씩 셉니다. 막대는 홍조류·녹조류·갈조류 각 목록에서 수록 종의 비율입니다.','Each of the 950 species counts once if any source has sequences. Bars show the share covered within red, green and brown algae.')],
   ['status','.dbMetrics',tr('DB 현황 살펴보기','Inspect the database snapshot'),
    tr('내려받을 수 있는 서열 수와 마지막 반영 시각입니다. 시각은 한국 시간 기준입니다.','Check the downloadable sequence count and the last update time in KST.')],
   ['about','#coverageDetails > summary',tr('출처별 수록 현황 펼치기','Expand coverage by source'),
@@ -6633,16 +6888,20 @@ function renderSample(run,scene){
   text('total',resultTally(kind==='exclude'?0:1,0))
   text('rows','')
  }else if(section===0){
-  const filtering=['length','filter','names','red','species'].includes(scene)
+  const filtering=['qc','length','filter','names','red','species'].includes(scene)
   const specific=scene==='species',red=specific||scene==='red'
   $('filters').open=filtering
+  $('excludeQc').checked=scene==='qc'
+  if(scene==='qc')$('active').textContent=qcLabel()
+  $('ednaTools').open=scene==='edna'
+  $('ednaDada').disabled=$('ednaQiime').disabled=false
   const choices=red?['Rhodophyta · 홍조류',specific?'Pyropia · 돌김속':'전체 속',specific?'Pyropia tenera · 참김':'전체 종']:['전체 분류군','전체 속','전체 종']
   ;['group','genus','species'].forEach((id,i)=>$(id).replaceChildren(new Option(choices[i].startsWith('전체 ')?allFilter(id):choices[i])))
   const field='Undaria pinnatifida[Organism] AND rbcL[Gene Name]'
   const keyword=({korean:'미역',accession:'PX555716.1',fields:field,downloads:'Sphacelaria rigidula'})[scene]??(filtering||scene==='search'?'':'미역 rbcL')
   $('q').value=keyword
   if(scene==='fields'){$('fieldHelp').hidden=false;$('helpControl').setAttribute('aria-expanded','true')}
-  const opts={keyword,tab:'전체',species:specific?'Pyropia tenera':'',group:red?'홍조류':''}
+  const opts={keyword,qc:scene==='qc',tab:'전체',species:specific?'Pyropia tenera':'',group:red?'홍조류':''}
   if(scene==='length'){
    $('lengthPreset').value='custom'
    $('customLength').hidden=false
@@ -6737,7 +6996,7 @@ function renderSample(run,scene){
  }else{
   $('coverageDetails').open=scene==='status'
   $('operations').open=['operations','review'].includes(scene)
-  for(const id of ['citationInfo','criteria','boldInfo','svInfo','pr2Info','mbrisInfo','summary','integrity']){
+  for(const id of ['coverageSummary','citationInfo','criteria','boldInfo','svInfo','pr2Info','mbrisInfo','summary','integrity']){
    const fresh=el(id)
    if(fresh)$(id).replaceWith(fresh.cloneNode(true))
   }
@@ -6981,6 +7240,7 @@ function refreshLanguage(){
  if(!indexed)return
  showKorean(koVisible)
  renderNCBIStatus()
+ SpeciesCoverage.render()
  renderBoldCoverage()
  showBoldRelease()
  svCoverage()
