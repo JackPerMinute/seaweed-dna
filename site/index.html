@@ -40,13 +40,13 @@ main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-b
  article>a,article>span{min-width:0;overflow-wrap:anywhere}
  article>span:nth-of-type(2){word-break:keep-all}
  article>span:nth-of-type(3){white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:14px;border-radius:10px}#rows:only-child{padding:14px}
-@media(max-width:900px){article{grid-template-columns:44px minmax(0,1fr) 9rem}article>span:first-of-type{grid-column:2/-1}article a{grid-column:2}article>.rowActions{grid-column:3;grid-row:2}article>span:nth-of-type(2){grid-column:2}article details{grid-column:2/-1}.filters select{flex:1;min-width:0}aside #bulk{order:3;width:100%}aside{gap:6px}#sync{left:0;right:auto}header>div{display:block}header details{width:fit-content}main{padding-top:18px}section{padding:0 12px}#q{font-size:16px}.filters{margin:16px 0 0}article{gap:4px;font-size:14px}article button,#save{padding:0 9px}article a{font-size:13px}#total,aside label{font-size:13px}h1{font-size:19px}}
-@media(max-width:380px){article{grid-template-columns:36px minmax(0,1fr) 108px}article label{margin-left:-6px}article>.rowActions{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}#save{width:100%;order:4}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#compare summary{font-weight:600}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}.bigStats,:is(#stats,#boldStats),.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,:is(#stats,#boldStats)>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}:is(#stats,#boldStats){grid-template-columns:repeat(4,1fr)}:is(#stats,#boldStats) b{font-size:20px;color:#152030}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){:is(#stats,#boldStats){grid-template-columns:1fr 1fr}.bigStats>div,:is(#stats,#boldStats)>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
-#choices{border:0;padding:0;margin:0;min-width:0}#choices label{margin:6px 0;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;background:#f5f7fa;border-radius:12px;padding:10px 12px;font-size:14px}#choices label:has(:checked){background:#edf5ff;box-shadow:inset 0 0 0 1px #86b5f6}#choices input{margin:0;width:18px;height:18px;accent-color:var(--blue)}#choices legend{font-weight:600}.fileNote,#fileMsg,#historyInfo,#historyMsg{font-size:13px;color:#485b70;margin:0 0 12px}#historyMsg:empty{display:none}#clearHistory{background:none;padding:0 5px;font-size:13px}#scope{white-space:pre-wrap}
+@media(max-width:900px){article{grid-template-columns:44px minmax(0,1fr) 9rem}article>span:first-of-type{grid-column:2/-1}article a{grid-column:2}article>.rowActions{grid-column:3;grid-row:2}article>span:nth-of-type(2){grid-column:2}article details{grid-column:2/-1}.filters select{flex:1;min-width:0}#sync{left:0;right:auto}header>div{display:block}header details{width:fit-content}main{padding-top:18px}section{padding:0 12px}#q{font-size:16px}.filters{margin:16px 0 0}article{gap:4px;font-size:14px}article button,#save{padding:0 9px}article a{font-size:13px}#total,aside label{font-size:13px}h1{font-size:19px}}
+@media(max-width:380px){article{grid-template-columns:36px minmax(0,1fr) 108px}article label{margin-left:-6px}article>.rowActions{grid-column:2/-1;grid-row:4}article a{grid-column:2/-1}}.fields{display:grid;grid-template-columns:1fr 1.4fr .85fr .85fr;gap:12px}.fields label{display:grid;min-width:0;color:#475368;font-size:13px}.fields select{width:100%;min-width:0}#active{font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-top:10px}#reset{margin-left:auto}#all:disabled{opacity:.5}@media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}@media(max-width:620px){.filters{margin-bottom:0}#filters{margin-top:-44px;margin-right:78px}#filters[open]{margin-right:0}#filters summary{width:fit-content;font-size:13px}#filters[open] summary{max-width:calc(100% - 74px)}.fields{grid-template-columns:1fr}#q{font-size:16px;padding-left:40px;padding-right:8px}.search svg{left:12px}#active{margin-top:3px}main{padding-top:10px}#reset{z-index:1}article{overflow-wrap:anywhere}}#compare{margin:0 0 12px;border-top:1px solid var(--line)}.compare-body{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere}.filegrid{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filegrid label{flex:1 1 260px;min-width:0;display:grid;background:#f4f7fa;border-radius:12px;padding:12px}.filegrid input{min-width:0;width:100%;height:44px}.filegrid input::file-selector-button{height:42px;border:0;border-radius:9px;color:var(--blue);background:#e4ebf8}#diff:enabled{background:var(--blue);color:white}#report details{border-top:1px solid var(--line);margin-top:8px}#report details div{padding:8px 0}#hint,#scope{color:#375269}#compare summary{font-weight:600}#report summary{line-height:1.5;padding:12px 0}@media(max-width:620px){.compare-body{padding:12px}}#q{font-family:inherit;line-height:24px;padding-block:15px;min-height:56px;max-height:158px;resize:none;color:inherit}#guide{text-align:center;font-size:13px;color:#475368;margin:8px auto;word-break:keep-all}article em{overflow-wrap:anywhere}.bigStats,:is(#stats,#boldStats),.meter{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bigStats>div,:is(#stats,#boldStats)>div{display:grid;gap:4px;color:#465366;font-size:14px;padding:12px 16px;background:#f5f7fa;border-radius:12px}.bigStats strong{font-size:30px;color:#162335;line-height:1.25}.bigStats>div:last-child{background:#edf5ff}#polled,#percent{color:var(--blue)}.meter{grid-template-columns:1fr auto;align-items:center;margin:12px 0}.meter progress{width:100%;height:10px;appearance:none;-webkit-appearance:none;border-radius:8px;background:#e4ebf3;border:0;overflow:hidden}progress::-webkit-progress-bar{background:#e4ebf3}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}:is(#stats,#boldStats){grid-template-columns:repeat(4,1fr)}:is(#stats,#boldStats) b{font-size:20px;color:#152030}#sources{color:#435166;font-size:14px}#sources p{margin:9px 0}@media(max-width:650px){:is(#stats,#boldStats){grid-template-columns:1fr 1fr}.bigStats>div,:is(#stats,#boldStats)>div{padding:10px;font-size:13px}.bigStats strong{font-size:24px}.pilotLine{font-size:13px}}[hidden]{display:none!important}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin:0 auto 22px;border-bottom:1px solid #cbd2db}.modes button{color:#536172;background:transparent;border-radius:0;font-size:clamp(16px,2vw,20px);min-height:54px;border-bottom:3px solid transparent;padding:0 4px}.modes [aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}#compare{border:0}#compare h2{display:flex;gap:10px;align-items:center;font-size:18px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}#compare h2 span{display:inline-grid;place-items:center;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:15px;width:28px;height:28px}#compare h2:first-of-type{border:0;margin-top:0;padding-top:8px}#report:empty:before{content:'파일과 조건을 확인한 뒤 비교를 실행해 주세요.'}#scope{white-space:pre-line}#compare input:focus-visible{outline-offset:1px}@media(max-width:620px){.modes{margin-bottom:12px}#compare .filegrid label{width:100%}#compare nav button{width:100%}#compare h2{font-size:17px}#compare p{font-size:14px}}
+#choices{border:0;padding:0;margin:0;min-width:0}#choices label{margin:6px 0;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;background:#f5f7fa;border-radius:12px;padding:10px 12px;font-size:14px}#choices label:has(:checked){background:#edf5ff;box-shadow:inset 0 0 0 1px #86b5f6}#choices input{margin:0;width:18px;height:18px;accent-color:var(--blue)}#choices legend{font-weight:600}.fileNote,#fileMsg,#historyInfo,#historyMsg{font-size:13px;color:#485b70;margin:0 0 12px}#historyMsg:empty{display:none}#clearHistory{display:block;margin-top:8px;background:none;padding:0 5px;font-size:13px}#scope{white-space:pre-wrap}
 #chosenSize{color:#145ba9;font-size:14px;margin:6px 0}#availability{color:#405268;font-size:14px;margin:8px 0;overflow-wrap:anywhere}#rows{overflow-wrap:anywhere}article .remote{grid-column:6;grid-row:1;line-height:1.45;padding-block:12px}.anno{white-space:pre-wrap;max-height:240px;overflow:auto;background:#f5f7fa;padding:10px}.paging{justify-content:center;margin:8px auto}dialog{max-width:min(92vw,400px);border:1px solid var(--line);border-radius:20px;color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#16233469;backdrop-filter:blur(5px)}dialog h2{font-size:20px;margin:0}dialog nav{justify-content:flex-end}#go{background:var(--blue);color:white}@media(max-width:900px){article .remote{grid-column:3;grid-row:2}}@media(max-width:380px){article .remote{grid-column:2/-1;grid-row:4}}#historyInfo{margin-top:10px}#partsPanel{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;overflow-wrap:anywhere;margin:12px 0}#partsPanel h2{margin:2px}#partsList,#planRows{overflow-y:auto;max-height:31vh;margin:4px 0;padding:0 4px;list-style:none}#partsList li,#planRows details{padding:9px 0;border-bottom:1px solid var(--line);margin:0;font-size:14px}#partsList span{display:block}#partsList button{margin:5px 6px 0 0}#splitInfo{font-size:14px;line-height:1.5}#planRows summary{display:block;white-space:normal;overflow-wrap:anywhere}#planRows summary::before{content:'▸ '}#planRows details[open] summary::before{content:'▾ '}#approve{max-height:90dvh;overflow:auto}#approve nav{position:sticky;bottom:0;background:white;padding-block:8px}#folderBox{display:block}#folderBox[hidden]{display:none}#folderSave{width:18px;height:18px;vertical-align:middle}#partsPanel[hidden],#splitInfo[hidden]{display:none}@media(max-width:480px){#approve{padding:12px}#partsPanel button,#approve button{min-height:44px}} :is(#stats,#boldStats){grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}:is(#stats,#boldStats) span{white-space:normal;overflow-wrap:anywhere}
 .fields{grid-template-columns: .8fr 1fr 1.35fr 1fr}
 #gNotice:empty{display:none}#gNotice{margin-top:10px;font-size:13px;color:#435166}
-#genePicker{width:min(94vw,454px);max-width:none;max-height:94dvh;padding:18px;box-shadow:0 20px 70px #10264b28}
+:is(#genePicker,#exportPicker){width:min(94vw,454px);max-width:none;max-height:94dvh;padding:18px;box-shadow:0 20px 70px #10264b28}
 #genePicker[open]{display:flex;flex-direction:column;gap:10px}
 .gHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #gSearch{min-height:46px;flex:none;width:100%;padding:0 15px;border-radius:16px;border:1px solid #c5cdd8;background:#f6f8fb;color:#182534;font-size:16px}
@@ -58,10 +58,10 @@ main{padding:32px 0}small{display:block;text-align:center;color:#535f71;margin-b
 #gList button{width:100%;background:white;color:#1e2e44;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;text-align:left;overflow-wrap:anywhere}
 #gList button:hover,#gList button:focus-visible,#gList button[aria-pressed=true]{background:#edf4ff;color:var(--blue)}
 #gList span{font-size:13px;color:#455b77;white-space:nowrap;font-weight:400}
-#gClose,#gAll,#gList .more{background:transparent;color:var(--blue);padding:0 6px}
+#gClose,#exportClose,#gAll,#gList .more{background:transparent;color:var(--blue);padding:0 6px}
 #gList .more{justify-content:center}
 @media(max-width:900px){.fields{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.fields{grid-template-columns:1fr}#filters{margin:0}#filters[open] summary{max-width:none}#genePicker{padding:12px;gap:6px}#gModes button{font-size:13px}#genePicker[open]{gap:7px}}
+@media(max-width:620px){.fields{grid-template-columns:1fr}#filters{margin:0}#filters[open] summary{max-width:none}:is(#genePicker,#exportPicker){padding:12px;gap:6px}#gModes button{font-size:13px}#genePicker[open]{gap:7px}}
 @media(max-height:510px){#genePicker[open]{gap:3px;padding:8px}#gInfo{display:none}#gList{min-height:82px}}
 .filterHead{display:flow-root;position:relative;margin:8px 0 2px}
 .filterHead #reset{position:absolute;right:0;top:0;min-height:44px}
@@ -90,7 +90,7 @@ article>span:first-of-type{overflow-wrap:anywhere;min-width:0}
 #fieldHelp p{margin:6px 0 10px}#fieldHelp code{display:block;padding:10px;border-radius:10px;background:#eff4fc;color:#173a6b;white-space:normal}
 #searchIssue:not(:empty){border-left:3px solid #ad5715;color:#783f08;background:#fff5e6;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.6}
 aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
-@media(max-width:720px){aside #save{order:4;width:100%}}
+
 :is(#stats,#boldStats)>div.withRoster{padding-bottom:51px}
 :is(#stats,#boldStats) .statusList{position:absolute;right:5px;bottom:3px;display:grid;place-items:center;min-width:55px;min-height:44px;padding:0 4px;background:transparent}
 :is(#stats,#boldStats) .statusList span{border-radius:18px;background:#e1edfc;color:#0757aa;line-height:22px;padding:3px 12px;font-size:13px;font-weight:650}
@@ -118,6 +118,8 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
 
 .upModes,.upActions,.upLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .upModes{margin:0 0 16px;justify-content:center}
+#week,#pastPanel>small{text-align:left}
+@media(max-width:420px){.upModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
 .upModes button{border-radius:24px;background:transparent;color:#405268;font-size:15px;padding:8px 16px;min-height:44px}
 .upModes button[aria-pressed=true]{background:#e0edff;color:#054da6}
 .upLine{justify-content:space-between}
@@ -142,7 +144,7 @@ aside button:focus-visible{outline:3px solid #1759ac;outline-offset:3px}
  #feedList>div{grid-template-columns:minmax(0,1fr) auto;gap:3px}
  #feedList label{grid-row:2;grid-column:1/-1}
  #feedList a{grid-row:1;grid-column:2}
- .upActions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .upActions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
  #recentPanel .upActions button{font-size:14px;padding:8px;white-space:normal}
  #compare #feedKind{width:100%}
 }
@@ -252,7 +254,9 @@ header>div,.searchAid,#helpControl,.filterHead #reset,.filterHead #filters>summa
 article .taxonLink{display:inline;padding:4px 0;background:transparent;color:#114e8a;font-size:inherit;font-weight:550;min-height:32px;text-align:left;overflow-wrap:anywhere}
 article .taxonLink:hover i{text-decoration:underline}
 article .taxonLink span{font-style:normal;color:var(--blue)}
-.localRev{margin-bottom:12px}
+.recordActions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.recordActions button,.svMatches button{min-height:44px;padding:6px 12px;line-height:1.4}
+@media(max-width:480px){.recordActions button{width:100%}}
 .hub{--ink:#192b42;--sub:#53657a;color:var(--ink);overflow-wrap:anywhere;letter-spacing:-.015em;font-size:15px}
 .hub .switches{margin:0 auto 20px;display:grid;width:fit-content;max-width:100%;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;background:#e8ecf2;padding:3px}
 .hub .switches button{background:none;color:#47596f;min-height:39px;padding:0 18px;white-space:nowrap}
@@ -661,12 +665,14 @@ body:has(#walk[open]) #guideOpen{visibility:hidden}
 article>a small{margin:0;text-decoration:none;font-size:12px;line-height:1.3;text-align:left;color:#50647d}
 article>a:has(small){line-height:1.5;align-self:center}
 article .rowActions [data-index]{padding:0 6px}
-.citation,#citeSelected{color:var(--blue);background:transparent;min-height:40px;padding:0 8px;font-size:14px}
-#citeSelected{margin:0 0 0 3px;padding:0 3px}
-#selectedTools{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.citation,aside #citeSelected{color:var(--blue);background:transparent;min-height:44px;padding:0 8px;font-size:14px}
+.recordActions .citation{background:#e9eff9;padding:6px 12px}
 #sourceChoice,:is(#citeFallback,#fastaFallback){width:min(94vw,450px);max-width:94vw;max-height:93dvh;background:#fcfdff;border:1px solid #fff8;border-radius:20px;box-shadow:0 14px 70px #12294735;padding:20px 23px;color:#1d3046;overflow:auto;margin:auto}
 #sourceChoice::backdrop,:is(#citeFallback,#fastaFallback)::backdrop{background:#0b1b364d}
 :is(#citeFallback,#fastaFallback){width:min(94vw,620px)}
+:is(#citeFallback,#fastaFallback) form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+:is(#citeFallback,#fastaFallback) p{margin:0}
+:is(#citeFallback,#fastaFallback) button{justify-self:end}
 :is(#citeFallback,#fastaFallback) textarea{width:100%;height:min(54dvh,480px);font:inherit;font-size:15px;line-height:1.6;overflow-wrap:anywhere;color:inherit;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px}
 #sourceChoice h2{font-size:22px;letter-spacing:-.04em;margin:2px 0 5px}
 #sourceChoice p{font-size:14px;margin:6px 0 16px;line-height:1.6;color:#485b74;word-break:keep-all}
@@ -702,7 +708,8 @@ article .rowActions [data-index]{padding:0 6px}
 }
 
 #sourceBar{max-width:588px}
-#originOptions{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#originOptions{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#originOptions label:first-child{grid-column:1/-1;grid-auto-flow:column;justify-content:center;align-items:center;gap:8px;min-height:44px}
 #originOptions label{padding:6px 2px;min-width:0}
 #sourceChoice #svFormat{margin:17px 0 0}
 #svFormat legend{font-size:15px;font-weight:650;margin-bottom:8px}
@@ -724,7 +731,7 @@ article .rowActions [data-index]{padding:0 6px}
  #sourceBar b{font-size:12px}
  #originOptions label{font-size:14px}
 }
-@media(max-width:375px){#originOptions{grid-template-columns:repeat(2,minmax(0,1fr))}#originOptions label{min-height:48px}}
+@media(max-width:449px){#originOptions{grid-template-columns:repeat(2,minmax(0,1fr))}#originOptions label{min-height:48px}}
 /* Display language and Korean taxon names are independent preferences. */
 header .brandText{min-width:0}
 header .subtitle{font-size:13px;color:#52677e;margin:1px 0 0 44px}
@@ -757,11 +764,25 @@ header .preferences{gap:16px;margin-left:auto}
  :lang(en) #q{font-size:16px}
  #citationInfo .citationBlock{padding:12px}
 }
+/* Reserve room for the English count and action labels on narrow screens. */
+#statusDialog .stBar small,#statusEntries small{text-align:left;margin-bottom:0}
+@media(max-width:620px){
+ #coverageDetails:lang(en) :is(#stats,#boldStats)>div{grid-template-columns:minmax(0,1fr) 90px 76px 36px;gap:4px}
+ #coverageDetails:lang(en) :is(#stats,#boldStats)>div>span{word-break:normal;padding-left:0}
+ #coverageDetails:lang(en) :is(#stats,#boldStats) .statusList span{padding-inline:7px}
+}
+@media(max-width:420px){
+ #coverageDetails:lang(en) .bigStats{grid-template-columns:minmax(0,1fr)}
+ #coverageDetails:lang(en) :is(#stats,#boldStats)>div{grid-template-columns:minmax(0,1fr) 76px 36px;gap:2px 6px;padding-block:8px}
+ #coverageDetails:lang(en) :is(#stats,#boldStats) b{grid-area:2/1;text-align:left}
+ #coverageDetails:lang(en) :is(#stats,#boldStats) .statusList{grid-area:1/2/3/3}
+ #coverageDetails:lang(en) :is(#stats,#boldStats) .infoBtn{grid-area:1/3/3/4}
+}
 /* Responsive length, export and marker controls. */
 .filterHead .fields{align-items:start}
 #qcOption{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:40px;margin-top:6px;color:#354963;font-size:14px;cursor:pointer}
 #qcOption input{flex:none;width:18px;height:18px;accent-color:var(--blue);margin:0}
-#active .lengthChip+.lengthChip{margin-inline-start:4px}
+#active:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #coverageSummary{padding:16px 0 20px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 #coverageSummary strong{display:block;font-size:clamp(20px,3vw,26px);color:var(--blue);letter-spacing:-.025em;margin-top:3px}
 #coverageSummary .coverageBars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:16px}
@@ -775,14 +796,31 @@ header .preferences{gap:16px;margin-left:auto}
 .coverageBars label:nth-child(2){--bar:#188269}
 .coverageBars label:nth-child(3){--bar:#9f6a32}
 @media(max-width:810px){#coverageSummary .coverageBars{grid-template-columns:1fr;gap:10px}}
-#ednaTools{min-width:0;max-width:100%}
-#ednaTools summary{width:fit-content;cursor:pointer;border-radius:12px;line-height:22px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--blue);background:#f5f8fc;border:1px solid #dbe4f0}
-#ednaTools[open]{flex-basis:100%}
-#ednaTools p,#ednaStatus{margin:6px 0;font-size:13px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
-#ednaTools button{white-space:normal;min-height:42px;font-size:14px}
-#ednaTools>div{display:flex;flex-wrap:wrap;gap:6px}
-#ednaStatus:empty{display:none}
-@media(max-width:520px){#ednaTools,#ednaTools summary{width:100%;text-align:center;box-sizing:border-box}}
+#lookup aside{gap:8px 16px}
+#historyTitle{margin-right:auto}
+#localHistory>.sheet>.spread{gap:8px}
+@media(max-width:480px){#historyTitle{flex-basis:100%}#localHistory>.sheet>.spread button{flex:1}}
+.downloadActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(160px,.7fr);gap:8px;width:100%}
+.downloadActions button,#exportPicker button{min-height:44px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#exportOpen:not(:disabled),#exportPicker .exportBlock button:not(:disabled){color:var(--blue);background:#f1f6fe;border:1px solid #dce8f7}
+#exportPicker{overscroll-behavior:contain}
+#exportPicker[open]{display:flex;flex-direction:column}
+#exportPicker .gHead{flex:none}
+#exportClose{flex:none;min-width:44px}
+#exportBody{overflow:auto;overscroll-behavior:contain;padding:0 4px 4px}
+#exportSummary{background:#f5f7fa;border-radius:12px;padding:12px;margin:8px 0 2px}
+#exportPicker p,#exportPicker [role=status]{font-size:14px;line-height:1.5;margin:0;color:#485b70}
+#exportPicker #exportFilters{font-size:13px;margin-top:3px;white-space:pre-wrap;max-height:6em;overflow:auto}
+.exportBlock{display:grid;gap:8px;padding-top:14px}
+.exportBlock+.exportBlock{margin-top:14px;border-top:1px solid var(--line)}
+.exportBlock h3{font-size:16px;margin:0}
+.exportBlock [role=status]:empty{display:none}
+#exportPicker :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){.downloadActions{grid-template-columns:1fr}.downloadActions button{padding:6px 10px}#lookup aside{gap:8px}
+ #lookup aside:has(>#citeSelected)>label{width:100%}
+ #lookup aside>#citeSelected{font-size:13px;padding:0 6px;background:#f1f6fe}
+ #lookup aside:has(>#citeSelected) #total{flex:1;min-width:90px}
+}
 #lengthRange{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px}
 #active .lengthChip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:20px;background:#e4efff;color:#104f9c;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #active .lengthChip::after{content:"×";font-size:18px;line-height:1}
@@ -792,16 +830,13 @@ header .preferences{gap:16px;margin-left:auto}
 #lengthRange input{min-width:0;width:100%;height:44px;padding:0 9px;border:1px solid #d0d9e5;border-radius:12px;background:white;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
 #lengthRange input[aria-invalid=true]{border-color:#b21d2d}
 #lengthRange input::placeholder{color:#606f82;font-size:14px}
-#selectedTools{gap:6px 12px}
-#csvStatus{font-size:13px;color:var(--sub)}
-#exportCsv{font-size:14px;background:#f5f8fc;border:1px solid #dbe4f0}
-.rowActions{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}
-.rowActions button{width:100%;min-height:38px;line-height:1.25;white-space:normal}
+.rowActions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.rowActions button{width:100%;min-height:44px;line-height:1.25;white-space:normal}
 .rowActions [data-copy-fasta]{background:transparent;font-size:13px;padding:0 5px}
 .rowActions [data-copy-fasta]:hover{background:#f3f7fd}
 #directory .speciesEntry{flex:1;min-width:0;overflow-wrap:anywhere}
 #directory .itemMain{display:block;width:100%}
-.markerBadges{display:flex;flex-wrap:wrap;align-items:center;margin-top:5px;gap:4px}
+.markerBadges{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;gap:8px}
 .hub .markerBadges button{padding:3px 9px;min-height:30px;font-size:12px;border-radius:20px;color:#0c56aa;border:1px solid #dce8f7;background:#f5f9ff}
 #directory .koName{word-break:keep-all}
 #rows article>details>summary{line-height:1.5;padding-block:11px}
@@ -821,11 +856,10 @@ header .preferences{gap:16px;margin-left:auto}
  article>details{grid-row:5}
 }
 @media(max-width:520px){
- article>.rowActions{grid-column:1/-1;grid-row:4;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px}
+ article>.rowActions{grid-column:1/-1;grid-row:4;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px}
  .rowActions button{min-height:44px}
  .rowActions [data-copy-fasta]{background:#f5f8fc}
  article .rowActions [data-index]{white-space:normal}
- #selectedTools button{width:100%;margin:0}
  #directory .item{align-items:flex-start}
  #directory .item>span[aria-hidden]{margin-top:12px}
  .hub .markerBadges button{padding-inline:8px}
@@ -843,8 +877,16 @@ header .preferences{gap:16px;margin-left:auto}
 #suggestions [role=option]:is(:hover,[aria-selected=true]){background:#edf5ff}
 #suggestions small{color:#275783;background:#e7eff9;padding:2px 7px;border-radius:9px;white-space:nowrap}
 #suggestions b{font-size:13px;color:var(--sub);min-width:4.5em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
-#speciesLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:12px 0}
-#speciesLinks a{font-size:14px;line-height:2;white-space:nowrap}
+#speciesSheet .speciesControls{gap:8px;justify-content:flex-start}
+#speciesActions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px}
+#speciesActions:empty{display:none}
+#speciesActions button{min-height:44px;padding:6px 12px;line-height:1.4}
+#speciesLinks{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 16px;margin:16px 0;text-align:left}
+#speciesLinks a{font-size:14px;line-height:1.6}
+#speciesLinks>a{display:inline-flex;align-items:center;min-height:36px}
+#speciesLinks small{flex-basis:100%;text-align:left;margin:0}
+#speciesLinks [data-copy-name]{min-height:44px;padding:0 10px;background:#f1f6fe;overflow-wrap:anywhere}
+@media(max-width:600px){#speciesSheet .speciesControls .nameTools{width:100%}}
 #pr2Info{padding-block:16px}
 #editMode{font-weight:500;color:var(--sub);font-size:14px}
 @media(max-width:960px){
@@ -883,7 +925,7 @@ header .preferences{gap:16px;margin-left:auto}
 <dialog class="hub" id="speciesSheet" aria-labelledby="speciesTitle">
  <div class="sheetTop"><div><div id="speciesGroup" class="muted"></div><h2 id="speciesTitle"></h2></div><div class="linkTools"><button data-en="Copy link" id="speciesPermalink" class="quiet">링크 복사</button><button data-en="Close" id="closeSpecies" autofocus>닫기</button></div></div>
  <div class="sheetBody">
-  <div class="spread"><div id="speciesActions"></div><div class="nameTools"><button id="saveSpecies"></button></div></div>
+  <div class="spread speciesControls"><div id="speciesActions"></div><div class="nameTools"><button id="saveSpecies"></button></div></div>
   <nav id="speciesLinks" aria-label="외부 종 정보" data-en-aria-label="Species resources"></nav>
   <p class="muted" id="watchState" role="status"></p><div id="taxaFacts"></div>
   <div id="speciesGenes"><h3 data-en="Sequences by gene">유전자별 서열 수</h3><div id="geneLinks"></div></div>
@@ -1105,14 +1147,9 @@ header .preferences{gap:16px;margin-left:auto}
 </div><label id="qcOption"><input type="checkbox" id="excludeQc"><span data-en="Exclude UNVERIFIED &amp; environmental">미검증·환경표현 제외</span></label><div id="gNotice" role="status"></div></details></div><div id="active" aria-live="polite"></div>
 <div id="curationTrace" role="status" hidden></div>
 <div id="archiveNote" hidden role="status"><span data-en="The relationship between">2025년판의 </span><i>Hildenbrandia dawsonii</i><span data-en="and the 2026 name"> 기록은 2026년판 </span><i>Hildenbrandia ardreae</i><span data-en=" is under review. The 2025 record is excluded from searches and download totals.">와의 관계를 검토 중입니다. 현재 검색·다운로드 집계에서 제외했습니다. </span><a data-en="View AF534413.1" href="https://www.ncbi.nlm.nih.gov/nuccore/AF534413.1" target="_blank" rel="noopener noreferrer">AF534413.1 원문 보기</a></div>
-<div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p data-en="Project records contain no sequence. Follow the link to download their components.">이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a data-en="View component sequences ↗" target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label data-en="Select all available"><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><button data-en="Download all results" id="bulk" disabled>검색 결과 전체 다운로드</button><button data-en="Download selected (0)" id="save" disabled>선택 항목 다운로드 (0건)</button></aside><p data-en="sequences are saved as FASTA in TXT files. Each header identifies its source. The first also contains your search terms, which will be shared with the file." class="fileNote"><span id="sourceInfo">NCBI · BOLD · SILVA · PR2</span> 서열을 FASTA 형식의 TXT로 받습니다. 각 헤더 끝에 출처가, 첫 헤더에 검색 조건이 표시됩니다. 공유 시 검색어도 전달됩니다. <span data-en="BOLD data are provided after release verification." id="originNote">BOLD는 공개 배포본을 확인한 뒤 제공합니다.</span></p><p id="historyMsg" role="status"></p>
-<p id="availability"></p><div id="selectedTools"><button type="button" id="exportCsv" disabled data-en="Results metadata (.csv)">결과 메타데이터 (.csv)</button><span id="csvStatus" role="status"></span>
-<details id="ednaTools">
- <summary data-en="eDNA reference">eDNA 레퍼런스</summary>
- <p data-en="Export selected records, or all results if none are selected. Original bases, including U and gaps, are preserved.">선택 항목이 없으면 검색 결과 전체를 받습니다. U와 갭을 포함한 원본 서열을 유지합니다.</p>
- <div><button type="button" id="ednaDada" disabled>DADA2 FASTA</button><button type="button" id="ednaQiime" disabled>QIIME2 TSV + FASTA (.zip)</button></div>
- <span role="status" id="ednaStatus"></span>
-</details><p id="chosenSize" hidden></p><button data-en="Copy selected citations" id="citeSelected" aria-live="polite" hidden>선택 인용 정보 복사</button></div><nav class="paging"><button data-en="Previous" id="prev">이전</button><span id="page" role="status"></span><button data-en="Next" id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
+<div id="projectGuide" hidden aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p data-en="Project records contain no sequence. Follow the link to download their components.">이 기록 자체는 서열이 아닙니다. 프로젝트 대표 기록에는 염기서열 본문이 없어 다운로드할 수 없습니다.</p><a data-en="View component sequences ↗" target="_blank" rel="noopener noreferrer" id="components">구성 서열 보기 ↗</a></div><section><aside><label data-en="Select all available"><input id="all" type="checkbox"> 다운로드 가능 전체</label><strong id="total" aria-live="polite"></strong><div class="downloadActions"><button data-en="Download all results" id="bulk" disabled>검색 결과 전체 다운로드</button><button data-en="Download selected (0)" id="save" disabled>선택 항목 다운로드 (0건)</button>
+<button type="button" id="exportOpen" aria-haspopup="dialog" aria-controls="exportPicker" data-en="Export &amp; cite" disabled>내보내기 · 인용</button></div></aside><p data-en="sequences are saved as FASTA in TXT files. Each header identifies its source. The first also contains your search terms, which will be shared with the file." class="fileNote"><span id="sourceInfo">NCBI · BOLD · SILVA · PR2</span> 서열을 FASTA 형식의 TXT로 받습니다. 각 헤더 끝에 출처가, 첫 헤더에 검색 조건이 표시됩니다. 공유 시 검색어도 전달됩니다. <span data-en="BOLD data are provided after release verification." id="originNote">BOLD는 공개 배포본을 확인한 뒤 제공합니다.</span></p><p id="historyMsg" role="status"></p>
+<p id="availability"></p><nav class="paging"><button data-en="Previous" id="prev">이전</button><span id="page" role="status"></span><button data-en="Next" id="next">다음</button></nav><div id="rows"></div></section></div><div id="compare" role="tabpanel" aria-labelledby="compareMode" hidden>
 <p data-en="NCBI last updated" id="updateStamp">NCBI 최근 반영 <time data-stamp="success" data-precision="minute"></time></p>
 <div class="upModes" role="group" aria-label="업데이트 보기" data-en-aria-label="View updates">
 <button data-en="Sequence changes" id="showNew" aria-pressed="true" aria-controls="recentPanel">서열 변경 내역</button><button data-en="Compare previous file" id="showPast" aria-pressed="false" aria-controls="pastPanel">이전 파일 비교</button></div>
@@ -1138,7 +1175,30 @@ header .preferences{gap:16px;margin-left:auto}
 <p id="hint" role="status"></p><h2 data-en="Review search settings"><span>2</span> 검색 조건 확인</h2><p id="scope" aria-live="polite"></p>
 <nav><button data-en="Compare using saved settings" id="diff" disabled>저장된 조건으로 비교</button><button data-en="Clear file" id="discard">파일 비우기</button></nav>
 <p data-en="The first FASTA header includes the search terms. Sharing a file shares these terms. This browser retains up to 30 file fingerprints with search settings, selection scope and snapshot dates." id="historyInfo">첫 번째 FASTA 헤더에 검색 조건이 포함되므로 파일을 공유하면 검색어도 전달됩니다. 다운로드할 때 이 브라우저에 파일 지문과 검색 조건, 선택 범위, 자료 갱신 시각을 최대 30건까지 저장합니다. <button data-en="Clear history" id="clearHistory">저장 기록 지우기</button><span id="clearMsg" role="status"></span></p>
-<h2 data-en="Comparison results" id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div><dialog id="genePicker" aria-labelledby="gTitle"><div class="gHead"><h2 data-en="Find a gene" id="gTitle">유전자 찾기</h2><button data-en="Close" id="gClose">닫기</button></div>
+<h2 data-en="Comparison results" id="resultTitle" tabindex="-1"><span>3</span> 비교 결과</h2><p id="fileMsg" role="status"></p><div id="report" aria-live="polite"></div></div></div><dialog id="exportPicker" aria-labelledby="exportTitle" aria-describedby="exportScope exportFilters">
+ <div class="gHead"><h2 id="exportTitle" data-en="Export &amp; cite">내보내기 · 인용</h2><button type="button" id="exportClose" data-en="Close" autofocus>닫기</button></div>
+ <div id="exportBody">
+  <div id="exportSummary"><strong id="exportScope" aria-live="polite"></strong><p id="exportFilters"></p></div>
+  <div class="exportBlock">
+   <h3 data-en="Metadata">메타데이터</h3>
+   <p data-en="Save accessions, names, genes, lengths and sources as a spreadsheet without sequences.">등록번호, 학명, 유전자, 길이, 출처를 서열 없이 표로 저장합니다.</p>
+   <button type="button" id="exportCsv" disabled data-en="Results metadata (.csv)">결과 메타데이터 (.csv)</button>
+   <span id="csvStatus" role="status"></span>
+  </div>
+  <div class="exportBlock" id="ednaTools">
+   <h3 data-en="eDNA references">eDNA 레퍼런스</h3>
+   <p data-en="Only available sequences are included. Original bases, including U and gaps, are preserved.">다운로드 가능한 서열만 포함합니다. U와 갭을 포함한 원본 서열을 유지합니다.</p>
+   <button type="button" id="ednaDada" disabled>DADA2 FASTA</button>
+   <button type="button" id="ednaQiime" disabled>QIIME2 TSV + FASTA (.zip)</button>
+   <span role="status" id="ednaStatus"></span>
+  </div>
+  <div class="exportBlock" id="selectedTools" hidden>
+   <h3 data-en="Selection">선택 항목</h3>
+   <p id="chosenSize" hidden></p>
+   <button type="button" data-en="Copy selected citations" id="citeSelected" aria-live="polite" hidden>선택 인용 정보 복사</button>
+  </div>
+ </div>
+</dialog><dialog id="genePicker" aria-labelledby="gTitle"><div class="gHead"><h2 data-en="Find a gene" id="gTitle">유전자 찾기</h2><button data-en="Close" id="gClose">닫기</button></div>
 <input type="search" id="gSearch" placeholder="유전자명 또는 식별자 검색" data-en-placeholder="Search gene names or identifiers" aria-label="유전자명 또는 식별자 검색" data-en-aria-label="Search gene names or identifiers" autocomplete="off" spellcheck="false" autofocus>
 <div id="gModes" role="group" aria-label="유전자 표기 구분" data-en-aria-label="Gene label type"><button data-en="Gene name" data-kind="name">유전자명</button><button data-en="Annotation status" data-kind="status">주석 상태</button></div>
 <details id="extraGene"><summary data-en="Advanced search">고급 검색</summary><button data-en="Identifiers and ORFs" data-kind="code" id="codeKind">식별자·ORF</button> <span data-en="Find submitter identifiers and open reading frames.">등록자가 쓴 코드나 단백질을 만들 가능성이 있는 구간(ORF)을 찾습니다.</span></details>
@@ -3276,7 +3336,7 @@ async function loadBold(){
    if(keep.size||previousPage){selected=new Set(shown.filter(r=>keep.has(r)));page=previousPage;draw();count()}
   }else if(ready){renderSourceCountsOnly()}
   if(ready&&!el('taxaPanel').hidden)showDirectory(false)
-
+  if(ready&&el('speciesSheet').open&&currentSpecies)renderSpeciesActions(currentSpecies)
  }
 }
 // Overlay only NCBI records. The annual checklist and raw shard arrays stay intact.
@@ -3535,11 +3595,7 @@ class Pr2Index{
  }
 }
 function prSpeciesButton(t){
- el('prSpecies')?.remove()
- if(!prCounts.has(t.name))return
- const btn=document.createElement('button')
- btn.id='prSpecies';btn.textContent='PR2 '+fmt(prCounts.get(t.name))+recordUnit()
- btn.onclick=()=>goSearch(t,'','','pr2');el('speciesActions').append(btn)
+ return speciesSourceButton(t,'pr2',prCounts.get(t.name),'prSpecies')
 }
 async function loadPr2(){
  if(prStatus==='loading'||!prMissing())return
@@ -3565,7 +3621,7 @@ async function loadPr2(){
    page=Math.min(oldPage,Math.max(0,Math.ceil(shown.length/SIZE)-1));draw();count()
   }
  }else renderSourceCountsOnly()
- if(el('speciesSheet').open&&currentSpecies)prSpeciesButton(currentSpecies)
+ if(el('speciesSheet').open&&currentSpecies)renderSpeciesActions(currentSpecies)
  if(!el('taxaPanel').hidden)showDirectory(false)
 }
 function prRow(r,i){
@@ -3682,16 +3738,27 @@ async function loadSilva(){
    page=Math.min(oldPage,Math.max(0,Math.ceil(shown.length/SIZE)-1));draw();count()
   }
  }else if(ready){renderSourceCountsOnly()}
- if(ready&&el('speciesSheet').open&&currentSpecies)svSpeciesButton(currentSpecies)
+ if(ready&&el('speciesSheet').open&&currentSpecies)renderSpeciesActions(currentSpecies)
  if(ready&&!el('taxaPanel').hidden)showDirectory(false)
 }
-function svSpeciesButton(t){
- const num=svCounts.get(t.name)
- if(!num||el('findSilva'))return
+function speciesSourceButton(t,source,n,id){
+ if(!n)return null
  const button=document.createElement('button')
- button.id='findSilva';button.textContent='SILVA '+fmt(num)+tr('건 보기',' records')
- button.onclick=()=>{goSearch(t);changeSource('silva')}
- el('speciesActions').append(button)
+ button.id=id
+ const label=sourceLabel[source]+' '+fmt(n)
+ button.textContent=tr(label+'건 보기','View '+sourceLabel[source]+' ('+fmt(n)+')')
+ if(source==='ncbi')button.className='strong'
+ button.onclick=()=>goSearch(t,'','',source)
+ return button
+}
+function renderSpeciesActions(t){
+ const buttons=[
+  speciesSourceButton(t,'ncbi',t.primary?t.size:0,'findSpecies'),
+  speciesSourceButton(t,'bold',boldBySpecies.get(t.name),'findBold'),
+  speciesSourceButton(t,'silva',svCounts.get(t.name),'findSilva'),
+  prSpeciesButton(t)
+ ]
+ el('speciesActions').replaceChildren(...buttons.filter(Boolean))
 }
 function svCoverage(){
  const txt=el('svStatus')
@@ -3772,7 +3839,7 @@ class MetadataCsv{
   try{
    const file=await this.blob(rows)
    receiveFile(file,picked?'selected-metadata.csv':'search-metadata.csv')
-   notice.textContent=tr('CSV 저장 요청 · ','CSV requested · ')+fmt(rows.length)+tr('건',' rows')
+   notice.textContent=tr('CSV 저장 요청 · ','CSV requested · ')+fmt(rows.length)+tr('건',rows.length===1?' row':' rows')
   }catch{
    notice.textContent=tr('CSV를 만들 수 없습니다. 범위를 좁혀 다시 시도하세요.','Could not create the CSV. Try fewer records.')
   }finally{this.saving=false;this.refresh()}
@@ -4607,12 +4674,57 @@ function evidence(r){
  }
  return out.join(' / ')
 }
-const resultTally=(n,m)=>tr('결과 '+fmt(n)+'건 · 선택 '+fmt(m)+'건',fmt(n)+' results · '+fmt(m)+' selected')
+const resultTally=(n,m)=>tr('결과 '+fmt(n)+'건 · 선택 '+fmt(m)+'건',fmt(n)+(n===1?' result · ':' results · ')+fmt(m)+' selected')
 const downloadLabel=(n,all=false)=>tr((all?'검색 결과 전체 다운로드':'선택 항목 다운로드')+' ('+fmt(n)+'건)',(all?'Download all results':'Download selected')+' ('+fmt(n)+')')
+class ExportDialog{
+ static scope(n,total){
+  return n?tr('선택 '+fmt(n)+'건',fmt(n)+' selected'):tr('검색 결과 전체 '+fmt(total)+'건','All results · '+fmt(total))
+ }
+ static refresh(){
+  const n=selected.size
+  el('exportOpen').disabled=!shown.length
+  el('exportScope').textContent=this.scope(n,shown.length)
+  const f=filtersNow(),source=f.source==='all'?tr('모든 출처','All sources'):sourceLabel[f.source]
+  const gene=f.gene==='unknown'?tr('주석 없음','No annotation'):geneLabel(f.gene)
+  const filters=labelQuery({...f,group:groupLabel(f.group),gene})
+  el('exportFilters').textContent=source+' · '+(filters==='전체'&&!f.keyword?tr('필터 없음','No filters'):filters)
+  el('selectedTools').hidden=el('chosenSize').hidden=el('citeSelected').hidden=!n
+  el('citeSelected').textContent=tr('선택 인용 정보 복사','Copy selected citations')
+  this.placeCitation()
+  if(!MetadataCsv.saving)el('csvStatus').textContent=''
+  MetadataCsv.refresh()
+  EdnaExport.refresh(true)
+ }
+ static placeCitation(){
+  // Keep one direct shortcut next to the selection count while the sheet is closed.
+  const button=el('citeSelected')
+  if(selected.size&&!el('exportPicker').open)el('total').after(button)
+  else el('selectedTools').append(button)
+ }
+ static bind(){
+  const dialog=el('exportPicker'),open=el('exportOpen')
+  open.onclick=()=>{
+   if(!shown.length||dialog.open)return
+   el('selectedTools').append(el('citeSelected'))
+   dialog.showModal()
+   el('exportBody').scrollTop=0
+  }
+  el('exportClose').onclick=()=>dialog.close()
+  dialog.onclick=e=>{
+   if(e.target!==dialog)return
+   const r=dialog.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+  }
+  dialog.onclose=()=>{
+   this.placeCitation()
+   open.focus({preventScroll:true})
+  }
+ }
+}
+ExportDialog.bind()
 function count(){
  const n=selected.size
- MetadataCsv.refresh()
- EdnaExport.refresh(true)
+ ExportDialog.refresh()
  el('total').textContent=searchIssue?tr('검색 조건 확인 필요','Check search settings'):resultTally(shown.length,n)
  const partial=n>0&&n<available
  const bulk=el('bulk'),save=el('save')
@@ -4623,8 +4735,6 @@ function count(){
  save.classList.toggle('primary',partial)
  el('all').checked=n>0&&n===available
  el('all').indeterminate=n>0&&n<available
- el('chosenSize').hidden=!n
- el('citeSelected').hidden=!n;el('citeSelected').textContent=tr('선택 인용 정보 복사','Copy selected citations')
  if(svMissing()&&originMode==='silva'){el('total').textContent=svStatus==='error'?tr('SILVA 확인 중단','SILVA unavailable'):tr('SILVA 확인 중','Checking SILVA');bulk.textContent=tr('검색 결과 전체 다운로드','Download all results')}
  if(prMissing()&&originMode==='pr2')el('total').textContent=prNotice()
  if(boldMissing()&&originMode==='bold'){el('total').textContent=boldStatus==='error'?tr('BOLD 확인 중단','BOLD unavailable'):tr('BOLD 확인 중','Checking BOLD');bulk.textContent=tr('검색 결과 전체 다운로드','Download all results')}
@@ -4656,7 +4766,6 @@ function render(){
  shown=sourceResults(f,nc,bo)
  available=shown.reduce((n,r)=>n+Number(dna(r)),0)
  page=0;selected.clear();refreshCompare()
- el('csvStatus').textContent=''
  resultBytes=available?estimateSize(shown,'all'):0
 
  draw();count()
@@ -4681,7 +4790,7 @@ function row(r,i){
  const curBadge=CurationView.badge(decision)
  const curBox=CurationView.box(decision,sourceName(r),'<button type="button" class="quiet" data-raw-index="'+i+'">'+tr('NCBI 원본 TXT','Original NCBI TXT')+'</button>',geneSets[r[4]])
  const displayName=cur?.species||sourceName(r)
- return '<article><label><input aria-label="'+esc(r[0])+tr(' 선택',' select')+'" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+tr(' 종 정보',' species details')+'">'+sciName(displayName)+nameTag(d.query)+'<span class="koAction">'+tr(' 종 정보',' Species details')+'</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+curBadge+groupTag(d.group,d.query)+esc(' · '+sequenceType(type)+(alias?tr(' · 이명으로 일치',' · Synonym match'):''))+(!r[6]&&!project?tr(' · 다운로드 시 수신',' · Retrieved on demand'):'')+'</em></span>'+resultLink(tr('등록번호','Accession'),r[0],url)+'<span>'+esc(g.slice(0,2).map(geneLabel).join(', '))+(g.length>2?tr(' 외 '+(g.length-2)+'개',' + '+(g.length-2)+' more'):'')+'</span><span>'+(project?tr('본문 없음','No sequence'):fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>'+tr('학명 근거와 주석 · 원문 보기','Taxonomy, annotations and source')+'</summary>'+curBox+ncbiFacts(r,alias,url)+'</p><div class="anno"></div><div class="svMatches"></div>'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">'+tr('이름 교정 제안','Suggest a name correction')+'</button></details>'+actions+'</article>'
+ return '<article><label><input aria-label="'+esc(r[0])+tr(' 선택',' select')+'" type="checkbox" value="'+i+'" '+(selected.has(r)?'checked ':'')+(dna(r)?'':'disabled')+'></label><span><button class="taxonLink" data-species="'+esc(d.query)+'" title="'+esc(d.query)+tr(' 종 정보',' species details')+'">'+sciName(displayName)+nameTag(d.query)+'<span class="koAction">'+tr(' 종 정보',' Species details')+'</span><span aria-hidden="true"> ›</span></button>'+(reviewRequired(r)?'<span data-caution="'+i+'"></span>':'')+'<br><em>'+sourceBadge(r)+curBadge+groupTag(d.group,d.query)+esc(' · '+sequenceType(type)+(alias?tr(' · 이명으로 일치',' · Synonym match'):''))+(!r[6]&&!project?tr(' · 다운로드 시 수신',' · Retrieved on demand'):'')+'</em></span>'+resultLink(tr('등록번호','Accession'),r[0],url)+'<span>'+esc(g.slice(0,2).map(geneLabel).join(', '))+(g.length>2?tr(' 외 '+(g.length-2)+'개',' + '+(g.length-2)+' more'):'')+'</span><span>'+(project?tr('본문 없음','No sequence'):fmt(r[2])+' bp')+'</span><details data-row="'+i+'"><summary>'+tr('학명 근거와 주석 · 원문 보기','Taxonomy, annotations and source')+'</summary>'+curBox+ncbiFacts(r,alias,url)+'</p><div class="anno"></div><div class="svMatches"></div><div class="recordActions">'+citeAction(i)+'<button class="localRev" data-revise="'+esc(r[0])+'">'+tr('이름 교정 제안','Suggest a name correction')+'</button></div></details>'+actions+'</article>'
 }
 el('rows').addEventListener('toggle',async e=>{
  const d=e.target;if(!d.open||!d.dataset.row)return
@@ -6047,19 +6156,9 @@ function openSpecies(t){
  el('speciesLinks').innerHTML=SpeciesResources.render(t)
  el('speciesGroup').innerHTML=t.status?'NCBI · '+esc(statusLabel(t.status)):speciesGroups(t)+' · NCBI '+fmt(t.size)+recordUnit()
  const d=t.primary
- el('speciesActions').innerHTML=d?'<button class="strong" id="findSpecies">NCBI '+fmt(t.size)+tr('건 보기',' records')+'</button>':''
+ renderSpeciesActions(t)
  el('speciesGenes').hidden=el('speciesChanges').hidden=!d
- svSpeciesButton(t)
- prSpeciesButton(t)
- const boldN=boldBySpecies.get(t.name)||0
- if(boldN){
-  const btn=document.createElement('button')
-  btn.textContent='BOLD '+fmt(boldN)+tr('건 보기',' records')
-  btn.onclick=()=>{goSearch(t);changeSource('bold')}
-  el('speciesActions').append(btn)
- }
  if(d){
-  el('findSpecies').onclick=()=>goSearch(t)
   const fact=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
   el('taxaFacts').innerHTML='<dl class="facts">'+fact(tr('기준 학명','Checklist name'),sciName(t.name))+
    fact(tr('속','Genus'),'<i>'+esc(t.name.split(' ')[0])+'</i>'+(genusFor(t.name.split(' ')[0])?'<span class="koName">'+esc(genusFor(t.name.split(' ')[0]))+'</span>':''))+
@@ -6646,10 +6745,14 @@ const guideChapters=()=>[
    tr('버튼에 NCBI, BOLD, SILVA, PR2가 표시됩니다. ‘다운로드 시 수신’은 버튼을 누를 때 NCBI에서 가져오는 서열입니다.','TXT buttons identify NCBI, BOLD, SILVA or PR2. On-demand records are retrieved from NCBI when you download.')],
   ['rbcl','#rows article:first-child [data-copy-fasta]',tr('FASTA 한 건 복사','Copy one FASTA record'),
    tr('헤더와 원본 서열을 복사합니다. 원격 NCBI 서열은 확인 후 복사됩니다. 복사가 차단되면 선택된 내용을 직접 복사하세요.','Copy the header and original sequence. On-demand NCBI records are fetched first. If blocked, copy the selected text manually.')],
-  ['selected','#exportCsv',tr('메타데이터 표 받기','Download metadata'),
-   tr('선택한 기록이 있으면 선택 항목만, 없으면 모든 페이지의 결과를 CSV로 받습니다. 서열은 TXT로 받으세요. 원문 제목이 없으면 해당 칸은 비어 있습니다.','CSV includes selected records or all matching pages when nothing is selected. Missing titles stay blank. Use TXT for sequences.')],
+  ['selected','#exportOpen',tr('내보내기 · 인용 열기','Open Export & cite'),
+   tr('선택한 항목이 있으면 선택한 기록만, 없으면 모든 페이지가 대상입니다. 창 상단에서 건수와 필터를 확인하세요.','Check the count and filters at the top of the dialog. A selection takes priority. Otherwise, all matching pages are included.')],
+  ['metadata','#exportCsv',tr('메타데이터 표 받기','Download metadata'),
+   tr('창에서 메타데이터를 누르면 등록번호와 학명 등을 CSV로 받습니다. 서열은 TXT로 받으세요. 원문 제목이 없으면 해당 칸은 비어 있습니다.','Choose metadata in the dialog for a CSV of accessions, names and other fields. Missing titles stay blank. Use TXT for sequences.')],
   ['edna','#ednaTools',tr('eDNA 레퍼런스 받기','Export eDNA references'),
    tr('선택 항목 또는 전체 검색 결과를 DADA2 FASTA로 받거나 QIIME2 ZIP에서 ID가 같은 taxonomy.tsv와 sequences.fasta를 꺼내세요. 원본 U와 갭은 유지됩니다. 프로젝트 대표 기록은 제외합니다.','Download DADA2 FASTA or unzip QIIME2 taxonomy.tsv and sequences.fasta with matching IDs. Select records or use all results. Original U and gaps are kept. Project records are skipped.')],
+  ['citations','#selectedTools',tr('선택 인용 정보 복사','Copy selected citations'),
+   tr('항목을 선택하면 창 하단에 TXT 예상 크기와 인용 복사 버튼이 나타납니다. 선택 건수 옆에서도 바로 복사할 수 있습니다.','Select records to see the estimated TXT size and copy citations at the bottom of the dialog. You can also copy next to the selection count.')],
   ['selected','#save',tr('선택한 서열만 받기','Download selected records'),
    tr('결과 왼쪽에 체크하면 이 버튼으로 선택한 서열만 모아 받을 수 있습니다.','Select the checkboxes on the left, then download the selected sequences.')],
   ['all','#bulk,#availability',tr('검색 결과 전체 받기','Download all matches'),
@@ -6772,7 +6875,7 @@ const guideChapters=()=>[
 // Capture only static controls, before data, files and personal history populate the page.
 // IDs in this inert shadow tree never collide with the working document.
 const panels=['lookup','taxaPanel','compare','checkPanel']
-const samples=new Map([...panels,'genePicker','revisionSheet','speciesSheet','sourceChoice'].map(id=>[id,el(id)?.cloneNode(true)]))
+const samples=new Map([...panels,'genePicker','exportPicker','revisionSheet','speciesSheet','sourceChoice'].map(id=>[id,el(id)?.cloneNode(true)]))
 // Keep the secondary action at the end of the active panel, outside the four tabs.
 const curationEntry=el('editMode').parentElement
 function placeCurationEntry(){
@@ -6790,7 +6893,7 @@ if(!siteCSS?.trim())throw new Error('Guide stylesheet unavailable')
 const previewCSS=siteCSS+
  ':host{display:block;--blue:#065dc7;--line:#dfe4ea;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;color:#191d24;letter-spacing:-.018em}' +
  ':host *{animation:none!important;transition:none!important;pointer-events:none!important} .withKorean .koName{display:inline} '+
- 'dialog[open],dialog.hub[open],#genePicker[open]{position:relative;inset:auto;margin:0 auto;max-height:none;overflow:visible;background:white}'+
+ 'dialog[open],dialog.hub[open],#genePicker[open],#exportPicker[open]{position:relative;inset:auto;margin:0 auto;max-height:none;overflow:visible;background:white}'+
  '.sheetTop{position:static!important}.demoOptions{display:grid;gap:6px;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:white}'+
  '.demoOptions div{padding:4px 12px}.demoOptions div:first-child{color:#065dc7;background:#edf5ff;border-radius:8px}'+
  '#changesTable .item{justify-content:space-between}#report button{font-size:14px}#gList{height:auto;max-height:165px}'
@@ -6800,7 +6903,7 @@ const sectionOf=scene=>({
 }[scene]??0)
 function renderSample(run,scene){
  const section=sectionOf(scene)
- const sheet=['origin','svChoice'].includes(scene)?'sourceChoice':scene==='detail'?'speciesSheet':scene==='gene'?'genePicker':['check','draftNames','reason'].includes(scene)?'revisionSheet':''
+ const sheet=['metadata','edna','citations'].includes(scene)?'exportPicker':['origin','svChoice'].includes(scene)?'sourceChoice':scene==='detail'?'speciesSheet':scene==='gene'?'genePicker':['check','draftNames','reason'].includes(scene)?'revisionSheet':''
  const panelID=panels[section],example=samples.get(sheet||panelID).cloneNode(true)
  example.hidden=false
  const frame=document.createElement('div')
@@ -6836,6 +6939,15 @@ function renderSample(run,scene){
   nums[4]=prRows.filter(svFilter(f,null)).length
   nums[0]=nums[1]+nums[2]+nums[3]+nums[4]
   frame.querySelectorAll('#originOptions b').forEach((e,i)=>e.textContent=(prMissing()&&[0,4].includes(i)||boldMissing()&&[0,2].includes(i)||svMissing()&&[0,3].includes(i))?tr('미확인','Unknown'):fmt(nums[i])+recordUnit())
+ }else if(sheet==='exportPicker'){
+  const selected=run.exportRows||[]
+  const n=selected.length
+  text('exportScope',ExportDialog.scope(n,n))
+  text('exportFilters',tr('모든 출처','All sources')+' · 미역 rbcL')
+  text('exportCsv',MetadataCsv.label(!!n))
+  $('exportCsv').disabled=$('ednaDada').disabled=$('ednaQiime').disabled=!n
+  $('selectedTools').hidden=$('chosenSize').hidden=$('citeSelected').hidden=!n
+  text('chosenSize',tr('선택 TXT · ','Selected TXT · ')+sizeSummary(n,totalBytes(selected)))
  }else if(sheet==='genePicker'){
   $('gSearch').value='rbcL'
   $('gModes').firstElementChild.setAttribute('aria-pressed','true')
@@ -6846,7 +6958,7 @@ function renderSample(run,scene){
   const t=miyeok,d=t.primary
   text('speciesGroup',groupLatin(d.group,t.name)+tr(' · 갈조류 · 서열 ',' · Sequences · ')+fmt(t.size)+recordUnit())
   html('speciesTitle',heading(t.name,'미역'))
-  html('speciesActions','<button class="strong">'+tr('서열 ','View ')+fmt(t.size)+tr('건 보기',' records')+'</button>')
+  $('speciesActions').append(speciesSourceButton(t,'ncbi',t.size,'findSpecies'))
   html('speciesLinks',SpeciesResources.render(t))
   html('saveSpecies',starIcon+tr('관심 종 등록','Follow species'))
   html('taxaFacts','<dl class="facts"><dt>'+tr('기준 학명','Checklist name')+'</dt><dd><i>'+esc(t.name)+'</i></dd><dt>'+tr('속','Genus')+'</dt><dd>Undaria · 미역속</dd><dt>'+tr('NCBI 학명','NCBI name')+'</dt><dd>'+esc(d.base)+'</dd><dt>'+tr('확인된 이명','Verified synonyms')+'</dt><dd>'+esc(t.aliases.slice(0,2).join(', ')||'—')+'</dd><dt>'+tr('분류','Taxonomy')+'</dt><dd>'+esc(d.tax.replaceAll('; ',' › '))+'</dd></dl>')
@@ -6893,8 +7005,6 @@ function renderSample(run,scene){
   $('filters').open=filtering
   $('excludeQc').checked=scene==='qc'
   if(scene==='qc')$('active').textContent=qcLabel()
-  $('ednaTools').open=scene==='edna'
-  $('ednaDada').disabled=$('ednaQiime').disabled=false
   const choices=red?['Rhodophyta · 홍조류',specific?'Pyropia · 돌김속':'전체 속',specific?'Pyropia tenera · 참김':'전체 종']:['전체 분류군','전체 속','전체 종']
   ;['group','genus','species'].forEach((id,i)=>$(id).replaceChildren(new Option(choices[i].startsWith('전체 ')?allFilter(id):choices[i])))
   const field='Undaria pinnatifida[Organism] AND rbcL[Gene Name]'
@@ -6925,6 +7035,7 @@ function renderSample(run,scene){
    run.results.set(key,{ref,first,count,bytes})
   }
   const {ref,first,count,bytes}=run.results.get(key),selectedCount=scene==='selected'?Math.min(2,count):0
+  if(scene==='selected')run.exportRows=first.slice(0,selectedCount)
   const mix=scene==='all'||scene==='selected'||scene==='search'
   const bn=boldRecords.filter(boldFilter(opts,null)).length,sn=svRows.filter(svFilter(opts,null)).length
   const pn=prRows.filter(svFilter(opts,null)).length,nums=sourceNumbers(count,ref,bn,sn,pn)
@@ -6934,9 +7045,11 @@ function renderSample(run,scene){
   })
   text('sourceInfo',mix?'NCBI · BOLD · SILVA · PR2':'NCBI Nucleotide')
   text('originNote',mix?tr('출처별 기록과 구간을 각각 셉니다. 합계는 고유 표본 수와 다를 수 있습니다.','Each source record or region counts separately. A specimen may appear more than once.'):'')
-  $('citeSelected').hidden=!selectedCount
-  $('exportCsv').disabled=!count
-  text('exportCsv',MetadataCsv.label(!!selectedCount))
+  $('exportOpen').disabled=!count
+  if(selectedCount){
+   const shortcut=samples.get('exportPicker').querySelector('#citeSelected').cloneNode(true)
+   shortcut.hidden=false;$('total').after(shortcut)
+  }
   text('total',resultTally(count+(mix?bn+sn+pn:0),selectedCount))
   text('page',count?'1 / '+fmt(Math.ceil(count/SIZE)):'0 / 0')
   html('rows',first.map((r,i)=>row(r,i)).join(''))
@@ -6950,16 +7063,13 @@ function renderSample(run,scene){
   }
   $('bulk').disabled=$('all').disabled=!count
   $('bulk').classList.toggle('primary',!selectedCount)
-  text('bulk',downloadLabel(count+(mix?bn+sn:0),true))
+  text('bulk',downloadLabel(count+(mix?bn+sn+pn:0),true))
   $('save').disabled=!selectedCount;$('save').classList.toggle('primary',!!selectedCount)
   text('save',downloadLabel(selectedCount))
   if(bytes){
    const extra=mix?[...boldRecords.filter(boldFilter(opts,null)),...svRows.filter(svFilter(opts,null)),...prRows.filter(svFilter(opts,null))]:[]
    text('availability',tr('전체 TXT · ','All TXT · ')+sizeSummary(count+extra.length,bytes+totalBytes(extra)+(extra.length?1:0)))
-   if(selectedCount){
-    $('all').indeterminate=true;$('chosenSize').hidden=false
-    text('chosenSize',tr('선택 TXT · ','Selected TXT · ')+sizeSummary(selectedCount,totalBytes(first.slice(0,selectedCount))))
-   }
+   if(selectedCount)$('all').indeterminate=true
   }
  }else if(section===1){
   if(!miyeok)throw Error('Species not available')
